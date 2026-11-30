@@ -18,7 +18,7 @@ import PeriodicNSContinuation.Continuation
 # Truth Gate: additional lock "paper-statements-2" (see `TRUTH_GATE.md`)
 
 PAPER_PATH: paper/periodic-ns-classical-continuation.tex
-PAPER_SHA256: effd6bb926e424b41076cac25c4363a8d1011b48d729811b805f5d2bc764df2d
+PAPER_SHA256: 4448a72d26f6c4ac6258968eee66d1d96c0d07ffc503892bdfdc7897c02e7ff9
 PAPER_SECTION: Sections "Proved results (no hypothesis Props)" and "Conditional results"
 
 Each claim `X` has `formal_claim_X` (the statement of the repository theorem),
@@ -33,6 +33,100 @@ The new paper-side notions below are written from Mathlib and from the paper's o
 Navier–Stokes field), `pRate` (weighted energy rate), `pPer` (smooth and `ℤ³`-periodic), `pd`
 (partial derivative), `pHelm` (`1 - Δ/4π²`), `pConv` (`(v·∇)v`), `pGradSup` (`‖∇v‖_∞`),
 `pPhysQ` (`Q(v)`), `pSplits` (Leibniz splittings), `pVP`, `pLowGrad`, `pLowGradSup` (`‖V_R∇v‖_∞`).
+
+The quoted sentences (verbatim from the paper):
+
+PAPER_QUOTE_BEGIN
+Notation for this section. For $v\colon\mathbb{R}^3\to\mathbb{R}^3$, $k\in\mathbb{Z}^3$ and $i\in\{1,2,3\}$ let $\hat v_{k,i}=\int_{[0,1]^3}v_i(x)\,e^{-2\pi i\,k\cdot x}\dd x$ and $\norm{v}_{H^s}^2=\sum_{k\in\mathbb{Z}^3}\sum_{i}(1+\abs{k}^2)^s\abs{\hat v_{k,i}}^2$. For $w\in\mathbb{C}^3$ let $P_kw=w-\frac{k\cdot w}{\abs{k}^2}\,k$, with $P_0w=w$. For a family $a=(a_{k,i})$ the Fourier Navier--Stokes field is $F_\nu(a)_k=-4\pi^2\nu\abs{k}^2a_k-P_k\bigl(2\pi i\sum_{m\in\mathbb{Z}^3}(a_m\cdot(k-m))\,a_{k-m}\bigr)$. The \emph{nonlinear rate} of $v$ at order $s$ is $\sum_{k,i}(1+\abs{k}^2)^s\,2\operatorname{Re}\bigl(\overline{\hat v_{k,i}}\,F_0(\hat v)_{k,i}\bigr)$, the part of the $H^s$ rate that comes from $F_0$ (the field with $\nu=0$). All sums over $\mathbb{Z}^3$ are unconditional sums (\lean{tsum}, which is $0$ for a non-summable family); smooth means $C^\infty$, and $\mathbb{Z}^3$-periodic means $\varphi(x+n)=\varphi(x)$ for all $x\in\mathbb{R}^3$ and $n\in\mathbb{Z}^3$.
+PAPER_QUOTE_END
+
+PAPER_QUOTE_BEGIN
+Each of these Props begins with the hypothesis $0<\nu$, so the theorems state the following for every $\nu>0$, every field $u_0$ and every pair $(u,p)$ that is a smooth periodic solution on $[0,T]$ with data $u_0$ (as defined in Section~\ref{sec:conditional}); for $\nu\le0$ they say nothing. Coefficient ODE: for every $t\in(0,T)$, $k\in\mathbb{Z}^3$ and $i$, the function $\tau\mapsto\hat u_{k,i}(\tau)$ has derivative $F_\nu(\hat u(t))_{k,i}$ at $t$. Decay: for every real $r$ there is $B\ge0$ with $\abs{\hat u_{k,i}(t)}\le B(1+\abs{k}^2)^{-r}$ and $\abs{F_\nu(\hat u(t))_{k,i}}\le B(1+\abs{k}^2)^{-r}$ for all $t\in[0,T]$, $k$ and $i$. $H^s$ identity (every real $s$): $t\mapsto\norm{u(t)}_{H^s}^2$ is continuous on $[0,T]$, and for every $t\in(0,T)$ the family $(1+\abs{k}^2)^s\,2\operatorname{Re}\bigl(\overline{\hat u_{k,i}(t)}\,F_\nu(\hat u(t))_{k,i}\bigr)$ is summable over $(k,i)$ and $t\mapsto\norm{u(t)}_{H^s}^2$ has derivative $\sum_{k,i}(1+\abs{k}^2)^s\,2\operatorname{Re}\bigl(\overline{\hat u_{k,i}(t)}\,F_\nu(\hat u(t))_{k,i}\bigr)$ at $t$.
+PAPER_QUOTE_END
+
+PAPER_QUOTE_BEGIN
+this splitting of the sum is not part of the Lean statement.
+PAPER_QUOTE_END
+
+PAPER_QUOTE_BEGIN
+The bridge \lean{periodicFourierHsEnergyIdentity_of_coeff}\coined{} (\file{HsEnergyIdentity.lean}) states: for every $\nu>0$ and every real $s$, the coefficient ODE and the decay property for $\nu$ (as stated above) imply the $H^s$ identity for $\nu$ and $s$.
+PAPER_QUOTE_END
+
+PAPER_QUOTE_BEGIN
+\lean{hasSum_rate_three}\coined: for every smooth, divergence-free, $\mathbb{Z}^3$-periodic $v$, the family $(1+\abs{k}^2)^3\,2\operatorname{Re}\bigl(\overline{\hat v_{k,i}}\,F_0(\hat v)_{k,i}\bigr)$ is summable over $(k,i)$, and its sum, the $H^3$ nonlinear rate of $v$, equals $-2\sum_i\int_{[0,1]^3}\bigl(1-\frac{\Delta}{4\pi^2}\bigr)^{3}v_i\,\bigl((v\cdot\nabla)v\bigr)_i\dd x$, where $\Delta=\sum_j\partial_j\partial_j$ and $((v\cdot\nabla)v)_i=\sum_l v_l\,\partial_lv_i$.
+PAPER_QUOTE_END
+
+PAPER_QUOTE_BEGIN
+For smooth, $\mathbb{Z}^3$-periodic $\varphi,\psi\colon\mathbb{R}^3\to\mathbb{R}$ and every direction $j$: \lean{cellI_ibp}\coined{} states $\int_{[0,1]^3}\partial_j\varphi\,\psi\dd x=-\int_{[0,1]^3}\varphi\,\partial_j\psi\dd x$, and \lean{cellI_ibp'}\coined{} states $\int_{[0,1]^3}\varphi\,\partial_j\psi\dd x=-\int_{[0,1]^3}\partial_j\varphi\,\psi\dd x$.
+PAPER_QUOTE_END
+
+PAPER_QUOTE_BEGIN
+For a finite sequence $L=(a_1,\dots,a_m)$ of coordinate directions let $D^L=\partial_{a_1}\cdots\partial_{a_m}$ ($D^L$ is the identity when $m=0$). \lean{DL_mul}\coined: for smooth, $\mathbb{Z}^3$-periodic $f,g\colon\mathbb{R}^3\to\mathbb{R}$ and every $L$, $D^L(fg)=\sum_{(L_1,L_2)}D^{L_1}f\,D^{L_2}g$, the sum running over the $2^m$ splittings of $L$ (each letter goes to $L_1$ or to $L_2$, order kept), counted with multiplicity.
+PAPER_QUOTE_END
+
+PAPER_QUOTE_BEGIN
+\lean{gagliardoNirenberg_cell}\coined: for smooth, $\mathbb{Z}^3$-periodic $g\colon\mathbb{R}^3\to\mathbb{R}$, every real $M$ with $\abs{g(y)}\le M$ for all $y$, and every direction $a$, $\int_{[0,1]^3}(\partial_ag)^4\dd x\le9M^2\int_{[0,1]^3}(\partial_a\partial_ag)^2\dd x$. \lean{cellI_sq_mul_abs_le}\coined: for smooth, $\mathbb{Z}^3$-periodic $g,\rho\colon\mathbb{R}^3\to\mathbb{R}$, every real $M\ge0$ with $\abs{g(y)}\le M$ for all $y$, and every $a$, $\int_{[0,1]^3}(\partial_ag)^2\abs{\rho}\dd x\le\frac M2\bigl(9\int_{[0,1]^3}(\partial_a\partial_ag)^2\dd x+\int_{[0,1]^3}\rho^2\dd x\bigr)$.
+PAPER_QUOTE_END
+
+PAPER_QUOTE_BEGIN
+Let $\norm{\nabla v}_{L^\infty}=\sup_{x}\norm{Dv(x)}$ (operator norm; the real supremum \lean{iSup}, which Lean sets to $0$ when the set is unbounded) and $Q(v)=\sum_i\sum_{w\in\{\emptyset,1,2,3\}^3}\int_{[0,1]^3}\abs{D^wv_i}^2\dd x$, where $D^w$ differentiates along the entries of $w$ that are not $\emptyset$, in order ($Q=$\,\lean{physQ}\coined).
+PAPER_QUOTE_END
+
+PAPER_QUOTE_BEGIN
+\item \lean{lower_term_bound}\coined: for every smooth, divergence-free, $\mathbb{Z}^3$-periodic $v$, every $L$ of length at most $3$, every pair $(p_1,p_2)$ of sequences with $\abs{p_1}+\abs{p_2}=\abs{L}$ and $p_1$ nonempty, and all $i,l$, $\bigl|\int_{[0,1]^3}D^Lv_i\cdot D^{p_1}v_l\,D^{p_2}\partial_lv_i\dd x\bigr|\le5\norm{\nabla v}_{L^\infty}\,Q(v)$;
+PAPER_QUOTE_END
+
+PAPER_QUOTE_BEGIN
+Call a pair $(u,p)$ \emph{maximal} for $u_0$ if it is a smooth periodic solution on $[0,T']$ with data $u_0$ for every real $T'$ with $0<T'<\Tstar(u_0)$ (Section~\ref{sec:conditional}). \emph{$H^s$ control} for $\nu$ and $s$ (\lean{PeriodicBKMHsControl}~$\nu\ s$ for $\nu>0$) means: for every smooth, divergence-free, $\mathbb{Z}^3$-periodic $u_0$, every maximal pair $(u,p)$ for $u_0$ and every real $T$ with $\Tstar(u_0)=T$, if $t\mapsto\norm{\omega(t)}_{L^\infty}$ is integrable on $[0,T]$, then there is a real $M$ with $\norm{u(t)}_{H^s}\le M$ for all $t\in[0,T)$.
+PAPER_QUOTE_END
+
+PAPER_QUOTE_BEGIN
+\lean{periodicHsBlowupAlternative}\coined: for every $\nu>0$ and $s>5/2$, every smooth, divergence-free, $\mathbb{Z}^3$-periodic $u_0$, every maximal pair $(u,p)$ for $u_0$ and every real $T$ with $\Tstar(u_0)=T$, there is no real $M$ with $\norm{u(t)}_{H^s}\le M$ for all $t\in[0,T)$.
+PAPER_QUOTE_END
+
+PAPER_QUOTE_BEGIN
+\lean{periodicBKMCriterion_of_hsControl}\coined: for every $\nu>0$ and $s>5/2$, $H^s$ control for $\nu$ and $s$ implies the BKM criterion for $\nu$ (spelled out in Section~\ref{sec:conditional}). The Lean theorems assume $\nu\ge0$; since the Props begin with $0<\nu$, for $\nu=0$ they say nothing.
+PAPER_QUOTE_END
+
+PAPER_QUOTE_BEGIN
+For every smooth, divergence-free, $\mathbb{Z}^3$-periodic $v$ (integral over $[0,1]^3$; $\norm{\nabla v}_{L^\infty}$ and $\norm{v}_{H^3}$ as in Section~\ref{sec:proved}),
+PAPER_QUOTE_END
+
+PAPER_QUOTE_BEGIN
+-2\sum_i\int_{[0,1]^3} \Bigl(1-\frac{\Delta}{4\pi^2}\Bigr)^{3}v_i\,\bigl((v\cdot\nabla)v\bigr)_i\dd x\le C\norm{\nabla v}_{L^\infty}\norm{v}_{H^3}^2 .
+PAPER_QUOTE_END
+
+PAPER_QUOTE_BEGIN
+\lean{word_bound}: for every smooth, divergence-free, $\mathbb{Z}^3$-periodic $v$ and every $L$ of length at most $3$, $\bigl|\sum_i\int_{[0,1]^3}D^Lv_i\,D^L\bigl((v\cdot\nabla)v\bigr)_i\dd x\bigr|\le315\norm{\nabla v}_{L^\infty}\,Q(v)$. \lean{physQ_le_hsSq}: for every such $v$, $Q(v)\le64\,(4\pi^2)^3\norm{v}_{H^3}^2$.
+PAPER_QUOTE_END
+
+PAPER_QUOTE_BEGIN
+There is $K\ge0$ such that for every real $R\ge2$ and every smooth, divergence-free, $\mathbb{Z}^3$-periodic $v$,
+PAPER_QUOTE_END
+
+PAPER_QUOTE_BEGIN
+\norm{V_R\nabla v}_{L^\infty}\le K(1+\log R)\norm{\omega}_{L^\infty},
+PAPER_QUOTE_END
+
+PAPER_QUOTE_BEGIN
+where $(V_R\partial_jv_i)(x)=\sum_{k\in\mathbb{Z}^3}\prod_{l}\min\bigl(1,\max(0,2-\abs{k_l}/R)\bigr)\,2\pi i\,k_j\,\hat v_{k,i}\,e^{2\pi i\,k\cdot x}$, $\norm{V_R\nabla v}_{L^\infty}=\sup_x\sum_{i,j}\abs{(V_R\partial_jv_i)(x)}$ and $\norm{\omega}_{L^\infty}=\sup_x\abs{(\nabla\times v)(x)}$ (real suprema, as above).
+PAPER_QUOTE_END
+
+PAPER_QUOTE_BEGIN
+\lean{periodicFourierCommutatorBound_of_physical}\coined: for every real $C$, if \eqref{eq:commutator} holds with constant $C$ for every smooth, divergence-free, $\mathbb{Z}^3$-periodic $v$, then for every such $v$ the family $(1+\abs{k}^2)^3\,2\operatorname{Re}\bigl(\overline{\hat v_{k,i}}\,F_0(\hat v)_{k,i}\bigr)$ is summable and the $H^3$ nonlinear rate of $v$ is at most $C\norm{\nabla v}_{L^\infty}\norm{v}_{H^3}^2$ (\lean{PeriodicFourierCommutatorBound}~$3$~$C$). \lean{periodicBKMHsControl_of_physical_lowFreq}\coined: for every $\nu>0$, if \eqref{eq:commutator} holds for some $C\ge0$ and the low-frequency bound \eqref{eq:lowfreq} holds, then $H^3$ control holds for $\nu$. \lean{periodicBKMHsControl_three_of_lowFreq}\coined: for every $\nu>0$, the low-frequency bound alone gives $H^3$ control for $\nu$.
+PAPER_QUOTE_END
+
+PAPER_QUOTE_BEGIN
+\lean{periodicBKMHsControl_three}\coined: \lean{PeriodicBKMHsControl}~$\nu$~3 for every $\nu$, with no hypotheses; since the Prop begins with $0<\nu$, this is $H^3$ control (Section~\ref{sec:proved}) for every $\nu>0$.
+PAPER_QUOTE_END
+
+PAPER_QUOTE_BEGIN
+\lean{clay_B_exact_of_hsControl}\coined: for every $\nu>0$ and $s>5/2$, if $H^s$ control holds for $\nu$ and $s$ (Section~\ref{sec:proved}) and the hypothesis \lean{PeriodicBKMIntegrability}~$\nu$ holds in the form stated in this section, then Statement~(B) holds for $\nu$, read in the model of Section~\ref{sec:model} (\lean{Clay_B_exact}~$\nu$).
+PAPER_QUOTE_END
+
+PAPER_QUOTE_BEGIN
+\lean{periodicFourierCoeffODE}\coined, \lean{periodicFourierCoeffDecay}\coined{} and \lean{periodicFourierHsEnergyIdentity}\coined{} (file \file{CoeffODE.lean}) prove the Props \lean{PeriodicFourierCoeffODE}~$\nu$, \lean{PeriodicFourierCoeffDecay}~$\nu$ and \lean{PeriodicFourierHsEnergyIdentity}~$\nu\ s$ for every real $\nu$ and $s$.
+PAPER_QUOTE_END
 
 Nothing here proves Statement (B), global regularity, or any Clay problem.
 -/

@@ -69,10 +69,6 @@
         {
           "name": "I",
           "why": "lint false positive on the short name: the paper side uses Mathlib's Complex.I, not WeightedEnstrophy.Smooth.I"
-        },
-        {
-          "name": "sum",
-          "why": "lint false positive on the short name: paper_claim_leibniz uses Lean core `List.sum` (the finite sum of a list, written out as `List.sum` in the claim), not the repository lemma PeriodicNSContinuation.PerR.sum"
         }
       ]
     }

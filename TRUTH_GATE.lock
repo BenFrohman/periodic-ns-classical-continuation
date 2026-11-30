@@ -206,13 +206,14 @@
           "PeriodicNSContinuation.clay_B_exact_of_hsControl"
         ]
       },
-      "lock_region_sha256": "2a86e9406fd2ea829312b5d5e21e7a7af12f11cb7b6765828ad858fab69534e6",
+      "lock_region_sha256": "7b139d23b3b2b789e5d26d73f10e5a1cb00a3bebc1839d68523701f18dfbcb8b",
       "certifying": false,
       "whole_paper": false,
       "reopened_reason": "Partial lock (not whole-paper): the 22 Section 3-4 statements are transcribed, quoted and kernel-checked, but Section 'Further reductions' and the other items in still_outside_any_lock are not locked yet. Merged under the author's partial-lock override (t65u): non-certifying, no certificate.",
       "still_outside_any_lock": [
         "Section 'Further reductions' items, eq_zero_of_deriv_le_mul, the R^{3/2} remark (not formalized) and the abstract/Status lists (see lock paper-statements)"
-      ]
+      ],
+      "signoff_status": "PENDING. paper_claim_leibniz was restated on 2026-11-30 with Mathlib names only (a Finset sum over the positions of the list of splittings, linked to DL_mul's List.sum by splitSum_eq); the author signs off on the readings himself."
     }
   ]
 }

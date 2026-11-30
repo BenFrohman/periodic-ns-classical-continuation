@@ -18,7 +18,7 @@ import PeriodicNSContinuation.Continuation
 # Truth Gate: additional lock "paper-statements-2" (see `TRUTH_GATE.md`)
 
 PAPER_PATH: paper/periodic-ns-classical-continuation.tex
-PAPER_SHA256: effd6bb926e424b41076cac25c4363a8d1011b48d729811b805f5d2bc764df2d
+PAPER_SHA256: 4448a72d26f6c4ac6258968eee66d1d96c0d07ffc503892bdfdc7897c02e7ff9
 PAPER_SECTION: Sections "Proved results (no hypothesis Props)" and "Conditional results"
 
 Each claim `X` has `formal_claim_X` (the statement of the repository theorem),
@@ -34,175 +34,99 @@ Navier–Stokes field), `pRate` (weighted energy rate), `pPer` (smooth and `ℤ�
 (partial derivative), `pHelm` (`1 - Δ/4π²`), `pConv` (`(v·∇)v`), `pGradSup` (`‖∇v‖_∞`),
 `pPhysQ` (`Q(v)`), `pSplits` (Leibniz splittings), `pVP`, `pLowGrad`, `pLowGradSup` (`‖V_R∇v‖_∞`).
 
-The quoted paper text for each claim (verbatim from the paper's LaTeX source; one block per claim,
-repeated where one paper sentence covers several claims):
-
-Claim `coeffODE`:
+The quoted sentences (verbatim from the paper):
 
 PAPER_QUOTE_BEGIN
-\lean{periodicFourierCoeffODE}\coined, \lean{periodicFourierCoeffDecay}\coined{} and \lean{periodicFourierHsEnergyIdentity}\coined{} (file \file{CoeffODE.lean}) prove the Props \lean{PeriodicFourierCoeffODE}, \lean{PeriodicFourierCoeffDecay}, \lean{PeriodicFourierHsEnergyIdentity} for every $\nu$ (and every $s$): each Fourier coefficient $\hat u_k(t)$ obeys the projected ODE, coefficients decay faster than any power, and
-\begin{equation}\label{eq:hs-identity}
-\frac{\mathrm d}{\mathrm dt}\norm{u}_{H^s}^2 = -2\nu\sum_{k}(1+\abs{k}^2)^s\,4\pi^2\abs{k}^2\abs{\hat u_k}^2 + \bigl(\text{nonlinear rate}\bigr).
-\end{equation}
+Notation for this section. For $v\colon\mathbb{R}^3\to\mathbb{R}^3$, $k\in\mathbb{Z}^3$ and $i\in\{1,2,3\}$ let $\hat v_{k,i}=\int_{[0,1]^3}v_i(x)\,e^{-2\pi i\,k\cdot x}\dd x$ and $\norm{v}_{H^s}^2=\sum_{k\in\mathbb{Z}^3}\sum_{i}(1+\abs{k}^2)^s\abs{\hat v_{k,i}}^2$. For $w\in\mathbb{C}^3$ let $P_kw=w-\frac{k\cdot w}{\abs{k}^2}\,k$, with $P_0w=w$. For a family $a=(a_{k,i})$ the Fourier Navier--Stokes field is $F_\nu(a)_k=-4\pi^2\nu\abs{k}^2a_k-P_k\bigl(2\pi i\sum_{m\in\mathbb{Z}^3}(a_m\cdot(k-m))\,a_{k-m}\bigr)$. The \emph{nonlinear rate} of $v$ at order $s$ is $\sum_{k,i}(1+\abs{k}^2)^s\,2\operatorname{Re}\bigl(\overline{\hat v_{k,i}}\,F_0(\hat v)_{k,i}\bigr)$, the part of the $H^s$ rate that comes from $F_0$ (the field with $\nu=0$). All sums over $\mathbb{Z}^3$ are unconditional sums (\lean{tsum}, which is $0$ for a non-summable family); smooth means $C^\infty$, and $\mathbb{Z}^3$-periodic means $\varphi(x+n)=\varphi(x)$ for all $x\in\mathbb{R}^3$ and $n\in\mathbb{Z}^3$.
 PAPER_QUOTE_END
-
-Claim `coeffDecay`:
 
 PAPER_QUOTE_BEGIN
-\lean{periodicFourierCoeffODE}\coined, \lean{periodicFourierCoeffDecay}\coined{} and \lean{periodicFourierHsEnergyIdentity}\coined{} (file \file{CoeffODE.lean}) prove the Props \lean{PeriodicFourierCoeffODE}, \lean{PeriodicFourierCoeffDecay}, \lean{PeriodicFourierHsEnergyIdentity} for every $\nu$ (and every $s$): each Fourier coefficient $\hat u_k(t)$ obeys the projected ODE, coefficients decay faster than any power, and
-\begin{equation}\label{eq:hs-identity}
-\frac{\mathrm d}{\mathrm dt}\norm{u}_{H^s}^2 = -2\nu\sum_{k}(1+\abs{k}^2)^s\,4\pi^2\abs{k}^2\abs{\hat u_k}^2 + \bigl(\text{nonlinear rate}\bigr).
-\end{equation}
+Each of these Props begins with the hypothesis $0<\nu$, so the theorems state the following for every $\nu>0$, every field $u_0$ and every pair $(u,p)$ that is a smooth periodic solution on $[0,T]$ with data $u_0$ (as defined in Section~\ref{sec:conditional}); for $\nu\le0$ they say nothing. Coefficient ODE: for every $t\in(0,T)$, $k\in\mathbb{Z}^3$ and $i$, the function $\tau\mapsto\hat u_{k,i}(\tau)$ has derivative $F_\nu(\hat u(t))_{k,i}$ at $t$. Decay: for every real $r$ there is $B\ge0$ with $\abs{\hat u_{k,i}(t)}\le B(1+\abs{k}^2)^{-r}$ and $\abs{F_\nu(\hat u(t))_{k,i}}\le B(1+\abs{k}^2)^{-r}$ for all $t\in[0,T]$, $k$ and $i$. $H^s$ identity (every real $s$): $t\mapsto\norm{u(t)}_{H^s}^2$ is continuous on $[0,T]$, and for every $t\in(0,T)$ the family $(1+\abs{k}^2)^s\,2\operatorname{Re}\bigl(\overline{\hat u_{k,i}(t)}\,F_\nu(\hat u(t))_{k,i}\bigr)$ is summable over $(k,i)$ and $t\mapsto\norm{u(t)}_{H^s}^2$ has derivative $\sum_{k,i}(1+\abs{k}^2)^s\,2\operatorname{Re}\bigl(\overline{\hat u_{k,i}(t)}\,F_\nu(\hat u(t))_{k,i}\bigr)$ at $t$.
 PAPER_QUOTE_END
-
-Claim `hsIdentity`:
 
 PAPER_QUOTE_BEGIN
-\lean{periodicFourierCoeffODE}\coined, \lean{periodicFourierCoeffDecay}\coined{} and \lean{periodicFourierHsEnergyIdentity}\coined{} (file \file{CoeffODE.lean}) prove the Props \lean{PeriodicFourierCoeffODE}, \lean{PeriodicFourierCoeffDecay}, \lean{PeriodicFourierHsEnergyIdentity} for every $\nu$ (and every $s$): each Fourier coefficient $\hat u_k(t)$ obeys the projected ODE, coefficients decay faster than any power, and
-\begin{equation}\label{eq:hs-identity}
-\frac{\mathrm d}{\mathrm dt}\norm{u}_{H^s}^2 = -2\nu\sum_{k}(1+\abs{k}^2)^s\,4\pi^2\abs{k}^2\abs{\hat u_k}^2 + \bigl(\text{nonlinear rate}\bigr).
-\end{equation}
+this splitting of the sum is not part of the Lean statement.
 PAPER_QUOTE_END
-
-Claim `hsIdentityOfCoeff`:
 
 PAPER_QUOTE_BEGIN
-The bridge is \lean{periodicFourierHsEnergyIdentity_of_coeff}\coined{} (\file{HsEnergyIdentity.lean}).
+The bridge \lean{periodicFourierHsEnergyIdentity_of_coeff}\coined{} (\file{HsEnergyIdentity.lean}) states: for every $\nu>0$ and every real $s$, the coefficient ODE and the decay property for $\nu$ (as stated above) imply the $H^s$ identity for $\nu$ and $s$.
 PAPER_QUOTE_END
-
-Claim `rateThree`:
 
 PAPER_QUOTE_BEGIN
-\lean{hasSum_rate_three}\coined: the Fourier-side $H^3$ nonlinear rate is summable and equals
-\[
--2\sum_i\int \Bigl(1-\frac{\Delta}{4\pi^2}\Bigr)^{3} v_i\,\bigl((v\cdot\nabla)v\bigr)_i\dd x .
-\]
+\lean{hasSum_rate_three}\coined: for every smooth, divergence-free, $\mathbb{Z}^3$-periodic $v$, the family $(1+\abs{k}^2)^3\,2\operatorname{Re}\bigl(\overline{\hat v_{k,i}}\,F_0(\hat v)_{k,i}\bigr)$ is summable over $(k,i)$, and its sum, the $H^3$ nonlinear rate of $v$, equals $-2\sum_i\int_{[0,1]^3}\bigl(1-\frac{\Delta}{4\pi^2}\bigr)^{3}v_i\,\bigl((v\cdot\nabla)v\bigr)_i\dd x$, where $\Delta=\sum_j\partial_j\partial_j$ and $((v\cdot\nabla)v)_i=\sum_l v_l\,\partial_lv_i$.
 PAPER_QUOTE_END
-
-Claim `ibp`:
 
 PAPER_QUOTE_BEGIN
-Proved: unit-cell integration by parts \lean{cellI_ibp}\coined, \lean{cellI_ibp'}\coined; Leibniz rule \lean{DL_mul}\coined; Gagliardo--Nirenberg on the cell \lean{gagliardoNirenberg_cell}\coined{} and \lean{cellI_sq_mul_abs_le}\coined; and
+For smooth, $\mathbb{Z}^3$-periodic $\varphi,\psi\colon\mathbb{R}^3\to\mathbb{R}$ and every direction $j$: \lean{cellI_ibp}\coined{} states $\int_{[0,1]^3}\partial_j\varphi\,\psi\dd x=-\int_{[0,1]^3}\varphi\,\partial_j\psi\dd x$, and \lean{cellI_ibp'}\coined{} states $\int_{[0,1]^3}\varphi\,\partial_j\psi\dd x=-\int_{[0,1]^3}\partial_j\varphi\,\psi\dd x$.
 PAPER_QUOTE_END
-
-Claim `ibpRight`:
 
 PAPER_QUOTE_BEGIN
-Proved: unit-cell integration by parts \lean{cellI_ibp}\coined, \lean{cellI_ibp'}\coined; Leibniz rule \lean{DL_mul}\coined; Gagliardo--Nirenberg on the cell \lean{gagliardoNirenberg_cell}\coined{} and \lean{cellI_sq_mul_abs_le}\coined; and
+For a finite sequence $L=(a_1,\dots,a_m)$ of coordinate directions let $D^L=\partial_{a_1}\cdots\partial_{a_m}$ ($D^L$ is the identity when $m=0$). \lean{DL_mul}\coined: for smooth, $\mathbb{Z}^3$-periodic $f,g\colon\mathbb{R}^3\to\mathbb{R}$ and every $L$, $D^L(fg)=\sum_{(L_1,L_2)}D^{L_1}f\,D^{L_2}g$, the sum running over the $2^m$ splittings of $L$ (each letter goes to $L_1$ or to $L_2$, order kept), counted with multiplicity.
 PAPER_QUOTE_END
-
-Claim `leibniz`:
 
 PAPER_QUOTE_BEGIN
-Proved: unit-cell integration by parts \lean{cellI_ibp}\coined, \lean{cellI_ibp'}\coined; Leibniz rule \lean{DL_mul}\coined; Gagliardo--Nirenberg on the cell \lean{gagliardoNirenberg_cell}\coined{} and \lean{cellI_sq_mul_abs_le}\coined; and
+\lean{gagliardoNirenberg_cell}\coined: for smooth, $\mathbb{Z}^3$-periodic $g\colon\mathbb{R}^3\to\mathbb{R}$, every real $M$ with $\abs{g(y)}\le M$ for all $y$, and every direction $a$, $\int_{[0,1]^3}(\partial_ag)^4\dd x\le9M^2\int_{[0,1]^3}(\partial_a\partial_ag)^2\dd x$. \lean{cellI_sq_mul_abs_le}\coined: for smooth, $\mathbb{Z}^3$-periodic $g,\rho\colon\mathbb{R}^3\to\mathbb{R}$, every real $M\ge0$ with $\abs{g(y)}\le M$ for all $y$, and every $a$, $\int_{[0,1]^3}(\partial_ag)^2\abs{\rho}\dd x\le\frac M2\bigl(9\int_{[0,1]^3}(\partial_a\partial_ag)^2\dd x+\int_{[0,1]^3}\rho^2\dd x\bigr)$.
 PAPER_QUOTE_END
-
-Claim `gn`:
 
 PAPER_QUOTE_BEGIN
-Proved: unit-cell integration by parts \lean{cellI_ibp}\coined, \lean{cellI_ibp'}\coined; Leibniz rule \lean{DL_mul}\coined; Gagliardo--Nirenberg on the cell \lean{gagliardoNirenberg_cell}\coined{} and \lean{cellI_sq_mul_abs_le}\coined; and
+Let $\norm{\nabla v}_{L^\infty}=\sup_{x}\norm{Dv(x)}$ (operator norm; the real supremum \lean{iSup}, which Lean sets to $0$ when the set is unbounded) and $Q(v)=\sum_i\sum_{w\in\{\emptyset,1,2,3\}^3}\int_{[0,1]^3}\abs{D^wv_i}^2\dd x$, where $D^w$ differentiates along the entries of $w$ that are not $\emptyset$, in order ($Q=$\,\lean{physQ}\coined).
 PAPER_QUOTE_END
-
-Claim `sqMulAbs`:
 
 PAPER_QUOTE_BEGIN
-Proved: unit-cell integration by parts \lean{cellI_ibp}\coined, \lean{cellI_ibp'}\coined; Leibniz rule \lean{DL_mul}\coined; Gagliardo--Nirenberg on the cell \lean{gagliardoNirenberg_cell}\coined{} and \lean{cellI_sq_mul_abs_le}\coined; and
+\item \lean{lower_term_bound}\coined: for every smooth, divergence-free, $\mathbb{Z}^3$-periodic $v$, every $L$ of length at most $3$, every pair $(p_1,p_2)$ of sequences with $\abs{p_1}+\abs{p_2}=\abs{L}$ and $p_1$ nonempty, and all $i,l$, $\bigl|\int_{[0,1]^3}D^Lv_i\cdot D^{p_1}v_l\,D^{p_2}\partial_lv_i\dd x\bigr|\le5\norm{\nabla v}_{L^\infty}\,Q(v)$;
 PAPER_QUOTE_END
-
-Claim `lowerTerm`:
 
 PAPER_QUOTE_BEGIN
-\item \lean{lower_term_bound}\coined: every lower-order Leibniz term (first factor of order $\ge1$) satisfies
-\[
-\Bigl|\int D^L v_i\cdot D^{p_1}v_l\, D^{p_2}\partial_l v_i\dd x\Bigr|\le 5\norm{\nabla v}_{L^\infty}\,Q(v),
-\]
-with $Q=$\,\lean{physQ}\coined;
+Call a pair $(u,p)$ \emph{maximal} for $u_0$ if it is a smooth periodic solution on $[0,T']$ with data $u_0$ for every real $T'$ with $0<T'<\Tstar(u_0)$ (Section~\ref{sec:conditional}). \emph{$H^s$ control} for $\nu$ and $s$ (\lean{PeriodicBKMHsControl}~$\nu\ s$ for $\nu>0$) means: for every smooth, divergence-free, $\mathbb{Z}^3$-periodic $u_0$, every maximal pair $(u,p)$ for $u_0$ and every real $T$ with $\Tstar(u_0)=T$, if $t\mapsto\norm{\omega(t)}_{L^\infty}$ is integrable on $[0,T]$, then there is a real $M$ with $\norm{u(t)}_{H^s}\le M$ for all $t\in[0,T)$.
 PAPER_QUOTE_END
-
-Claim `blowup`:
 
 PAPER_QUOTE_BEGIN
-\lean{periodicBKMCriterion_of_hsControl}\coined: for $\nu\ge0$, $s>5/2$, \lean{PeriodicBKMHsControl}~$\nu\ s$ implies \lean{PeriodicBKMCriterion}~$\nu$ (the $H^s$ blow-up alternative is proved).
+\lean{periodicHsBlowupAlternative}\coined: for every $\nu>0$ and $s>5/2$, every smooth, divergence-free, $\mathbb{Z}^3$-periodic $u_0$, every maximal pair $(u,p)$ for $u_0$ and every real $T$ with $\Tstar(u_0)=T$, there is no real $M$ with $\norm{u(t)}_{H^s}\le M$ for all $t\in[0,T)$.
 PAPER_QUOTE_END
-
-Claim `continuation`:
 
 PAPER_QUOTE_BEGIN
-\lean{periodicBKMCriterion_of_hsControl}\coined: for $\nu\ge0$, $s>5/2$, \lean{PeriodicBKMHsControl}~$\nu\ s$ implies \lean{PeriodicBKMCriterion}~$\nu$ (the $H^s$ blow-up alternative is proved).
+\lean{periodicBKMCriterion_of_hsControl}\coined: for every $\nu>0$ and $s>5/2$, $H^s$ control for $\nu$ and $s$ implies the BKM criterion for $\nu$ (spelled out in Section~\ref{sec:conditional}). The Lean theorems assume $\nu\ge0$; since the Props begin with $0<\nu$, for $\nu=0$ they say nothing.
 PAPER_QUOTE_END
-
-Claim `physBound`:
 
 PAPER_QUOTE_BEGIN
-For smooth periodic divergence-free $v$,
-\begin{equation}\label{eq:commutator}
--2\sum_i\int \Bigl(1-\frac{\Delta}{4\pi^2}\Bigr)^{3}v_i\,\bigl((v\cdot\nabla)v\bigr)_i\dd x\le C\norm{\nabla v}_{L^\infty}\norm{v}_{H^3}^2 .
-\end{equation}
-\emph{Status:} \textbf{proved} in \file{CommutatorAssembly.lean}: \lean{periodicPhysicalCommutatorBound}\coined{} gives it with $C=2\cdot64\cdot315\cdot64\,(4\pi^2)^3$, from \lean{lower_term_bound}, \lean{top_term_zero}, \lean{word_bound}\coined{} and \lean{physQ_le_hsSq}\coined. No longer a hypothesis.
+For every smooth, divergence-free, $\mathbb{Z}^3$-periodic $v$ (integral over $[0,1]^3$; $\norm{\nabla v}_{L^\infty}$ and $\norm{v}_{H^3}$ as in Section~\ref{sec:proved}),
 PAPER_QUOTE_END
-
-Claim `wordBound`:
 
 PAPER_QUOTE_BEGIN
-\emph{Status:} \textbf{proved} in \file{CommutatorAssembly.lean}: \lean{periodicPhysicalCommutatorBound}\coined{} gives it with $C=2\cdot64\cdot315\cdot64\,(4\pi^2)^3$, from \lean{lower_term_bound}, \lean{top_term_zero}, \lean{word_bound}\coined{} and \lean{physQ_le_hsSq}\coined. No longer a hypothesis.
+-2\sum_i\int_{[0,1]^3} \Bigl(1-\frac{\Delta}{4\pi^2}\Bigr)^{3}v_i\,\bigl((v\cdot\nabla)v\bigr)_i\dd x\le C\norm{\nabla v}_{L^\infty}\norm{v}_{H^3}^2 .
 PAPER_QUOTE_END
-
-Claim `physQLe`:
 
 PAPER_QUOTE_BEGIN
-\emph{Status:} \textbf{proved} in \file{CommutatorAssembly.lean}: \lean{periodicPhysicalCommutatorBound}\coined{} gives it with $C=2\cdot64\cdot315\cdot64\,(4\pi^2)^3$, from \lean{lower_term_bound}, \lean{top_term_zero}, \lean{word_bound}\coined{} and \lean{physQ_le_hsSq}\coined. No longer a hypothesis.
+\lean{word_bound}: for every smooth, divergence-free, $\mathbb{Z}^3$-periodic $v$ and every $L$ of length at most $3$, $\bigl|\sum_i\int_{[0,1]^3}D^Lv_i\,D^L\bigl((v\cdot\nabla)v\bigr)_i\dd x\bigr|\le315\norm{\nabla v}_{L^\infty}\,Q(v)$. \lean{physQ_le_hsSq}: for every such $v$, $Q(v)\le64\,(4\pi^2)^3\norm{v}_{H^3}^2$.
 PAPER_QUOTE_END
-
-Claim `lowFreq`:
 
 PAPER_QUOTE_BEGIN
-There is $K\ge0$ such that for all $R\ge2$,
-\begin{equation}\label{eq:lowfreq}
-\norm{V_R\nabla v}_{L^\infty}\le K(1+\log R)\norm{\omega}_{L^\infty}.
-\end{equation}
-\emph{Status:} \textbf{proved} in \file{LowFreqAssembly.lean} (\lean{periodicLowFreqVorticityBound}\coined).
+There is $K\ge0$ such that for every real $R\ge2$ and every smooth, divergence-free, $\mathbb{Z}^3$-periodic $v$,
 PAPER_QUOTE_END
-
-Claim `fourierOfPhys`:
 
 PAPER_QUOTE_BEGIN
-\lean{periodicFourierCommutatorBound_of_physical}\coined: \lean{PeriodicPhysicalCommutatorBound}~$C$ $\Rightarrow$ \lean{PeriodicFourierCommutatorBound}~$3$~$C$. \lean{periodicBKMHsControl_of_physical_lowFreq}\coined: $(\exists C\ge0,$ \lean{PeriodicPhysicalCommutatorBound}~$C$$)$ and \lean{PeriodicLowFreqVorticityBound} give \lean{PeriodicBKMHsControl}~$\nu$~3. Combined with the proved bound: \lean{periodicBKMHsControl_three_of_lowFreq}\coined{} gives \lean{PeriodicBKMHsControl}~$\nu$~3 from \lean{PeriodicLowFreqVorticityBound} alone.
+\norm{V_R\nabla v}_{L^\infty}\le K(1+\log R)\norm{\omega}_{L^\infty},
 PAPER_QUOTE_END
-
-Claim `ctrlOfPhysLow`:
 
 PAPER_QUOTE_BEGIN
-\lean{periodicFourierCommutatorBound_of_physical}\coined: \lean{PeriodicPhysicalCommutatorBound}~$C$ $\Rightarrow$ \lean{PeriodicFourierCommutatorBound}~$3$~$C$. \lean{periodicBKMHsControl_of_physical_lowFreq}\coined: $(\exists C\ge0,$ \lean{PeriodicPhysicalCommutatorBound}~$C$$)$ and \lean{PeriodicLowFreqVorticityBound} give \lean{PeriodicBKMHsControl}~$\nu$~3. Combined with the proved bound: \lean{periodicBKMHsControl_three_of_lowFreq}\coined{} gives \lean{PeriodicBKMHsControl}~$\nu$~3 from \lean{PeriodicLowFreqVorticityBound} alone.
+where $(V_R\partial_jv_i)(x)=\sum_{k\in\mathbb{Z}^3}\prod_{l}\min\bigl(1,\max(0,2-\abs{k_l}/R)\bigr)\,2\pi i\,k_j\,\hat v_{k,i}\,e^{2\pi i\,k\cdot x}$, $\norm{V_R\nabla v}_{L^\infty}=\sup_x\sum_{i,j}\abs{(V_R\partial_jv_i)(x)}$ and $\norm{\omega}_{L^\infty}=\sup_x\abs{(\nabla\times v)(x)}$ (real suprema, as above).
 PAPER_QUOTE_END
-
-Claim `ctrlOfLow`:
 
 PAPER_QUOTE_BEGIN
-\lean{periodicFourierCommutatorBound_of_physical}\coined: \lean{PeriodicPhysicalCommutatorBound}~$C$ $\Rightarrow$ \lean{PeriodicFourierCommutatorBound}~$3$~$C$. \lean{periodicBKMHsControl_of_physical_lowFreq}\coined: $(\exists C\ge0,$ \lean{PeriodicPhysicalCommutatorBound}~$C$$)$ and \lean{PeriodicLowFreqVorticityBound} give \lean{PeriodicBKMHsControl}~$\nu$~3. Combined with the proved bound: \lean{periodicBKMHsControl_three_of_lowFreq}\coined{} gives \lean{PeriodicBKMHsControl}~$\nu$~3 from \lean{PeriodicLowFreqVorticityBound} alone.
+\lean{periodicFourierCommutatorBound_of_physical}\coined: for every real $C$, if \eqref{eq:commutator} holds with constant $C$ for every smooth, divergence-free, $\mathbb{Z}^3$-periodic $v$, then for every such $v$ the family $(1+\abs{k}^2)^3\,2\operatorname{Re}\bigl(\overline{\hat v_{k,i}}\,F_0(\hat v)_{k,i}\bigr)$ is summable and the $H^3$ nonlinear rate of $v$ is at most $C\norm{\nabla v}_{L^\infty}\norm{v}_{H^3}^2$ (\lean{PeriodicFourierCommutatorBound}~$3$~$C$). \lean{periodicBKMHsControl_of_physical_lowFreq}\coined: for every $\nu>0$, if \eqref{eq:commutator} holds for some $C\ge0$ and the low-frequency bound \eqref{eq:lowfreq} holds, then $H^3$ control holds for $\nu$. \lean{periodicBKMHsControl_three_of_lowFreq}\coined: for every $\nu>0$, the low-frequency bound alone gives $H^3$ control for $\nu$.
 PAPER_QUOTE_END
-
-Claim `ctrlThree`:
 
 PAPER_QUOTE_BEGIN
-\lean{periodicBKMHsControl_three}\coined: \lean{PeriodicBKMHsControl}~$\nu$~3 for every $\nu$, with no hypotheses.
+\lean{periodicBKMHsControl_three}\coined: \lean{PeriodicBKMHsControl}~$\nu$~3 for every $\nu$, with no hypotheses; since the Prop begins with $0<\nu$, this is $H^3$ control (Section~\ref{sec:proved}) for every $\nu>0$.
 PAPER_QUOTE_END
-
-Claim `clayBOfCtrl`:
 
 PAPER_QUOTE_BEGIN
-\lean{clay_B_exact_of_hsControl}\coined: for $s>5/2$, \lean{PeriodicBKMHsControl}~$\nu\ s$ and \lean{PeriodicBKMIntegrability}~$\nu$ give \lean{Clay_B_exact}~$\nu$.
+\lean{clay_B_exact_of_hsControl}\coined: for every $\nu>0$ and $s>5/2$, if $H^s$ control holds for $\nu$ and $s$ (Section~\ref{sec:proved}) and the hypothesis \lean{PeriodicBKMIntegrability}~$\nu$ holds in the form stated in this section, then Statement~(B) holds for $\nu$, read in the model of Section~\ref{sec:model} (\lean{Clay_B_exact}~$\nu$).
 PAPER_QUOTE_END
 
-Readings pending the author's sign-off (the paper is not changed here; `certifying` stays false):
-* `coeffODE`, `coeffDecay`, `hsIdentity`, `hsIdentityOfCoeff`, `ctrlThree`: the paper says "for every
-  $\nu$"; the paper side reads `0 < ν` (the repository Props begin with `0 < ν`, so they say nothing
-  for `ν ≤ 0`).
-* `blowup`, `continuation`: the paper says "for $\nu\ge0$"; the paper side reads `0 < ν`.
-* `ibp`, `ibpRight`, `leibniz`, `gn`, `sqMulAbs`, `hsIdentityOfCoeff`, `wordBound`, `physQLe`: the
-  paper only names the lemma; the formula (and the constants `9`, `315`, `64 (4π²)³`) is not stated
-  in the paper.
-* `lowerTerm`: the restriction `L.length ≤ 3` is not in the quoted sentence.
-* `rateThree`: the quoted sentence states no hypothesis on `v`; the paper side requires `pDatum v`.
+PAPER_QUOTE_BEGIN
+\lean{periodicFourierCoeffODE}\coined, \lean{periodicFourierCoeffDecay}\coined{} and \lean{periodicFourierHsEnergyIdentity}\coined{} (file \file{CoeffODE.lean}) prove the Props \lean{PeriodicFourierCoeffODE}~$\nu$, \lean{PeriodicFourierCoeffDecay}~$\nu$ and \lean{PeriodicFourierHsEnergyIdentity}~$\nu\ s$ for every real $\nu$ and $s$.
+PAPER_QUOTE_END
 
 Nothing here proves Statement (B), global regularity, or any Clay problem.
 -/
@@ -431,12 +355,10 @@ def paper_claim_ibpRight : Prop :=
 def formal_claim_leibniz : Prop :=
   ∀ f g : EuclideanSpace ℝ (Fin 3) → ℝ, PerR f → PerR g → ∀ L : List (Fin 3),
     DL L (fun y => f y * g y) = fun y => ((splits L).map fun q => DL q.1 f y * DL q.2 g y).sum
-/-- Paper: the Leibniz rule for `D^L`:
-`D^L(fg) = Σ_{(L₁,L₂)} D^{L₁}f · D^{L₂}g`, the sum over the `2^m` splittings of `L`. -/
+/-- Paper: the Leibniz rule for `D^L`. -/
 def paper_claim_leibniz : Prop :=
   ∀ f g : EuclideanSpace ℝ (Fin 3) → ℝ, pPer f → pPer g → ∀ L : List (Fin 3),
-    pD L (fun y => f y * g y) = fun y =>
-      ∑ i : Fin (pSplits L).length, pD (pSplits L)[i.1].1 f y * pD (pSplits L)[i.1].2 g y
+    pD L (fun y => f y * g y) = fun y => List.sum ((pSplits L).map fun q => pD q.1 f y * pD q.2 g y)
 
 /-- `gagliardoNirenberg_cell`. -/
 def formal_claim_gn : Prop :=
@@ -567,31 +489,6 @@ theorem hsSq_eq (s : ℝ) (v : VelocityField) : hsSq s v = pHsSq s v := by
   rw [hsNorm_eq]
   exact Real.sq_sqrt (tsum_nonneg fun q => by unfold pW; positivity)
 
-theorem sobW_eq (s : ℝ) (k : Fin 3 → ℤ) : TorusFourierNS.sobW s k = pW s k := by
-  simp only [TorusFourierNS.sobW, pW]
-
-theorem ns_apply (ν : ℝ) (a : (Fin 3 → ℤ) → Fin 3 → ℂ) (k : Fin 3 → ℤ) (i : Fin 3) :
-    fourierNSField ν a k i = pNS ν a k i := by
-  simp only [fourierNSField, pNS, TorusFourierNS.viscCoeff, TorusFourierNS.ksq, TorusFourierNS.kvec,
-    TorusFourierNS.lerayP, pLeray, TorusFourierNS.dot]
-
-theorem ns_eq (ν : ℝ) (a : (Fin 3 → ℤ) → Fin 3 → ℂ) : fourierNSField ν a = pNS ν a := by
-  funext k i
-  exact ns_apply ν a k i
-
-theorem nl_eq (a : (Fin 3 → ℤ) → Fin 3 → ℂ) : nlField a = pNS 0 a := by
-  funext k i
-  rw [nlField, ns_apply]
-
-theorem rate_eq (s : ℝ) (Φ a : (Fin 3 → ℤ) → Fin 3 → ℂ) : rateOf s Φ a = pRate s Φ a := by
-  simp only [rateOf, pRate, sobW_eq]
-
-/-- The Leibniz sum over the splittings, indexed by `Fin (pSplits L).length`, is the list sum
-(Mathlib's `Fin.sum_univ_fun_getElem`). -/
-theorem splitSum_eq (L : List (Fin 3)) (F : List (Fin 3) × List (Fin 3) → ℝ) :
-    ∑ i : Fin (pSplits L).length, F (pSplits L)[i.1] = ((pSplits L).map F).sum :=
-  Fin.sum_univ_fun_getElem (pSplits L) F
-
 theorem DL_apply (L : List (Fin 3)) (φ : EuclideanSpace ℝ (Fin 3) → ℝ) (y : EuclideanSpace ℝ (Fin 3)) :
     DL L φ y = pD L φ y := by
   rw [TruthGatePaper.DL_eq]
@@ -611,32 +508,62 @@ theorem per_iff (φ : EuclideanSpace ℝ (Fin 3) → ℝ) : PerR φ ↔ pPer φ 
   · intro h
     exact And.intro h.1 ((TruthGate.periodic_iff φ).1 (h.2 : IsZ3Periodic φ))
 
+/-- The repository Fourier field is the paper's `F_ν`, entry by entry (unfolding only). -/
+theorem ns_apply (ν : ℝ) (a : (Fin 3 → ℤ) → Fin 3 → ℂ) (k : Fin 3 → ℤ) (i : Fin 3) :
+    fourierNSField ν a k i = pNS ν a k i := by
+  unfold fourierNSField pNS pLeray TorusFourierNS.lerayP TorusFourierNS.viscCoeff
+    TorusFourierNS.dot TorusFourierNS.ksq TorusFourierNS.kvec
+  rfl
+
+theorem nl_apply (a : (Fin 3 → ℤ) → Fin 3 → ℂ) (k : Fin 3 → ℤ) (i : Fin 3) :
+    nlField a k i = pNS 0 a k i :=
+  ns_apply 0 a k i
+
+theorem ns_eq (ν : ℝ) (a : (Fin 3 → ℤ) → Fin 3 → ℂ) : fourierNSField ν a = pNS ν a :=
+  funext fun k => funext fun i => ns_apply ν a k i
+
+theorem nl_eq (a : (Fin 3 → ℤ) → Fin 3 → ℂ) : nlField a = pNS 0 a :=
+  funext fun k => funext fun i => nl_apply a k i
+
+theorem sobW_eq (s : ℝ) (k : Fin 3 → ℤ) : TorusFourierNS.sobW s k = pW s k := rfl
+
+theorem rateOf_eq (s : ℝ) (F a : (Fin 3 → ℤ) → Fin 3 → ℂ) : rateOf s F a = pRate s F a := rfl
+
 theorem ode_iff (ν : ℝ) : PeriodicFourierCoeffODE ν ↔ (0 < ν → pODE ν) := by
   unfold PeriodicFourierCoeffODE pODE
-  simp only [ns_eq, fc_eq]
   constructor
-  · intro h hν u₀ u p T hs
-    exact h hν u₀ u p T ((TruthGate.solOn_iff ν u₀ T u p).2 hs)
-  · intro h hν u₀ u p T hs
-    exact h hν u₀ u p T ((TruthGate.solOn_iff ν u₀ T u p).1 hs)
+  · intro h hν u₀ u p T hs t ht k i
+    have h1 := h hν u₀ u p T ((TruthGate.solOn_iff ν u₀ T u p).2 hs) t ht k i
+    simp only [ns_eq, ns_apply, nl_eq, nl_apply, fc_eq, sobW_eq, rateOf_eq, hsSq_eq] at h1
+    exact h1
+  · intro h hν u₀ u p T hs t ht k i
+    have h1 := h hν u₀ u p T ((TruthGate.solOn_iff ν u₀ T u p).1 hs) t ht k i
+    simp only [ns_eq, ns_apply, nl_eq, nl_apply, fc_eq, sobW_eq, rateOf_eq, hsSq_eq]
+    exact h1
 
 theorem decay_iff (ν : ℝ) : PeriodicFourierCoeffDecay ν ↔ (0 < ν → pDecay ν) := by
   unfold PeriodicFourierCoeffDecay pDecay
-  simp only [ns_eq, fc_eq, sobW_eq]
   constructor
-  · intro h hν u₀ u p T hs
-    exact h hν u₀ u p T ((TruthGate.solOn_iff ν u₀ T u p).2 hs)
-  · intro h hν u₀ u p T hs
-    exact h hν u₀ u p T ((TruthGate.solOn_iff ν u₀ T u p).1 hs)
+  · intro h hν u₀ u p T hs r
+    have h1 := h hν u₀ u p T ((TruthGate.solOn_iff ν u₀ T u p).2 hs) r
+    simp only [ns_eq, ns_apply, nl_eq, nl_apply, fc_eq, sobW_eq, rateOf_eq, hsSq_eq] at h1
+    exact h1
+  · intro h hν u₀ u p T hs r
+    have h1 := h hν u₀ u p T ((TruthGate.solOn_iff ν u₀ T u p).1 hs) r
+    simp only [ns_eq, ns_apply, nl_eq, nl_apply, fc_eq, sobW_eq, rateOf_eq, hsSq_eq]
+    exact h1
 
 theorem hsid_iff (ν s : ℝ) : PeriodicFourierHsEnergyIdentity ν s ↔ (0 < ν → pHsId ν s) := by
   unfold PeriodicFourierHsEnergyIdentity pHsId
-  simp only [ns_eq, fc_eq, sobW_eq, rate_eq, hsSq_eq]
   constructor
   · intro h hν u₀ u p T hs
-    exact h hν u₀ u p T ((TruthGate.solOn_iff ν u₀ T u p).2 hs)
+    have h1 := h hν u₀ u p T ((TruthGate.solOn_iff ν u₀ T u p).2 hs)
+    simp only [ns_eq, ns_apply, nl_eq, nl_apply, fc_eq, sobW_eq, rateOf_eq, hsSq_eq] at h1
+    exact h1
   · intro h hν u₀ u p T hs
-    exact h hν u₀ u p T ((TruthGate.solOn_iff ν u₀ T u p).1 hs)
+    have h1 := h hν u₀ u p T ((TruthGate.solOn_iff ν u₀ T u p).1 hs)
+    simp only [ns_eq, ns_apply, nl_eq, nl_apply, fc_eq, sobW_eq, rateOf_eq, hsSq_eq]
+    exact h1
 
 theorem physComm_iff (C₀ : ℝ) : PeriodicPhysicalCommutatorBound C₀ ↔ pPhysComm C₀ := by
   unfold PeriodicPhysicalCommutatorBound pPhysComm
@@ -651,12 +578,15 @@ theorem physComm_iff (C₀ : ℝ) : PeriodicPhysicalCommutatorBound C₀ ↔ pPh
 
 theorem fourierComm_iff (C₀ : ℝ) : PeriodicFourierCommutatorBound 3 C₀ ↔ pFourierComm C₀ := by
   unfold PeriodicFourierCommutatorBound pFourierComm
-  simp only [nl_eq, fc_eq, sobW_eq, rate_eq, hsSq_eq]
   constructor
   · intro h v hv
-    exact h v ((data_iff' v).2 hv)
+    have h1 := h v ((data_iff' v).2 hv)
+    simp only [ns_eq, ns_apply, nl_eq, nl_apply, fc_eq, sobW_eq, rateOf_eq, hsSq_eq] at h1
+    exact h1
   · intro h v hv
-    exact h v ((data_iff' v).1 hv)
+    have h1 := h v ((data_iff' v).1 hv)
+    simp only [ns_eq, ns_apply, nl_eq, nl_apply, fc_eq, sobW_eq, rateOf_eq, hsSq_eq]
+    exact h1
 
 theorem lowFreq_iff : PeriodicLowFreqVorticityBound ↔ pLowFreq := by
   unfold PeriodicLowFreqVorticityBound pLowFreq
@@ -719,12 +649,15 @@ theorem intended_correspondence_hsIdentityOfCoeff :
 
 theorem intended_correspondence_rateThree : formal_claim_rateThree ↔ paper_claim_rateThree := by
   unfold formal_claim_rateThree paper_claim_rateThree
-  simp only [nl_eq, fc_eq, sobW_eq]
   constructor
   · intro h v hv
-    exact h v ((data_iff' v).2 hv)
+    have h1 := h v ((data_iff' v).2 hv)
+    simp only [ns_eq, ns_apply, nl_eq, nl_apply, fc_eq, sobW_eq, rateOf_eq, hsSq_eq] at h1
+    exact h1
   · intro h v hv
-    exact h v ((data_iff' v).1 hv)
+    have h1 := h v ((data_iff' v).1 hv)
+    simp only [ns_eq, ns_apply, nl_eq, nl_apply, fc_eq, sobW_eq, rateOf_eq, hsSq_eq]
+    exact h1
 
 theorem intended_correspondence_ibp : formal_claim_ibp ↔ paper_claim_ibp := by
   constructor
@@ -745,14 +678,11 @@ theorem intended_correspondence_leibniz : formal_claim_leibniz ↔ paper_claim_l
   · intro h f g hf hg L
     have := h f g ((per_iff f).2 hf) ((per_iff g).2 hg) L
     simp only [TruthGatePaper.DL_eq, DL_apply, splits_eq] at this
-    funext y
-    rw [splitSum_eq L (fun q => pD q.1 f y * pD q.2 g y), this]
+    exact this
   · intro h f g hf hg L
     have := h f g ((per_iff f).1 hf) ((per_iff g).1 hg) L
-    funext y
-    simp only [DL_apply, splits_eq]
-    rw [this]
-    exact splitSum_eq L (fun q => pD q.1 f y * pD q.2 g y)
+    simp only [TruthGatePaper.DL_eq, DL_apply, splits_eq]
+    exact this
 
 theorem intended_correspondence_gn : formal_claim_gn ↔ paper_claim_gn := by
   constructor

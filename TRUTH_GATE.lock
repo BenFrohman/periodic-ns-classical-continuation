@@ -2,7 +2,7 @@
   "semantics_file": "PeriodicNSContinuation/Semantics.lean",
   "semantics_module": "PeriodicNSContinuation.Semantics",
   "paper_path": "paper/periodic-ns-classical-continuation.tex",
-  "paper_sha256": "effd6bb926e424b41076cac25c4363a8d1011b48d729811b805f5d2bc764df2d",
+  "paper_sha256": "2b51fa8b6cb4d8e8e5aacce2dfc2548ae94fd1a46c88c41ea8e63d7e1f684bfd",
   "main_theorems": [
     "PeriodicNSContinuation.clay_B_exact_of_integrability"
   ],
@@ -41,7 +41,7 @@
       "semantics_module": "PeriodicNSContinuation.SemanticsPaper",
       "audit_file": "scripts/TruthGateAuditPaper.lean",
       "paper_path": "paper/periodic-ns-classical-continuation.tex",
-      "paper_sha256": "effd6bb926e424b41076cac25c4363a8d1011b48d729811b805f5d2bc764df2d",
+      "paper_sha256": "2b51fa8b6cb4d8e8e5aacce2dfc2548ae94fd1a46c88c41ea8e63d7e1f684bfd",
       "claims": [
         "localExistence",
         "energyDifference",
@@ -114,7 +114,7 @@
       "semantics_module": "PeriodicNSContinuation.SemanticsPaper2",
       "audit_file": "scripts/TruthGateAuditPaper2.lean",
       "paper_path": "paper/periodic-ns-classical-continuation.tex",
-      "paper_sha256": "effd6bb926e424b41076cac25c4363a8d1011b48d729811b805f5d2bc764df2d",
+      "paper_sha256": "2b51fa8b6cb4d8e8e5aacce2dfc2548ae94fd1a46c88c41ea8e63d7e1f684bfd",
       "claims": ["coeffODE", "coeffDecay", "hsIdentity", "hsIdentityOfCoeff", "rateThree", "ibp", "ibpRight", "leibniz", "gn", "sqMulAbs", "lowerTerm", "blowup", "continuation", "physBound", "wordBound", "physQLe", "lowFreq", "fourierOfPhys", "ctrlOfPhysLow", "ctrlOfLow", "ctrlThree", "clayBOfCtrl"],
       "main_theorems": {
         "coeffODE": ["PeriodicNSContinuation.periodicFourierCoeffODE"],

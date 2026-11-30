@@ -264,7 +264,7 @@ def formal_claim_leibniz : Prop :=
 /-- Paper: the Leibniz rule for `D^L`. -/
 def paper_claim_leibniz : Prop :=
   ∀ f g : EuclideanSpace ℝ (Fin 3) → ℝ, pPer f → pPer g → ∀ L : List (Fin 3),
-    pD L (fun y => f y * g y) = fun y => ((pSplits L).map fun q => pD q.1 f y * pD q.2 g y).sum
+    pD L (fun y => f y * g y) = fun y => List.sum ((pSplits L).map fun q => pD q.1 f y * pD q.2 g y)
 
 /-- `gagliardoNirenberg_cell`. -/
 def formal_claim_gn : Prop :=
@@ -414,33 +414,62 @@ theorem per_iff (φ : EuclideanSpace ℝ (Fin 3) → ℝ) : PerR φ ↔ pPer φ 
   · intro h
     exact And.intro h.1 ((TruthGate.periodic_iff φ).1 (h.2 : IsZ3Periodic φ))
 
+/-- The repository Fourier field is the paper's `F_ν`, entry by entry (unfolding only). -/
+theorem ns_apply (ν : ℝ) (a : (Fin 3 → ℤ) → Fin 3 → ℂ) (k : Fin 3 → ℤ) (i : Fin 3) :
+    fourierNSField ν a k i = pNS ν a k i := by
+  unfold fourierNSField pNS pLeray TorusFourierNS.lerayP TorusFourierNS.viscCoeff
+    TorusFourierNS.dot TorusFourierNS.ksq TorusFourierNS.kvec
+  rfl
+
+theorem nl_apply (a : (Fin 3 → ℤ) → Fin 3 → ℂ) (k : Fin 3 → ℤ) (i : Fin 3) :
+    nlField a k i = pNS 0 a k i :=
+  ns_apply 0 a k i
+
+theorem ns_eq (ν : ℝ) (a : (Fin 3 → ℤ) → Fin 3 → ℂ) : fourierNSField ν a = pNS ν a :=
+  funext fun k => funext fun i => ns_apply ν a k i
+
+theorem nl_eq (a : (Fin 3 → ℤ) → Fin 3 → ℂ) : nlField a = pNS 0 a :=
+  funext fun k => funext fun i => nl_apply a k i
+
+theorem sobW_eq (s : ℝ) (k : Fin 3 → ℤ) : TorusFourierNS.sobW s k = pW s k := rfl
+
+theorem rateOf_eq (s : ℝ) (F a : (Fin 3 → ℤ) → Fin 3 → ℂ) : rateOf s F a = pRate s F a := rfl
+
 theorem ode_iff (ν : ℝ) : PeriodicFourierCoeffODE ν ↔ (0 < ν → pODE ν) := by
   unfold PeriodicFourierCoeffODE pODE
   constructor
-  · intro h hν u₀ u p T hs
-    exact h hν u₀ u p T ((TruthGate.solOn_iff ν u₀ T u p).2 hs)
-  · intro h hν u₀ u p T hs
-    exact h hν u₀ u p T ((TruthGate.solOn_iff ν u₀ T u p).1 hs)
+  · intro h hν u₀ u p T hs t ht k i
+    have h1 := h hν u₀ u p T ((TruthGate.solOn_iff ν u₀ T u p).2 hs) t ht k i
+    simp only [ns_eq, ns_apply, nl_eq, nl_apply, fc_eq, sobW_eq, rateOf_eq, hsSq_eq] at h1
+    exact h1
+  · intro h hν u₀ u p T hs t ht k i
+    have h1 := h hν u₀ u p T ((TruthGate.solOn_iff ν u₀ T u p).1 hs) t ht k i
+    simp only [ns_eq, ns_apply, nl_eq, nl_apply, fc_eq, sobW_eq, rateOf_eq, hsSq_eq]
+    exact h1
 
 theorem decay_iff (ν : ℝ) : PeriodicFourierCoeffDecay ν ↔ (0 < ν → pDecay ν) := by
   unfold PeriodicFourierCoeffDecay pDecay
   constructor
-  · intro h hν u₀ u p T hs
-    exact h hν u₀ u p T ((TruthGate.solOn_iff ν u₀ T u p).2 hs)
-  · intro h hν u₀ u p T hs
-    exact h hν u₀ u p T ((TruthGate.solOn_iff ν u₀ T u p).1 hs)
+  · intro h hν u₀ u p T hs r
+    have h1 := h hν u₀ u p T ((TruthGate.solOn_iff ν u₀ T u p).2 hs) r
+    simp only [ns_eq, ns_apply, nl_eq, nl_apply, fc_eq, sobW_eq, rateOf_eq, hsSq_eq] at h1
+    exact h1
+  · intro h hν u₀ u p T hs r
+    have h1 := h hν u₀ u p T ((TruthGate.solOn_iff ν u₀ T u p).1 hs) r
+    simp only [ns_eq, ns_apply, nl_eq, nl_apply, fc_eq, sobW_eq, rateOf_eq, hsSq_eq]
+    exact h1
 
 theorem hsid_iff (ν s : ℝ) : PeriodicFourierHsEnergyIdentity ν s ↔ (0 < ν → pHsId ν s) := by
   unfold PeriodicFourierHsEnergyIdentity pHsId
   constructor
   · intro h hν u₀ u p T hs
-    have := h hν u₀ u p T ((TruthGate.solOn_iff ν u₀ T u p).2 hs)
-    simp only [hsSq_eq] at this
-    exact this
+    have h1 := h hν u₀ u p T ((TruthGate.solOn_iff ν u₀ T u p).2 hs)
+    simp only [ns_eq, ns_apply, nl_eq, nl_apply, fc_eq, sobW_eq, rateOf_eq, hsSq_eq] at h1
+    exact h1
   · intro h hν u₀ u p T hs
-    have := h hν u₀ u p T ((TruthGate.solOn_iff ν u₀ T u p).1 hs)
-    simp only [hsSq_eq]
-    exact this
+    have h1 := h hν u₀ u p T ((TruthGate.solOn_iff ν u₀ T u p).1 hs)
+    simp only [ns_eq, ns_apply, nl_eq, nl_apply, fc_eq, sobW_eq, rateOf_eq, hsSq_eq]
+    exact h1
 
 theorem physComm_iff (C₀ : ℝ) : PeriodicPhysicalCommutatorBound C₀ ↔ pPhysComm C₀ := by
   unfold PeriodicPhysicalCommutatorBound pPhysComm
@@ -457,12 +486,13 @@ theorem fourierComm_iff (C₀ : ℝ) : PeriodicFourierCommutatorBound 3 C₀ ↔
   unfold PeriodicFourierCommutatorBound pFourierComm
   constructor
   · intro h v hv
-    have := h v ((data_iff' v).2 hv)
-    rw [hsSq_eq] at this
-    exact this
+    have h1 := h v ((data_iff' v).2 hv)
+    simp only [ns_eq, ns_apply, nl_eq, nl_apply, fc_eq, sobW_eq, rateOf_eq, hsSq_eq] at h1
+    exact h1
   · intro h v hv
-    rw [hsSq_eq]
-    exact h v ((data_iff' v).1 hv)
+    have h1 := h v ((data_iff' v).1 hv)
+    simp only [ns_eq, ns_apply, nl_eq, nl_apply, fc_eq, sobW_eq, rateOf_eq, hsSq_eq]
+    exact h1
 
 theorem lowFreq_iff : PeriodicLowFreqVorticityBound ↔ pLowFreq := by
   unfold PeriodicLowFreqVorticityBound pLowFreq
@@ -524,11 +554,16 @@ theorem intended_correspondence_hsIdentityOfCoeff :
     exact (hsid_iff ν s).2 fun hν => h ν s hν ((ode_iff ν).1 ho hν) ((decay_iff ν).1 hd hν)
 
 theorem intended_correspondence_rateThree : formal_claim_rateThree ↔ paper_claim_rateThree := by
+  unfold formal_claim_rateThree paper_claim_rateThree
   constructor
   · intro h v hv
-    exact h v ((data_iff' v).2 hv)
+    have h1 := h v ((data_iff' v).2 hv)
+    simp only [ns_eq, ns_apply, nl_eq, nl_apply, fc_eq, sobW_eq, rateOf_eq, hsSq_eq] at h1
+    exact h1
   · intro h v hv
-    exact h v ((data_iff' v).1 hv)
+    have h1 := h v ((data_iff' v).1 hv)
+    simp only [ns_eq, ns_apply, nl_eq, nl_apply, fc_eq, sobW_eq, rateOf_eq, hsSq_eq]
+    exact h1
 
 theorem intended_correspondence_ibp : formal_claim_ibp ↔ paper_claim_ibp := by
   constructor

@@ -140,7 +140,7 @@
         "ctrlThree": ["PeriodicNSContinuation.periodicBKMHsControl_three"],
         "clayBOfCtrl": ["PeriodicNSContinuation.clay_B_exact_of_hsControl"]
       },
-      "lock_region_sha256": "PENDING-first-CI-run",
+      "lock_region_sha256": "2a86e9406fd2ea829312b5d5e21e7a7af12f11cb7b6765828ad858fab69534e6",
       "certifying": false,
       "whole_paper": false,
       "reopened_reason": "Work in progress: Section 3-4 transcriptions; the paper sentences, quotes and hashes are not in yet, and Section 5 is still outside any lock.",

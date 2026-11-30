@@ -2,7 +2,7 @@
   "semantics_file": "PeriodicNSContinuation/Semantics.lean",
   "semantics_module": "PeriodicNSContinuation.Semantics",
   "paper_path": "paper/periodic-ns-classical-continuation.tex",
-  "paper_sha256": "2b51fa8b6cb4d8e8e5aacce2dfc2548ae94fd1a46c88c41ea8e63d7e1f684bfd",
+  "paper_sha256": "89f33931e811f4602aa7379e3ff1e5f461559d5ec2363c3fc5e46ad26efb396a",
   "main_theorems": [
     "PeriodicNSContinuation.clay_B_exact_of_integrability"
   ],
@@ -41,7 +41,7 @@
       "semantics_module": "PeriodicNSContinuation.SemanticsPaper",
       "audit_file": "scripts/TruthGateAuditPaper.lean",
       "paper_path": "paper/periodic-ns-classical-continuation.tex",
-      "paper_sha256": "2b51fa8b6cb4d8e8e5aacce2dfc2548ae94fd1a46c88c41ea8e63d7e1f684bfd",
+      "paper_sha256": "89f33931e811f4602aa7379e3ff1e5f461559d5ec2363c3fc5e46ad26efb396a",
       "claims": [
         "localExistence",
         "energyDifference",
@@ -100,10 +100,9 @@
       "whole_paper": false,
       "reopened_reason": "Partial lock (not whole-paper): together with paper-statements-2 the locks do not yet cover every statement of the paper (see still_outside_any_lock). certifying stays false until all are locked.",
       "still_outside_any_lock": [
-        "Section 3-4 statements transcribed in paper-statements-2 (pending the matching paper sentences and their quotes)",
         "every item of Section 'Further reductions' other than integrableOn_vorticity_of_lt_tstar, periodicBKMIntegrability_iff_globalLifespan and clay_B_exact_of_globalLifespan",
         "eq_zero_of_deriv_le_mul (named in the uniqueness paragraph)",
-        "the Remark 'A failed route' (R^{3/2} growth): not formalized",
+        "the Remark 'A failed route' (R^{3/2} growth): marked 'not formalized' in the paper",
         "abstract and Status lists (to be checked against the locked statements)"
       ],
       "signoff_status": "PENDING. Instruction recorded: Benjamin Stanley Frohman, 2026-11-23 20:28 CST (America/Chicago): \"Finish the proof locks\"; 22:04 CST: \"well transcribe these first then and ensure the whole paper is machine checked and paper updated to match what the machine proof proves\"; 22:40 CST: \"finish checking the whole paper\", \"no you should simply finish the work and stop putting it off\"."
@@ -114,39 +113,105 @@
       "semantics_module": "PeriodicNSContinuation.SemanticsPaper2",
       "audit_file": "scripts/TruthGateAuditPaper2.lean",
       "paper_path": "paper/periodic-ns-classical-continuation.tex",
-      "paper_sha256": "2b51fa8b6cb4d8e8e5aacce2dfc2548ae94fd1a46c88c41ea8e63d7e1f684bfd",
-      "claims": ["coeffODE", "coeffDecay", "hsIdentity", "hsIdentityOfCoeff", "rateThree", "ibp", "ibpRight", "leibniz", "gn", "sqMulAbs", "lowerTerm", "blowup", "continuation", "physBound", "wordBound", "physQLe", "lowFreq", "fourierOfPhys", "ctrlOfPhysLow", "ctrlOfLow", "ctrlThree", "clayBOfCtrl"],
+      "paper_sha256": "89f33931e811f4602aa7379e3ff1e5f461559d5ec2363c3fc5e46ad26efb396a",
+      "claims": [
+        "coeffODE",
+        "coeffDecay",
+        "hsIdentity",
+        "hsIdentityOfCoeff",
+        "rateThree",
+        "ibp",
+        "ibpRight",
+        "leibniz",
+        "gn",
+        "sqMulAbs",
+        "lowerTerm",
+        "blowup",
+        "continuation",
+        "physBound",
+        "wordBound",
+        "physQLe",
+        "lowFreq",
+        "fourierOfPhys",
+        "ctrlOfPhysLow",
+        "ctrlOfLow",
+        "ctrlThree",
+        "clayBOfCtrl"
+      ],
       "main_theorems": {
-        "coeffODE": ["PeriodicNSContinuation.periodicFourierCoeffODE"],
-        "coeffDecay": ["PeriodicNSContinuation.periodicFourierCoeffDecay"],
-        "hsIdentity": ["PeriodicNSContinuation.periodicFourierHsEnergyIdentity"],
-        "hsIdentityOfCoeff": ["PeriodicNSContinuation.periodicFourierHsEnergyIdentity_of_coeff"],
-        "rateThree": ["PeriodicNSContinuation.hasSum_rate_three"],
-        "ibp": ["PeriodicNSContinuation.cellI_ibp"],
-        "ibpRight": ["PeriodicNSContinuation.cellI_ibp'"],
-        "leibniz": ["PeriodicNSContinuation.DL_mul"],
-        "gn": ["PeriodicNSContinuation.gagliardoNirenberg_cell"],
-        "sqMulAbs": ["PeriodicNSContinuation.cellI_sq_mul_abs_le"],
-        "lowerTerm": ["PeriodicNSContinuation.lower_term_bound"],
-        "blowup": ["PeriodicNSContinuation.periodicHsBlowupAlternative"],
-        "continuation": ["PeriodicNSContinuation.periodicBKMCriterion_of_hsControl"],
-        "physBound": ["PeriodicNSContinuation.periodicPhysicalCommutatorBound"],
-        "wordBound": ["PeriodicNSContinuation.word_bound"],
-        "physQLe": ["PeriodicNSContinuation.physQ_le_hsSq"],
-        "lowFreq": ["PeriodicNSContinuation.periodicLowFreqVorticityBound"],
-        "fourierOfPhys": ["PeriodicNSContinuation.periodicFourierCommutatorBound_of_physical"],
-        "ctrlOfPhysLow": ["PeriodicNSContinuation.periodicBKMHsControl_of_physical_lowFreq"],
-        "ctrlOfLow": ["PeriodicNSContinuation.periodicBKMHsControl_three_of_lowFreq"],
-        "ctrlThree": ["PeriodicNSContinuation.periodicBKMHsControl_three"],
-        "clayBOfCtrl": ["PeriodicNSContinuation.clay_B_exact_of_hsControl"]
+        "coeffODE": [
+          "PeriodicNSContinuation.periodicFourierCoeffODE"
+        ],
+        "coeffDecay": [
+          "PeriodicNSContinuation.periodicFourierCoeffDecay"
+        ],
+        "hsIdentity": [
+          "PeriodicNSContinuation.periodicFourierHsEnergyIdentity"
+        ],
+        "hsIdentityOfCoeff": [
+          "PeriodicNSContinuation.periodicFourierHsEnergyIdentity_of_coeff"
+        ],
+        "rateThree": [
+          "PeriodicNSContinuation.hasSum_rate_three"
+        ],
+        "ibp": [
+          "PeriodicNSContinuation.cellI_ibp"
+        ],
+        "ibpRight": [
+          "PeriodicNSContinuation.cellI_ibp'"
+        ],
+        "leibniz": [
+          "PeriodicNSContinuation.DL_mul"
+        ],
+        "gn": [
+          "PeriodicNSContinuation.gagliardoNirenberg_cell"
+        ],
+        "sqMulAbs": [
+          "PeriodicNSContinuation.cellI_sq_mul_abs_le"
+        ],
+        "lowerTerm": [
+          "PeriodicNSContinuation.lower_term_bound"
+        ],
+        "blowup": [
+          "PeriodicNSContinuation.periodicHsBlowupAlternative"
+        ],
+        "continuation": [
+          "PeriodicNSContinuation.periodicBKMCriterion_of_hsControl"
+        ],
+        "physBound": [
+          "PeriodicNSContinuation.periodicPhysicalCommutatorBound"
+        ],
+        "wordBound": [
+          "PeriodicNSContinuation.word_bound"
+        ],
+        "physQLe": [
+          "PeriodicNSContinuation.physQ_le_hsSq"
+        ],
+        "lowFreq": [
+          "PeriodicNSContinuation.periodicLowFreqVorticityBound"
+        ],
+        "fourierOfPhys": [
+          "PeriodicNSContinuation.periodicFourierCommutatorBound_of_physical"
+        ],
+        "ctrlOfPhysLow": [
+          "PeriodicNSContinuation.periodicBKMHsControl_of_physical_lowFreq"
+        ],
+        "ctrlOfLow": [
+          "PeriodicNSContinuation.periodicBKMHsControl_three_of_lowFreq"
+        ],
+        "ctrlThree": [
+          "PeriodicNSContinuation.periodicBKMHsControl_three"
+        ],
+        "clayBOfCtrl": [
+          "PeriodicNSContinuation.clay_B_exact_of_hsControl"
+        ]
       },
-      "lock_region_sha256": "PENDING-first-CI-run",
+      "lock_region_sha256": "2a86e9406fd2ea829312b5d5e21e7a7af12f11cb7b6765828ad858fab69534e6",
       "certifying": false,
       "whole_paper": false,
-      "reopened_reason": "Work in progress: Section 3-4 transcriptions; the paper sentences, quotes and hashes are not in yet, and Section 5 is still outside any lock.",
+      "reopened_reason": "Partial lock (not whole-paper): the 22 Section 3-4 statements are transcribed, quoted and kernel-checked, but Section 'Further reductions' and the other items in still_outside_any_lock are not locked yet. Merged under the author's partial-lock override (t65u): non-certifying, no certificate.",
       "still_outside_any_lock": [
-        "paper sentences and PAPER_QUOTE blocks for the 22 claims of this lock",
-        "Section 'Further reductions' items (see lock paper-statements)"
+        "Section 'Further reductions' items, eq_zero_of_deriv_le_mul, the R^{3/2} remark (not formalized) and the abstract/Status lists (see lock paper-statements)"
       ]
     }
   ]

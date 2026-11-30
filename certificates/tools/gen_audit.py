@@ -6,13 +6,21 @@ import os, subprocess, sys
 out, modlist = sys.argv[1], sys.argv[2]
 files = subprocess.check_output(['git', 'ls-files', '*.lean']).decode().split()
 roots = ['.lake/build/lib/lean', '.lake/build/lib', 'build/lib']
-mods = []
+LIB_ROOT = 'PeriodicNSContinuation'
+mods, missing = [], []
 for f in files:
-    if f.startswith(('.lake/', 'lake-packages/')) or os.path.basename(f) in ('lakefile.lean',):
+    if f.startswith('.lake/'):
         continue
     rel = f[:-5]
     if any(os.path.exists(os.path.join(r, rel + '.olean')) for r in roots):
         mods.append(rel.replace('/', '.'))
+    elif f == LIB_ROOT + '.lean' or f.startswith(LIB_ROOT + '/'):
+        missing.append(f)
+if missing:
+    # A library file without a .olean would silently drop out of the audit: fail instead.
+    for f in missing:
+        print(f'UNBUILT library file (no .olean, not audited): {f}')
+    sys.exit(1)
 mods.sort()
 open(modlist, 'w').write('\n'.join(mods) + '\n')
 names = ', '.join('`' + '.'.join('«' + p + '»' for p in m.split('.')) for m in mods)

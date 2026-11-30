@@ -140,14 +140,15 @@
         "ctrlThree": ["PeriodicNSContinuation.periodicBKMHsControl_three"],
         "clayBOfCtrl": ["PeriodicNSContinuation.clay_B_exact_of_hsControl"]
       },
-      "lock_region_sha256": "PENDING-first-CI-run",
+      "lock_region_sha256": "1f9c39dc8f440296f5117b49c40b97bc2a9b2a7bdaaccba5a5cce6413b7ec801",
       "certifying": false,
       "whole_paper": false,
-      "reopened_reason": "Work in progress: Section 3-4 transcriptions; the paper sentences, quotes and hashes are not in yet, and Section 5 is still outside any lock.",
+      "reopened_reason": "Section 3-4 transcriptions with verbatim PAPER_QUOTE blocks and the lock-region hash; the readings await the author's sign-off (signoff_status PENDING), and Section 5 is still outside any lock.",
       "still_outside_any_lock": [
-        "paper sentences and PAPER_QUOTE blocks for the 22 claims of this lock",
+        "author sign-off on the readings of the 22 claims (see \"Readings pending the author's sign-off\" in SemanticsPaper2.lean)",
         "Section 'Further reductions' items (see lock paper-statements)"
-      ]
+      ],
+      "signoff_status": "PENDING. The author must sign off on the readings himself."
     }
   ]
 }

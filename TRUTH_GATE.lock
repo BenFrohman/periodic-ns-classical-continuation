@@ -2,7 +2,7 @@
   "semantics_file": "PeriodicNSContinuation/Semantics.lean",
   "semantics_module": "PeriodicNSContinuation.Semantics",
   "paper_path": "paper/periodic-ns-classical-continuation.tex",
-  "paper_sha256": "36443f74077c0832a3f3ece15ef39c9689dc2b807b16d45d17f4a0f81fb76c63",
+  "paper_sha256": "de9daf245cd53f928bd488c886343a2af4cb284b63112fc603823e5b13392837",
   "main_theorems": [
     "PeriodicNSContinuation.clay_B_exact_of_integrability"
   ],
@@ -41,7 +41,7 @@
       "semantics_module": "PeriodicNSContinuation.SemanticsPaper",
       "audit_file": "scripts/TruthGateAuditPaper.lean",
       "paper_path": "paper/periodic-ns-classical-continuation.tex",
-      "paper_sha256": "36443f74077c0832a3f3ece15ef39c9689dc2b807b16d45d17f4a0f81fb76c63",
+      "paper_sha256": "de9daf245cd53f928bd488c886343a2af4cb284b63112fc603823e5b13392837",
       "claims": [
         "localExistence",
         "energyDifference",
@@ -100,7 +100,7 @@
       "whole_paper": false,
       "reopened_reason": "Partial lock (not whole-paper): together with paper-statements-2 the locks do not yet cover every statement of the paper (see still_outside_any_lock). certifying stays false until all are locked.",
       "still_outside_any_lock": [
-        "every item of Section 'Further reductions' other than integrableOn_vorticity_of_lt_tstar, periodicBKMIntegrability_iff_globalLifespan, clay_B_exact_of_globalLifespan (lock paper-statements) and periodicEnstrophyIdentity, periodicMeanConservation, periodicNonlinearEnergyCancellation, periodicEnstrophyTimeIntegrable, periodicH1TrilinearBound (lock paper-statements-3)",
+        "every item of Section 'Further reductions' other than integrableOn_vorticity_of_lt_tstar, periodicBKMIntegrability_iff_globalLifespan, clay_B_exact_of_globalLifespan (lock paper-statements) and periodicEnstrophyIdentity, periodicMeanConservation, periodicNonlinearEnergyCancellation, periodicEnstrophyTimeIntegrable, periodicH1TrilinearBound (lock paper-statements-3), integrability_of_smallDataGlobal, integrability_of_prodiSerrin, periodicBKMIntegrability_of_vorticityAPriori (lock paper-statements-4)",
         "eq_zero_of_deriv_le_mul (named in the uniqueness paragraph)",
         "the Remark 'A failed route' (R^{3/2} growth): marked 'not formalized' in the paper",
         "abstract and Status lists (to be checked against the locked statements)"
@@ -113,7 +113,7 @@
       "semantics_module": "PeriodicNSContinuation.SemanticsPaper2",
       "audit_file": "scripts/TruthGateAuditPaper2.lean",
       "paper_path": "paper/periodic-ns-classical-continuation.tex",
-      "paper_sha256": "36443f74077c0832a3f3ece15ef39c9689dc2b807b16d45d17f4a0f81fb76c63",
+      "paper_sha256": "de9daf245cd53f928bd488c886343a2af4cb284b63112fc603823e5b13392837",
       "claims": [
         "coeffODE",
         "coeffDecay",
@@ -211,7 +211,7 @@
       "whole_paper": false,
       "reopened_reason": "Partial lock (not whole-paper): the 22 Section 3-4 statements are transcribed, quoted and kernel-checked, but Section 'Further reductions' and the other items in still_outside_any_lock are not locked yet. Merged under the author's partial-lock override (t65u): non-certifying, no certificate.",
       "still_outside_any_lock": [
-        "Section 'Further reductions' items not in paper-statements-3, eq_zero_of_deriv_le_mul, the R^{3/2} remark (not formalized) and the abstract/Status lists (see lock paper-statements)"
+        "see lock paper-statements"
       ]
     },
     {
@@ -220,7 +220,7 @@
       "semantics_module": "PeriodicNSContinuation.SemanticsPaper3",
       "audit_file": "scripts/TruthGateAuditPaper3.lean",
       "paper_path": "paper/periodic-ns-classical-continuation.tex",
-      "paper_sha256": "36443f74077c0832a3f3ece15ef39c9689dc2b807b16d45d17f4a0f81fb76c63",
+      "paper_sha256": "de9daf245cd53f928bd488c886343a2af4cb284b63112fc603823e5b13392837",
       "claims": [
         "enstrophyId",
         "meanCons",
@@ -249,6 +249,37 @@
       "certifying": false,
       "whole_paper": false,
       "reopened_reason": "Partial lock (not whole-paper): first batch of Section 'Further reductions' (5 unconditional statements). Merged, if at all, under the author's partial-lock override (t65u): non-certifying, no certificate.",
+      "still_outside_any_lock": [
+        "see lock paper-statements"
+      ]
+    },
+    {
+      "name": "paper-statements-4",
+      "semantics_file": "PeriodicNSContinuation/SemanticsPaper4.lean",
+      "semantics_module": "PeriodicNSContinuation.SemanticsPaper4",
+      "audit_file": "scripts/TruthGateAuditPaper4.lean",
+      "paper_path": "paper/periodic-ns-classical-continuation.tex",
+      "paper_sha256": "de9daf245cd53f928bd488c886343a2af4cb284b63112fc603823e5b13392837",
+      "claims": [
+        "smallData",
+        "prodiSerrin",
+        "vortAPriori"
+      ],
+      "main_theorems": {
+        "smallData": [
+          "PeriodicNSContinuation.integrability_of_smallDataGlobal"
+        ],
+        "prodiSerrin": [
+          "PeriodicNSContinuation.integrability_of_prodiSerrin"
+        ],
+        "vortAPriori": [
+          "PeriodicNSContinuation.periodicBKMIntegrability_of_vorticityAPriori"
+        ]
+      },
+      "lock_region_sha256": "4786b51fa2cc9abd1e0ea255fa23d10ba4513e07e1bb580df9fa63a8f091c005",
+      "certifying": false,
+      "whole_paper": false,
+      "reopened_reason": "Partial lock (not whole-paper): Routes 1 and 2 of Section 'Further reductions' (3 conditional statements; their hypotheses are assumptions, not results). Merged, if at all, under the author's partial-lock override (t65u): non-certifying, no certificate.",
       "still_outside_any_lock": [
         "see lock paper-statements"
       ]

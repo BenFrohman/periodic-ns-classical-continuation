@@ -87,14 +87,6 @@
           "why": "paper-side notion of the main lock (author-signed-off): T*(u0)"
         },
         {
-          "name": "paperCurl",
-          "why": "paper-side notion of the main lock (author-signed-off): curl"
-        },
-        {
-          "name": "paperBKMInt",
-          "why": "paper-side transcription of the BKM integrability hypothesis (main lock, author-signed-off)"
-        },
-        {
           "name": "pDatum",
           "why": "paper-side notion of lock paper-statements (Mathlib only): smooth, divergence-free, unit-shift periodic datum"
         },
@@ -103,40 +95,8 @@
           "why": "paper-side notion of lock paper-statements (Mathlib only): solution on [0,T] for every 0<T<T*"
         },
         {
-          "name": "pBKMCriterion",
-          "why": "paper-side notion of lock paper-statements: the spelled-out BKM criterion"
-        },
-        {
-          "name": "pStatementB",
-          "why": "paper-side notion of lock paper-statements: Statement (B) in the model of the paper"
-        },
-        {
-          "name": "pD",
-          "why": "paper-side notion of lock paper-statements (Mathlib only): D^L as iterated fderiv"
-        },
-        {
-          "name": "pCube",
-          "why": "paper-side notion of lock paper-statements (Mathlib only): unit-cell integral"
-        },
-        {
-          "name": "I",
-          "why": "lint false positive on the short name: the paper side uses Mathlib's Complex.I, not WeightedEnstrophy.Smooth.I"
-        },
-        {
-          "name": "sum",
-          "why": "lint false positive on the short name: paper_claim_leibniz uses Lean core `List.sum` (the finite sum of a list, written out as `List.sum` in the claim), not the repository lemma PeriodicNSContinuation.PerR.sum"
-        },
-        {
           "name": "pFC",
           "why": "paper-side notion of lock paper-statements-2 (Mathlib only): Fourier coefficient on the unit cell"
-        },
-        {
-          "name": "pW",
-          "why": "paper-side notion of lock paper-statements-2: Sobolev weight (1+|k|^2)^s"
-        },
-        {
-          "name": "pHsSq",
-          "why": "paper-side notion of lock paper-statements-2: squared H^s norm"
         },
         {
           "name": "pHsNorm",

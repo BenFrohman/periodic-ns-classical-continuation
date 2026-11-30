@@ -100,7 +100,7 @@
       "whole_paper": false,
       "reopened_reason": "Partial lock (not whole-paper): together with paper-statements-2 the locks do not yet cover every statement of the paper (see still_outside_any_lock). certifying stays false until all are locked.",
       "still_outside_any_lock": [
-        "every other item of Section 'Further reductions' (the conditional reductions and their hypothesis Props, the Riccati/Gronwall lemmas, the bending identity, inner_perpPart, abs_cfDepletion_le, the tether items, energy_hasDerivAt, hsSq_bounded_of_rate and the rest)",
+        "every item of Section 'Further reductions' other than integrableOn_vorticity_of_lt_tstar, periodicBKMIntegrability_iff_globalLifespan, clay_B_exact_of_globalLifespan (lock paper-statements) and periodicEnstrophyIdentity, periodicMeanConservation, periodicNonlinearEnergyCancellation, periodicEnstrophyTimeIntegrable, periodicH1TrilinearBound (lock paper-statements-3)",
         "eq_zero_of_deriv_le_mul (named in the uniqueness paragraph)",
         "the Remark 'A failed route' (R^{3/2} growth): marked 'not formalized' in the paper",
         "abstract and Status lists (to be checked against the locked statements)"

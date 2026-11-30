@@ -9,11 +9,13 @@ authors:
     email: "frohmanbenjamin@gmail.com"
 license: "Apache-2.0"
 repository-code: "https://github.com/BenFrohman/periodic-ns-classical-continuation"
+version: "v12"
+date-released: "2026-11-23"
 doi: "10.5281/zenodo.23842555"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.24091995"
-    description: "This version (v11)"
+    value: "10.5281/zenodo.24484161"
+    description: "This version (v12)"
   - type: doi
     value: "10.5281/zenodo.23842555"
     description: "Concept DOI (all versions)"

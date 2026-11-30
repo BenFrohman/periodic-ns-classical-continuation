@@ -2,7 +2,7 @@
 
 ## Kernel certificate
 
-Kernel certificate: the GitHub Actions `Kernel certificate` run for commit `b5154f3` (`main`), [CI run 44062315856](https://github.com/BenFrohman/periodic-ns-classical-continuation/actions/runs/44062315856), conclusion `success`. Its files are committed unedited in [`certificates/`](certificates/): [build.log](certificates/build.log), [sorry-scan.txt](certificates/sorry-scan.txt), [axioms.raw.txt](certificates/axioms.raw.txt), [axioms.txt](certificates/axioms.txt), [leanchecker.txt](certificates/leanchecker.txt), [environment.txt](certificates/environment.txt), [modules.txt](certificates/modules.txt) and the generated audit file [KernelCertificateAudit.lean.txt](certificates/KernelCertificateAudit.lean.txt). Their result lines, verbatim:
+Kernel certificate: the GitHub Actions `Kernel certificate` run for commit `7b8572c` (`main`), [CI run 46138194221](https://github.com/BenFrohman/periodic-ns-classical-continuation/actions/runs/46138194221), conclusion `success`. Its files are committed unedited in [`certificates/`](certificates/): [build.log](certificates/build.log), [sorry-scan.txt](certificates/sorry-scan.txt), [axioms.raw.txt](certificates/axioms.raw.txt), [axioms.txt](certificates/axioms.txt), [leanchecker.txt](certificates/leanchecker.txt), [environment.txt](certificates/environment.txt), [modules.txt](certificates/modules.txt) and the generated audit file [KernelCertificateAudit.lean.txt](certificates/KernelCertificateAudit.lean.txt). Their result lines, verbatim:
 
 ```
 Build completed successfully (8369 jobs).
@@ -11,25 +11,25 @@ AUDIT PASS: 1052 theorems in 77 modules depend only on propext, Classical.choice
 RESULT: 78 of 78 modules replayed through the kernel, 0 failures
 ```
 
-The repository's `truth-gate` check (paper ↔ Lean lock, [TRUTH_GATE.md](TRUTH_GATE.md)) is red on the same commit (`VERDICT: FAIL (LOCK-FORM). Kernel checks passed: no math was found false.`). This certifies the Lean development, not the paper's English wording.
+The repository's `truth-gate` check (paper ↔ Lean lock, [TRUTH_GATE.md](TRUTH_GATE.md)) is red on the same commit ([run 46138194098](https://github.com/BenFrohman/periodic-ns-classical-continuation/actions/runs/46138194098), `VERDICT: FAIL (KERNEL/PROOF, LOCK-FORM, UNCLASSIFIED).`). The kernel/proof failure is in the work-in-progress lock file `PeriodicNSContinuation/SemanticsPaper2.lean` (heartbeat timeouts), which is outside the 77 certified modules; the lock-form failures are the partial locks that do not yet cover the whole paper. This certificate covers the Lean development, not the paper's English wording.
 
 ## Reproducibility
 
 | Item | Value |
 |---|---|
-| Commit | `b5154f38e928c76f599812ba76074fb37e4ead3a` |
+| Commit | `7b8572cb6e315d2e9ef4d560c589b2209035acd9` |
 | `lean-toolchain` | `leanprover/lean4:v4.30.0-rc1` |
 | Lean | `Lean (version 4.30.0-rc1, x86_64-unknown-linux-gnu, commit 714601baf118066cbf3f282361339c6d06665b2a, Release)` |
 | Lake | `Lake version 5.0.0-src+714601b (Lean version 4.30.0-rc1)` |
 | elan | installed by CI from `elan-init.sh` (`--default-toolchain none`); the toolchain comes from `lean-toolchain`; the elan version is not recorded |
 | Mathlib | `0c154d67103f74be3a0f2c509f72ccbf5be9f2a7` (`lake-manifest.json`, inputRev `v4.30.0-rc1`) |
 | Dependencies | `FeffermanClayNS` @ `ebcf109`, `WeightedEnstrophy` @ `1df4652`, `TorusFourierNS` @ `e63af4e` |
-| CI run | [Kernel certificate, run 44062315856](https://github.com/BenFrohman/periodic-ns-classical-continuation/actions/runs/44062315856), push to `main`, 17 November 2026, 04:10 CST, conclusion `success` |
+| CI run | [Kernel certificate, run 46138194221](https://github.com/BenFrohman/periodic-ns-classical-continuation/actions/runs/46138194221), push to `main`, 28 November 2026, 05:06 CST, conclusion `success` |
 
 One-command rebuild (the steps the `Kernel certificate` workflow runs; Mathlib is downloaded from the cache and never rebuilt):
 
 ```
-git clone https://github.com/BenFrohman/periodic-ns-classical-continuation.git && cd periodic-ns-classical-continuation && git checkout b5154f38e928c76f599812ba76074fb37e4ead3a && lake exe cache get && lake build
+git clone https://github.com/BenFrohman/periodic-ns-classical-continuation.git && cd periodic-ns-classical-continuation && git checkout 7b8572cb6e315d2e9ef4d560c589b2209035acd9 && lake exe cache get && lake build
 ```
 
 The full check that the workflow runs after the build (sorry scan, then `#print axioms` on every theorem through `Lean.collectAxioms`):
@@ -51,7 +51,7 @@ These are statements about proofs, not about open problems: `clay_B_exact_of_int
 
 > **Work in progress.** Draft formalization; results are stated with their exact status (proved unconditionally / conditional on named Props). Nothing here solves the Clay problem or proves Navier–Stokes regularity.
 >
-> **DOIs:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23842555.svg)](https://doi.org/10.5281/zenodo.23842555) main paper concept [10.5281/zenodo.23842555](https://doi.org/10.5281/zenodo.23842555), this version (v11) [10.5281/zenodo.24091995](https://doi.org/10.5281/zenodo.24091995); reduction paper [10.5281/zenodo.23842295](https://doi.org/10.5281/zenodo.23842295)
+> **DOIs:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23842555.svg)](https://doi.org/10.5281/zenodo.23842555) main paper concept [10.5281/zenodo.23842555](https://doi.org/10.5281/zenodo.23842555), this version (v12) [10.5281/zenodo.24484161](https://doi.org/10.5281/zenodo.24484161); reduction paper [10.5281/zenodo.23842295](https://doi.org/10.5281/zenodo.23842295)
 
 
 ## How to cite / What is claimed
@@ -60,7 +60,7 @@ In Lean 4 with Mathlib, we give a machine-checked reduction of Clay Millennium S
 
 The equivalence of vorticity integrability with continuation of smooth solutions is classical (Beale–Kato–Majda, 1984); the novelty here is the complete, `sorry`-free formalization.
 
-Cite as: Benjamin Stanley Frohman, *A Lean-verified conditional reduction of periodic Navier–Stokes regularity on $\mathbb{T}^3$ to a single integrability hypothesis*, DOI [10.5281/zenodo.23842295](https://doi.org/10.5281/zenodo.23842295); main paper concept DOI [10.5281/zenodo.23842555](https://doi.org/10.5281/zenodo.23842555), this version (v11) DOI [10.5281/zenodo.24091995](https://doi.org/10.5281/zenodo.24091995).
+Cite as: Benjamin Stanley Frohman, *A Lean-verified conditional reduction of periodic Navier–Stokes regularity on $\mathbb{T}^3$ to a single integrability hypothesis*, DOI [10.5281/zenodo.23842295](https://doi.org/10.5281/zenodo.23842295); main paper concept DOI [10.5281/zenodo.23842555](https://doi.org/10.5281/zenodo.23842555), this version (v12) DOI [10.5281/zenodo.24484161](https://doi.org/10.5281/zenodo.24484161).
 
 
 Lean 4 + Mathlib formalization of the classical continuation steps used by the Statement (B)
@@ -662,7 +662,7 @@ See [`NAMING.md`](NAMING.md) for the canonical names (Frohmanian Tether Hypothes
 
 ## Zenodo archive
 
-- [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23842555.svg)](https://doi.org/10.5281/zenodo.23842555) Classical continuation chain for periodic NS on T³ (main paper) — concept DOI: [10.5281/zenodo.23842555](https://doi.org/10.5281/zenodo.23842555); this version (v11): [10.5281/zenodo.24091995](https://doi.org/10.5281/zenodo.24091995) ([record](https://zenodo.org/records/24091995))
+- [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23842555.svg)](https://doi.org/10.5281/zenodo.23842555) Classical continuation chain for periodic NS on T³ (main paper) — concept DOI: [10.5281/zenodo.23842555](https://doi.org/10.5281/zenodo.23842555); this version (v12): [10.5281/zenodo.24484161](https://doi.org/10.5281/zenodo.24484161) ([record](https://zenodo.org/records/24484161))
 - [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23904622.svg)](https://doi.org/10.5281/zenodo.23904622) Is ‖S‖_{L^∞} ≤ C‖ω‖_{L^∞}? A deep check of PeriodicStrainLinfBound — all versions: [10.5281/zenodo.23904622](https://doi.org/10.5281/zenodo.23904622); latest version: [10.5281/zenodo.23905235](https://doi.org/10.5281/zenodo.23905235)
 - [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23906578.svg)](https://doi.org/10.5281/zenodo.23906578) The viscous strain bound: what a ν,t-dependent constant can and cannot give — all versions: [10.5281/zenodo.23906578](https://doi.org/10.5281/zenodo.23906578); latest version: [10.5281/zenodo.23931605](https://doi.org/10.5281/zenodo.23931605)
 - [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23930084.svg)](https://doi.org/10.5281/zenodo.23930084) A cubic source for the vorticity maximum, and a recorded gap in the periodic continuation criterion — all versions: [10.5281/zenodo.23930084](https://doi.org/10.5281/zenodo.23930084); latest version: [10.5281/zenodo.23931604](https://doi.org/10.5281/zenodo.23931604)

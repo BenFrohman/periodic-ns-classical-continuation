@@ -2,7 +2,7 @@
   "semantics_file": "PeriodicNSContinuation/Semantics.lean",
   "semantics_module": "PeriodicNSContinuation.Semantics",
   "paper_path": "paper/periodic-ns-classical-continuation.tex",
-  "paper_sha256": "4448a72d26f6c4ac6258968eee66d1d96c0d07ffc503892bdfdc7897c02e7ff9",
+  "paper_sha256": "89f33931e811f4602aa7379e3ff1e5f461559d5ec2363c3fc5e46ad26efb396a",
   "main_theorems": [
     "PeriodicNSContinuation.clay_B_exact_of_integrability"
   ],
@@ -41,7 +41,7 @@
       "semantics_module": "PeriodicNSContinuation.SemanticsPaper",
       "audit_file": "scripts/TruthGateAuditPaper.lean",
       "paper_path": "paper/periodic-ns-classical-continuation.tex",
-      "paper_sha256": "4448a72d26f6c4ac6258968eee66d1d96c0d07ffc503892bdfdc7897c02e7ff9",
+      "paper_sha256": "89f33931e811f4602aa7379e3ff1e5f461559d5ec2363c3fc5e46ad26efb396a",
       "claims": [
         "localExistence",
         "energyDifference",
@@ -113,7 +113,7 @@
       "semantics_module": "PeriodicNSContinuation.SemanticsPaper2",
       "audit_file": "scripts/TruthGateAuditPaper2.lean",
       "paper_path": "paper/periodic-ns-classical-continuation.tex",
-      "paper_sha256": "4448a72d26f6c4ac6258968eee66d1d96c0d07ffc503892bdfdc7897c02e7ff9",
+      "paper_sha256": "89f33931e811f4602aa7379e3ff1e5f461559d5ec2363c3fc5e46ad26efb396a",
       "claims": [
         "coeffODE",
         "coeffDecay",

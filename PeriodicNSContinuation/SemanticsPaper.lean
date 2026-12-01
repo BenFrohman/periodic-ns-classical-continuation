@@ -16,7 +16,7 @@ import PeriodicNSContinuation.KatoPonce
 # Truth Gate: additional lock "paper-statements" (see `TRUTH_GATE.md`)
 
 PAPER_PATH: paper/periodic-ns-classical-continuation.tex
-PAPER_SHA256: 2b0ce0e136eeb1fcb68b96e8a6a11f03298b9b0ee46ae71874db31eb0f936e6e
+PAPER_SHA256: 784dddb5c49f0d0198222830af7abcf341b63500bb317050b29695907c05505d
 PAPER_SECTION: Sections "Proved results (no hypothesis Props)", "Conditional results" and "Further reductions of the open hypothesis"
 
 Each claim `X` below has `formal_claim_X` (the statement of the repository theorem(s)),

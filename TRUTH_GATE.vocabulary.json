@@ -351,6 +351,66 @@
           "why": "paper-side notion of lock paper-statements-8: the paper's (S3_nu), quoted there"
         }
       ]
+    },
+    "paper-statements-10": {
+      "paper_vocabulary": [
+        {
+          "name": "paperSolOn",
+          "why": "paper-side notion of the main lock (author-signed-off 2026-11-23 15:56 CST): smooth periodic solution on [0,T] with data u0"
+        },
+        {
+          "name": "paperTstar",
+          "why": "paper-side notion of the main lock (author-signed-off): T*(u0)"
+        },
+        {
+          "name": "paperBKMInt",
+          "why": "paper-side transcription of the BKM integrability hypothesis in the main lock (author-signed-off)"
+        },
+        {
+          "name": "pDatum",
+          "why": "paper-side notion of lock paper-statements (Mathlib only): smooth, divergence-free, unit-shift periodic datum"
+        },
+        {
+          "name": "pMaximal",
+          "why": "paper-side notion of lock paper-statements (Mathlib only): solution on [0,T] for every 0<T<T*"
+        },
+        {
+          "name": "pFC",
+          "why": "paper-side notion of lock paper-statements-2 (Mathlib only): Fourier coefficient on the unit cell"
+        },
+        {
+          "name": "pHsNorm",
+          "why": "paper-side notion of lock paper-statements-2: H^s norm"
+        },
+        {
+          "name": "pNS",
+          "why": "paper-side notion of lock paper-statements-2: Fourier Navier-Stokes field F_nu"
+        },
+        {
+          "name": "pH1Blowup",
+          "why": "paper-side notion of lock paper-statements-5 (Mathlib plus earlier paper-side notions): the paper's (L_nu), quoted there"
+        },
+        {
+          "name": "pS3",
+          "why": "paper-side notion of lock paper-statements-8: the paper's (S3_nu), quoted there"
+        },
+        {
+          "name": "pE",
+          "why": "paper-side notion of lock paper-statements-9: the paper's (E_nu), quoted there"
+        },
+        {
+          "name": "pH",
+          "why": "paper-side notion of lock paper-statements-9: the paper's (H_nu), quoted there"
+        },
+        {
+          "name": "pA",
+          "why": "paper-side notion of lock paper-statements-9: the paper's (A_nu), quoted there"
+        },
+        {
+          "name": "pB",
+          "why": "paper-side notion of lock paper-statements-9: the paper's (B_nu), quoted there"
+        }
+      ]
     }
   }
 }

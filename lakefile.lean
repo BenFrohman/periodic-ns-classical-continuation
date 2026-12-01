@@ -29,3 +29,6 @@ require TorusFourierNS from git
 @[default_target]
 lean_lib «PeriodicNSContinuation» where
   roots := #[`PeriodicNSContinuation]
+  -- Build every module under PeriodicNSContinuation/ (including the Semantics files that the root
+  -- module does not import), so `lake build` leaves no .lean file of the library unbuilt.
+  globs := #[.andSubmodules `PeriodicNSContinuation]

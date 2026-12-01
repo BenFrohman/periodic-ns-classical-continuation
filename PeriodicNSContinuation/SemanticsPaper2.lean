@@ -355,10 +355,13 @@ def paper_claim_ibpRight : Prop :=
 def formal_claim_leibniz : Prop :=
   ∀ f g : EuclideanSpace ℝ (Fin 3) → ℝ, PerR f → PerR g → ∀ L : List (Fin 3),
     DL L (fun y => f y * g y) = fun y => ((splits L).map fun q => DL q.1 f y * DL q.2 g y).sum
-/-- Paper: the Leibniz rule for `D^L`. -/
+/-- Paper: the Leibniz rule for `D^L`, `D^L(fg) = Σ_{(L₁,L₂)} D^{L₁}f · D^{L₂}g`, the sum running
+over the `2^m` splittings of `L` counted with multiplicity: a Mathlib `Finset` sum over the
+positions `i : Fin (pSplits L).length` of the list of splittings. -/
 def paper_claim_leibniz : Prop :=
   ∀ f g : EuclideanSpace ℝ (Fin 3) → ℝ, pPer f → pPer g → ∀ L : List (Fin 3),
-    pD L (fun y => f y * g y) = fun y => List.sum ((pSplits L).map fun q => pD q.1 f y * pD q.2 g y)
+    pD L (fun y => f y * g y) = fun y =>
+      ∑ i : Fin (pSplits L).length, pD (pSplits L)[i.1].1 f y * pD (pSplits L)[i.1].2 g y
 
 /-- `gagliardoNirenberg_cell`. -/
 def formal_claim_gn : Prop :=
@@ -488,6 +491,12 @@ theorem hsSq_eq (s : ℝ) (v : VelocityField) : hsSq s v = pHsSq s v := by
   show TorusFourierNS.hsNormField s (fourierCoeffVF v) ^ 2 = pHsSq s v
   rw [hsNorm_eq]
   exact Real.sq_sqrt (tsum_nonneg fun q => by unfold pW; positivity)
+
+/-- The sum over the positions of the list of splittings is the list sum (Mathlib's
+`Fin.sum_univ_fun_getElem`); this links the paper's `Finset` sum to `DL_mul`'s `List.sum`. -/
+theorem splitSum_eq (L : List (Fin 3)) (F : List (Fin 3) × List (Fin 3) → ℝ) :
+    ∑ i : Fin (pSplits L).length, F (pSplits L)[i.1] = ((pSplits L).map F).sum :=
+  Fin.sum_univ_fun_getElem (pSplits L) F
 
 theorem DL_apply (L : List (Fin 3)) (φ : EuclideanSpace ℝ (Fin 3) → ℝ) (y : EuclideanSpace ℝ (Fin 3)) :
     DL L φ y = pD L φ y := by
@@ -678,11 +687,14 @@ theorem intended_correspondence_leibniz : formal_claim_leibniz ↔ paper_claim_l
   · intro h f g hf hg L
     have := h f g ((per_iff f).2 hf) ((per_iff g).2 hg) L
     simp only [TruthGatePaper.DL_eq, DL_apply, splits_eq] at this
-    exact this
+    funext y
+    rw [splitSum_eq L (fun q => pD q.1 f y * pD q.2 g y), this]
   · intro h f g hf hg L
     have := h f g ((per_iff f).1 hf) ((per_iff g).1 hg) L
-    simp only [TruthGatePaper.DL_eq, DL_apply, splits_eq]
-    exact this
+    funext y
+    simp only [DL_apply, splits_eq]
+    rw [this]
+    exact splitSum_eq L (fun q => pD q.1 f y * pD q.2 g y)
 
 theorem intended_correspondence_gn : formal_claim_gn ↔ paper_claim_gn := by
   constructor

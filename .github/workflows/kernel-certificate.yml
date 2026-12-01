@@ -1,6 +1,7 @@
 name: Kernel certificate
 
-# Rebuilds the development with its pinned toolchain, scans for sorry/admit/native_decide/axiom,
+# Rebuilds the development with its pinned toolchain (every module of the library; every other tracked
+# .lean file is elaborated, and any unbuilt file fails the run), scans for sorry/admit/native_decide/axiom,
 # runs collectAxioms (#print axioms) on every theorem the build produces, re-checks every module
 # with Lean's external kernel checker (leanchecker / lean4checker), and uploads the raw logs.
 # The committed copies of these files live in certificates/, unedited.
@@ -37,6 +38,10 @@ jobs:
         run: |
           set -o pipefail
           lake build 2>&1 | tee cert-out/build.log
+      - name: Every tracked .lean file is built (auto-discovered, only .lake/ excluded)
+        run: |
+          set -o pipefail
+          python3 certificates/tools/check_all_built.py 2>&1 | tee cert-out/all-built.txt
       - name: sorry / admit / native_decide / axiom scan
         run: |
           set -o pipefail

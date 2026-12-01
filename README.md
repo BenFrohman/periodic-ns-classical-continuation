@@ -2,7 +2,7 @@
 
 ## Kernel certificate
 
-Kernel certificate: the GitHub Actions `Kernel certificate` run for commit `7b8572c` (`main`), [CI run 46138194221](https://github.com/BenFrohman/periodic-ns-classical-continuation/actions/runs/46138194221), conclusion `success`. Its files are committed unedited in [`certificates/`](certificates/): [build.log](certificates/build.log), [sorry-scan.txt](certificates/sorry-scan.txt), [axioms.raw.txt](certificates/axioms.raw.txt), [axioms.txt](certificates/axioms.txt), [leanchecker.txt](certificates/leanchecker.txt), [environment.txt](certificates/environment.txt), [modules.txt](certificates/modules.txt) and the generated audit file [KernelCertificateAudit.lean.txt](certificates/KernelCertificateAudit.lean.txt). Their result lines, verbatim:
+Kernel certificate: the GitHub Actions `Kernel certificate` run for commit `d47dcfc` (`main`), [CI run 46532404788](https://github.com/BenFrohman/periodic-ns-classical-continuation/actions/runs/46532404788), conclusion `success`. Its files are committed unedited in [`certificates/`](certificates/): [build.log](certificates/build.log), [sorry-scan.txt](certificates/sorry-scan.txt), [axioms.raw.txt](certificates/axioms.raw.txt), [axioms.txt](certificates/axioms.txt), [leanchecker.txt](certificates/leanchecker.txt), [environment.txt](certificates/environment.txt), [modules.txt](certificates/modules.txt) and the generated audit file [KernelCertificateAudit.lean.txt](certificates/KernelCertificateAudit.lean.txt). Their result lines, verbatim:
 
 ```
 Build completed successfully (8369 jobs).
@@ -11,25 +11,25 @@ AUDIT PASS: 1052 theorems in 77 modules depend only on propext, Classical.choice
 RESULT: 78 of 78 modules replayed through the kernel, 0 failures
 ```
 
-The repository's `truth-gate` check (paper ↔ Lean lock, [TRUTH_GATE.md](TRUTH_GATE.md)) is red on the same commit ([run 46138194098](https://github.com/BenFrohman/periodic-ns-classical-continuation/actions/runs/46138194098), `VERDICT: FAIL (KERNEL/PROOF, LOCK-FORM, UNCLASSIFIED).`). The kernel/proof failure is in the work-in-progress lock file `PeriodicNSContinuation/SemanticsPaper2.lean` (heartbeat timeouts), which is outside the 77 certified modules; the lock-form failures are the partial locks that do not yet cover the whole paper. This certificate covers the Lean development, not the paper's English wording.
+The repository's `truth-gate` check (paper ↔ Lean lock, [TRUTH_GATE.md](TRUTH_GATE.md)) is red on the same commit only for the expected partial-lock items ([run 46532404774](https://github.com/BenFrohman/periodic-ns-classical-continuation/actions/runs/46532404774), `TRUTH GATE STATIC FAIL (6 problems)`, `VERDICT: FAIL (LOCK-FORM, UNCLASSIFIED). Kernel checks passed: no math was found false.`). The lock files `PeriodicNSContinuation/Semantics*.lean` are built and audited by `truth-gate`, not by this certificate. The lock-form findings are the partial locks (`certifying` and `whole_paper` false), which do not yet cover the whole paper; partial locks are merged only under the author's override and are non-certifying. This certificate covers the Lean development, not the paper's English wording.
 
 ## Reproducibility
 
 | Item | Value |
 |---|---|
-| Commit | `7b8572cb6e315d2e9ef4d560c589b2209035acd9` |
+| Commit | `d47dcfca0473235a9a082666a5aa69d1d6b832e6` |
 | `lean-toolchain` | `leanprover/lean4:v4.30.0-rc1` |
 | Lean | `Lean (version 4.30.0-rc1, x86_64-unknown-linux-gnu, commit 714601baf118066cbf3f282361339c6d06665b2a, Release)` |
 | Lake | `Lake version 5.0.0-src+714601b (Lean version 4.30.0-rc1)` |
 | elan | installed by CI from `elan-init.sh` (`--default-toolchain none`); the toolchain comes from `lean-toolchain`; the elan version is not recorded |
 | Mathlib | `0c154d67103f74be3a0f2c509f72ccbf5be9f2a7` (`lake-manifest.json`, inputRev `v4.30.0-rc1`) |
 | Dependencies | `FeffermanClayNS` @ `ebcf109`, `WeightedEnstrophy` @ `1df4652`, `TorusFourierNS` @ `e63af4e` |
-| CI run | [Kernel certificate, run 46138194221](https://github.com/BenFrohman/periodic-ns-classical-continuation/actions/runs/46138194221), push to `main`, 28 November 2026, 05:06 CST, conclusion `success` |
+| CI run | [Kernel certificate, run 46532404788](https://github.com/BenFrohman/periodic-ns-classical-continuation/actions/runs/46532404788), push to `main`, 30 November 2026, 17:05 CST, conclusion `success` |
 
 One-command rebuild (the steps the `Kernel certificate` workflow runs; Mathlib is downloaded from the cache and never rebuilt):
 
 ```
-git clone https://github.com/BenFrohman/periodic-ns-classical-continuation.git && cd periodic-ns-classical-continuation && git checkout 7b8572cb6e315d2e9ef4d560c589b2209035acd9 && lake exe cache get && lake build
+git clone https://github.com/BenFrohman/periodic-ns-classical-continuation.git && cd periodic-ns-classical-continuation && git checkout d47dcfca0473235a9a082666a5aa69d1d6b832e6 && lake exe cache get && lake build
 ```
 
 The full check that the workflow runs after the build (sorry scan, then `#print axioms` on every theorem through `Lean.collectAxioms`):

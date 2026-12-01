@@ -18,7 +18,7 @@ import PeriodicNSContinuation.Continuation
 # Truth Gate: additional lock "paper-statements-2" (see `TRUTH_GATE.md`)
 
 PAPER_PATH: paper/periodic-ns-classical-continuation.tex
-PAPER_SHA256: 89f33931e811f4602aa7379e3ff1e5f461559d5ec2363c3fc5e46ad26efb396a
+PAPER_SHA256: 3a53ec521f9a6d2e9ef2365a59d8d02f1865060f181539c6cc8779a6f231b913
 PAPER_SECTION: Sections "Proved results (no hypothesis Props)" and "Conditional results"
 
 Each claim `X` has `formal_claim_X` (the statement of the repository theorem),

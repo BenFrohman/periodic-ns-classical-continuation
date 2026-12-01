@@ -2,7 +2,7 @@
   "semantics_file": "PeriodicNSContinuation/Semantics.lean",
   "semantics_module": "PeriodicNSContinuation.Semantics",
   "paper_path": "paper/periodic-ns-classical-continuation.tex",
-  "paper_sha256": "2a4e08461bd03cce0f560f7afb7da093b82dd90a1c501f1d71f85f77a2addc77",
+  "paper_sha256": "0a8c9b9a314e09e75eab2b5d763b0d9e0943c9233cdb0a7490f306b85d5934b2",
   "main_theorems": [
     "PeriodicNSContinuation.clay_B_exact_of_integrability"
   ],
@@ -41,7 +41,7 @@
       "semantics_module": "PeriodicNSContinuation.SemanticsPaper",
       "audit_file": "scripts/TruthGateAuditPaper.lean",
       "paper_path": "paper/periodic-ns-classical-continuation.tex",
-      "paper_sha256": "2a4e08461bd03cce0f560f7afb7da093b82dd90a1c501f1d71f85f77a2addc77",
+      "paper_sha256": "0a8c9b9a314e09e75eab2b5d763b0d9e0943c9233cdb0a7490f306b85d5934b2",
       "claims": [
         "localExistence",
         "energyDifference",
@@ -100,7 +100,7 @@
       "whole_paper": false,
       "reopened_reason": "Partial lock (not whole-paper): together with paper-statements-2 the locks do not yet cover every statement of the paper (see still_outside_any_lock). certifying stays false until all are locked.",
       "still_outside_any_lock": [
-        "every item of Section 'Further reductions' other than integrableOn_vorticity_of_lt_tstar, periodicBKMIntegrability_iff_globalLifespan, clay_B_exact_of_globalLifespan (lock paper-statements) and periodicEnstrophyIdentity, periodicMeanConservation, periodicNonlinearEnergyCancellation, periodicEnstrophyTimeIntegrable, periodicH1TrilinearBound (lock paper-statements-3), integrability_of_smallDataGlobal, integrability_of_prodiSerrin, periodicBKMIntegrability_of_vorticityAPriori (lock paper-statements-4), periodicTstar_eq_top_of_smallH1_ladyzhenskaya, periodicTstar_eq_top_of_smallH1_of_rate, periodicTstar_eq_top_of_smallH1, integrability_of_smallH1 (lock paper-statements-5)",
+        "every item of Section 'Further reductions' other than integrableOn_vorticity_of_lt_tstar, periodicBKMIntegrability_iff_globalLifespan, clay_B_exact_of_globalLifespan (lock paper-statements) and periodicEnstrophyIdentity, periodicMeanConservation, periodicNonlinearEnergyCancellation, periodicEnstrophyTimeIntegrable, periodicH1TrilinearBound (lock paper-statements-3), integrability_of_smallDataGlobal, integrability_of_prodiSerrin, periodicBKMIntegrability_of_vorticityAPriori (lock paper-statements-4), periodicTstar_eq_top_of_smallH1_ladyzhenskaya, periodicTstar_eq_top_of_smallH1_of_rate, periodicTstar_eq_top_of_smallH1, integrability_of_smallH1 (lock paper-statements-5), periodicVorticityAPrioriBound_of_tetherCubicRate, clay_B_exact_of_tetherCubicRate, integrability_of_directionCriterion, periodicBKMIntegrability_of_direction (lock paper-statements-6)",
         "eq_zero_of_deriv_le_mul (named in the uniqueness paragraph)",
         "the Remark 'A failed route' (R^{3/2} growth): marked 'not formalized' in the paper",
         "abstract and Status lists (to be checked against the locked statements)"
@@ -113,7 +113,7 @@
       "semantics_module": "PeriodicNSContinuation.SemanticsPaper2",
       "audit_file": "scripts/TruthGateAuditPaper2.lean",
       "paper_path": "paper/periodic-ns-classical-continuation.tex",
-      "paper_sha256": "2a4e08461bd03cce0f560f7afb7da093b82dd90a1c501f1d71f85f77a2addc77",
+      "paper_sha256": "0a8c9b9a314e09e75eab2b5d763b0d9e0943c9233cdb0a7490f306b85d5934b2",
       "claims": [
         "coeffODE",
         "coeffDecay",
@@ -220,7 +220,7 @@
       "semantics_module": "PeriodicNSContinuation.SemanticsPaper3",
       "audit_file": "scripts/TruthGateAuditPaper3.lean",
       "paper_path": "paper/periodic-ns-classical-continuation.tex",
-      "paper_sha256": "2a4e08461bd03cce0f560f7afb7da093b82dd90a1c501f1d71f85f77a2addc77",
+      "paper_sha256": "0a8c9b9a314e09e75eab2b5d763b0d9e0943c9233cdb0a7490f306b85d5934b2",
       "claims": [
         "enstrophyId",
         "meanCons",
@@ -259,7 +259,7 @@
       "semantics_module": "PeriodicNSContinuation.SemanticsPaper4",
       "audit_file": "scripts/TruthGateAuditPaper4.lean",
       "paper_path": "paper/periodic-ns-classical-continuation.tex",
-      "paper_sha256": "2a4e08461bd03cce0f560f7afb7da093b82dd90a1c501f1d71f85f77a2addc77",
+      "paper_sha256": "0a8c9b9a314e09e75eab2b5d763b0d9e0943c9233cdb0a7490f306b85d5934b2",
       "claims": [
         "smallData",
         "prodiSerrin",
@@ -290,7 +290,7 @@
       "semantics_module": "PeriodicNSContinuation.SemanticsPaper5",
       "audit_file": "scripts/TruthGateAuditPaper5.lean",
       "paper_path": "paper/periodic-ns-classical-continuation.tex",
-      "paper_sha256": "2a4e08461bd03cce0f560f7afb7da093b82dd90a1c501f1d71f85f77a2addc77",
+      "paper_sha256": "0a8c9b9a314e09e75eab2b5d763b0d9e0943c9233cdb0a7490f306b85d5934b2",
       "claims": [
         "smallH1Lady",
         "smallH1Rate",
@@ -315,6 +315,41 @@
       "certifying": false,
       "whole_paper": false,
       "reopened_reason": "Partial lock (not whole-paper): small-H^1-data results of Section 'Further reductions' (4 conditional statements; (L_nu), the rate bound and the withdrawn Riccati inequality are hypotheses, not results). Merged, if at all, under the author's partial-lock override (t65u): non-certifying, no certificate.",
+      "still_outside_any_lock": [
+        "see lock paper-statements"
+      ]
+    },
+    {
+      "name": "paper-statements-6",
+      "semantics_file": "PeriodicNSContinuation/SemanticsPaper6.lean",
+      "semantics_module": "PeriodicNSContinuation.SemanticsPaper6",
+      "audit_file": "scripts/TruthGateAuditPaper6.lean",
+      "paper_path": "paper/periodic-ns-classical-continuation.tex",
+      "paper_sha256": "0a8c9b9a314e09e75eab2b5d763b0d9e0943c9233cdb0a7490f306b85d5934b2",
+      "claims": [
+        "vortOfTether",
+        "clayOfTether",
+        "dirInt",
+        "bkmOfDir"
+      ],
+      "main_theorems": {
+        "vortOfTether": [
+          "PeriodicNSContinuation.periodicVorticityAPrioriBound_of_tetherCubicRate"
+        ],
+        "clayOfTether": [
+          "PeriodicNSContinuation.clay_B_exact_of_tetherCubicRate"
+        ],
+        "dirInt": [
+          "PeriodicNSContinuation.integrability_of_directionCriterion"
+        ],
+        "bkmOfDir": [
+          "PeriodicNSContinuation.periodicBKMIntegrability_of_direction"
+        ]
+      },
+      "lock_region_sha256": "c73cd7be73365bab61a5495a098cfa57bc2d5de85aedd6ea5cbdd4047d2f16a0",
+      "certifying": false,
+      "whole_paper": false,
+      "reopened_reason": "Partial lock (not whole-paper): tether claim and direction route of Section 'Further reductions' (4 conditional statements; (T_nu), (D_nu), (R_nu) are hypotheses, not results). Merged, if at all, under the author's partial-lock override (t65u): non-certifying, no certificate.",
       "still_outside_any_lock": [
         "see lock paper-statements"
       ]

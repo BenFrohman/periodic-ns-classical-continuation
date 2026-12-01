@@ -171,6 +171,38 @@
           "why": "paper-side notion of lock paper-statements-2: H^s norm"
         }
       ]
+    },
+    "paper-statements-6": {
+      "paper_vocabulary": [
+        {
+          "name": "paperSolOn",
+          "why": "paper-side notion of the main lock (author-signed-off 2026-11-23 15:56 CST): smooth periodic solution on [0,T] with data u0"
+        },
+        {
+          "name": "paperTstar",
+          "why": "paper-side notion of the main lock (author-signed-off): T*(u0)"
+        },
+        {
+          "name": "paperCurl",
+          "why": "paper-side notion of the main lock (author-signed-off): curl"
+        },
+        {
+          "name": "paperBKMInt",
+          "why": "paper-side transcription of the BKM integrability hypothesis in the main lock (author-signed-off)"
+        },
+        {
+          "name": "pDatum",
+          "why": "paper-side notion of lock paper-statements (Mathlib only): smooth, divergence-free, unit-shift periodic datum"
+        },
+        {
+          "name": "pMaximal",
+          "why": "paper-side notion of lock paper-statements (Mathlib only): solution on [0,T] for every 0<T<T*"
+        },
+        {
+          "name": "pStatementB",
+          "why": "paper-side notion of lock paper-statements: Statement (B) in the model of the paper"
+        }
+      ]
     }
   }
 }

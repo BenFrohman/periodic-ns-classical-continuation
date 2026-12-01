@@ -14,7 +14,7 @@ import PeriodicNSContinuation.Ladyzhenskaya
 # Truth Gate: additional lock "paper-statements-3" (see `TRUTH_GATE.md`)
 
 PAPER_PATH: paper/periodic-ns-classical-continuation.tex
-PAPER_SHA256: 2a4e08461bd03cce0f560f7afb7da093b82dd90a1c501f1d71f85f77a2addc77
+PAPER_SHA256: 0a8c9b9a314e09e75eab2b5d763b0d9e0943c9233cdb0a7490f306b85d5934b2
 PAPER_SECTION: Section "Further reductions of the open hypothesis (work in progress)"
 
 Each claim `X` has `formal_claim_X` (the statement of the repository theorem),

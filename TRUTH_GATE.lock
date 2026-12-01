@@ -2,7 +2,7 @@
   "semantics_file": "PeriodicNSContinuation/Semantics.lean",
   "semantics_module": "PeriodicNSContinuation.Semantics",
   "paper_path": "paper/periodic-ns-classical-continuation.tex",
-  "paper_sha256": "effd6bb926e424b41076cac25c4363a8d1011b48d729811b805f5d2bc764df2d",
+  "paper_sha256": "3a53ec521f9a6d2e9ef2365a59d8d02f1865060f181539c6cc8779a6f231b913",
   "main_theorems": [
     "PeriodicNSContinuation.clay_B_exact_of_integrability"
   ],
@@ -41,7 +41,7 @@
       "semantics_module": "PeriodicNSContinuation.SemanticsPaper",
       "audit_file": "scripts/TruthGateAuditPaper.lean",
       "paper_path": "paper/periodic-ns-classical-continuation.tex",
-      "paper_sha256": "effd6bb926e424b41076cac25c4363a8d1011b48d729811b805f5d2bc764df2d",
+      "paper_sha256": "3a53ec521f9a6d2e9ef2365a59d8d02f1865060f181539c6cc8779a6f231b913",
       "claims": [
         "localExistence",
         "energyDifference",
@@ -100,11 +100,11 @@
       "whole_paper": false,
       "reopened_reason": "Partial lock (not whole-paper): together with paper-statements-2 the locks do not yet cover every statement of the paper (see still_outside_any_lock). certifying stays false until all are locked.",
       "still_outside_any_lock": [
-        "Section 3-4 statements transcribed in paper-statements-2 (pending the matching paper sentences and their quotes)",
-        "every item of Section 'Further reductions' other than integrableOn_vorticity_of_lt_tstar, periodicBKMIntegrability_iff_globalLifespan and clay_B_exact_of_globalLifespan",
+        "every item of Section 'Further reductions' other than integrableOn_vorticity_of_lt_tstar, periodicBKMIntegrability_iff_globalLifespan, clay_B_exact_of_globalLifespan (lock paper-statements) and periodicEnstrophyIdentity, periodicMeanConservation, periodicNonlinearEnergyCancellation, periodicEnstrophyTimeIntegrable, periodicH1TrilinearBound (lock paper-statements-3), integrability_of_smallDataGlobal, integrability_of_prodiSerrin, periodicBKMIntegrability_of_vorticityAPriori (lock paper-statements-4), periodicTstar_eq_top_of_smallH1_ladyzhenskaya, periodicTstar_eq_top_of_smallH1_of_rate, periodicTstar_eq_top_of_smallH1, integrability_of_smallH1 (lock paper-statements-5), periodicVorticityAPrioriBound_of_tetherCubicRate, clay_B_exact_of_tetherCubicRate, integrability_of_directionCriterion, periodicBKMIntegrability_of_direction (lock paper-statements-6), periodicDirectionCriterion_of_growth, periodicBKMIntegrability_of_directionGrowth, tetherImpliesDirection_zero_iff, periodicBKMIntegrability_of_tetherKappaZero (lock paper-statements-7), hsSq_bounded_of_rate, periodicH1BlowupCriterion_of_smoothing (lock paper-statements-8), periodicDirectionRegularity_of_bending, periodicDirectionCriterion_of_growthL1, periodicDirectionEnstrophyGrowthL1_of_holderStretching, periodicBKMIntegrability_of_classical_bending (lock paper-statements-9), energy_hasDerivAt, periodicEnstrophyTimeIntegrable_of_cancellation, periodicH1BlowupCriterion_of_smoothingStd, periodicBKMIntegrability_of_classical_bending_std (lock paper-statements-10), periodicBKMIntegrability_of_bending (lock paper-statements-11)",
         "eq_zero_of_deriv_le_mul (named in the uniqueness paragraph)",
-        "the Remark 'A failed route' (R^{3/2} growth): not formalized",
-        "abstract and Status lists (to be checked against the locked statements)"
+        "the Remark 'A failed route' (R^{3/2} growth): marked 'not formalized' in the paper",
+        "abstract and Status lists: checked against the locked statements; every named result there is locked (periodicBKMIntegrability_of_bending in lock paper-statements-11) except the identity for D t/Dt (hasDerivAt_vortDir_lagrangian), which is in the Mathlib-only group below",
+        "Mathlib-only lemmas whose faithful transcription is definitionally equal to the formal claim, so the audit non-defeq check cannot lock them (pending the author's decision on the gate rule): eq_zero_of_deriv_le_mul, riccati_barrier_Ioo, cubic_riccati_barrier, exp_gronwall_Ioo, gronwall_integrating_factor, uniform_cubic_rate_false_of_scaling, inner_perpPart, abs_cfDepletion_le, cfDepletion_le_of_holder, tetherForm_zero, tetherGeometricControl_zero, hasDerivAt_vortDir_lagrangian"
       ],
       "signoff_status": "PENDING. Instruction recorded: Benjamin Stanley Frohman, 2026-11-23 20:28 CST (America/Chicago): \"Finish the proof locks\"; 22:04 CST: \"well transcribe these first then and ensure the whole paper is machine checked and paper updated to match what the machine proof proves\"; 22:40 CST: \"finish checking the whole paper\", \"no you should simply finish the work and stop putting it off\"."
     },
@@ -114,39 +114,400 @@
       "semantics_module": "PeriodicNSContinuation.SemanticsPaper2",
       "audit_file": "scripts/TruthGateAuditPaper2.lean",
       "paper_path": "paper/periodic-ns-classical-continuation.tex",
-      "paper_sha256": "effd6bb926e424b41076cac25c4363a8d1011b48d729811b805f5d2bc764df2d",
-      "claims": ["coeffODE", "coeffDecay", "hsIdentity", "hsIdentityOfCoeff", "rateThree", "ibp", "ibpRight", "leibniz", "gn", "sqMulAbs", "lowerTerm", "blowup", "continuation", "physBound", "wordBound", "physQLe", "lowFreq", "fourierOfPhys", "ctrlOfPhysLow", "ctrlOfLow", "ctrlThree", "clayBOfCtrl"],
+      "paper_sha256": "3a53ec521f9a6d2e9ef2365a59d8d02f1865060f181539c6cc8779a6f231b913",
+      "claims": [
+        "coeffODE",
+        "coeffDecay",
+        "hsIdentity",
+        "hsIdentityOfCoeff",
+        "rateThree",
+        "ibp",
+        "ibpRight",
+        "leibniz",
+        "gn",
+        "sqMulAbs",
+        "lowerTerm",
+        "blowup",
+        "continuation",
+        "physBound",
+        "wordBound",
+        "physQLe",
+        "lowFreq",
+        "fourierOfPhys",
+        "ctrlOfPhysLow",
+        "ctrlOfLow",
+        "ctrlThree",
+        "clayBOfCtrl"
+      ],
       "main_theorems": {
-        "coeffODE": ["PeriodicNSContinuation.periodicFourierCoeffODE"],
-        "coeffDecay": ["PeriodicNSContinuation.periodicFourierCoeffDecay"],
-        "hsIdentity": ["PeriodicNSContinuation.periodicFourierHsEnergyIdentity"],
-        "hsIdentityOfCoeff": ["PeriodicNSContinuation.periodicFourierHsEnergyIdentity_of_coeff"],
-        "rateThree": ["PeriodicNSContinuation.hasSum_rate_three"],
-        "ibp": ["PeriodicNSContinuation.cellI_ibp"],
-        "ibpRight": ["PeriodicNSContinuation.cellI_ibp'"],
-        "leibniz": ["PeriodicNSContinuation.DL_mul"],
-        "gn": ["PeriodicNSContinuation.gagliardoNirenberg_cell"],
-        "sqMulAbs": ["PeriodicNSContinuation.cellI_sq_mul_abs_le"],
-        "lowerTerm": ["PeriodicNSContinuation.lower_term_bound"],
-        "blowup": ["PeriodicNSContinuation.periodicHsBlowupAlternative"],
-        "continuation": ["PeriodicNSContinuation.periodicBKMCriterion_of_hsControl"],
-        "physBound": ["PeriodicNSContinuation.periodicPhysicalCommutatorBound"],
-        "wordBound": ["PeriodicNSContinuation.word_bound"],
-        "physQLe": ["PeriodicNSContinuation.physQ_le_hsSq"],
-        "lowFreq": ["PeriodicNSContinuation.periodicLowFreqVorticityBound"],
-        "fourierOfPhys": ["PeriodicNSContinuation.periodicFourierCommutatorBound_of_physical"],
-        "ctrlOfPhysLow": ["PeriodicNSContinuation.periodicBKMHsControl_of_physical_lowFreq"],
-        "ctrlOfLow": ["PeriodicNSContinuation.periodicBKMHsControl_three_of_lowFreq"],
-        "ctrlThree": ["PeriodicNSContinuation.periodicBKMHsControl_three"],
-        "clayBOfCtrl": ["PeriodicNSContinuation.clay_B_exact_of_hsControl"]
+        "coeffODE": [
+          "PeriodicNSContinuation.periodicFourierCoeffODE"
+        ],
+        "coeffDecay": [
+          "PeriodicNSContinuation.periodicFourierCoeffDecay"
+        ],
+        "hsIdentity": [
+          "PeriodicNSContinuation.periodicFourierHsEnergyIdentity"
+        ],
+        "hsIdentityOfCoeff": [
+          "PeriodicNSContinuation.periodicFourierHsEnergyIdentity_of_coeff"
+        ],
+        "rateThree": [
+          "PeriodicNSContinuation.hasSum_rate_three"
+        ],
+        "ibp": [
+          "PeriodicNSContinuation.cellI_ibp"
+        ],
+        "ibpRight": [
+          "PeriodicNSContinuation.cellI_ibp'"
+        ],
+        "leibniz": [
+          "PeriodicNSContinuation.DL_mul"
+        ],
+        "gn": [
+          "PeriodicNSContinuation.gagliardoNirenberg_cell"
+        ],
+        "sqMulAbs": [
+          "PeriodicNSContinuation.cellI_sq_mul_abs_le"
+        ],
+        "lowerTerm": [
+          "PeriodicNSContinuation.lower_term_bound"
+        ],
+        "blowup": [
+          "PeriodicNSContinuation.periodicHsBlowupAlternative"
+        ],
+        "continuation": [
+          "PeriodicNSContinuation.periodicBKMCriterion_of_hsControl"
+        ],
+        "physBound": [
+          "PeriodicNSContinuation.periodicPhysicalCommutatorBound"
+        ],
+        "wordBound": [
+          "PeriodicNSContinuation.word_bound"
+        ],
+        "physQLe": [
+          "PeriodicNSContinuation.physQ_le_hsSq"
+        ],
+        "lowFreq": [
+          "PeriodicNSContinuation.periodicLowFreqVorticityBound"
+        ],
+        "fourierOfPhys": [
+          "PeriodicNSContinuation.periodicFourierCommutatorBound_of_physical"
+        ],
+        "ctrlOfPhysLow": [
+          "PeriodicNSContinuation.periodicBKMHsControl_of_physical_lowFreq"
+        ],
+        "ctrlOfLow": [
+          "PeriodicNSContinuation.periodicBKMHsControl_three_of_lowFreq"
+        ],
+        "ctrlThree": [
+          "PeriodicNSContinuation.periodicBKMHsControl_three"
+        ],
+        "clayBOfCtrl": [
+          "PeriodicNSContinuation.clay_B_exact_of_hsControl"
+        ]
       },
-      "lock_region_sha256": "PENDING-first-CI-run",
+      "lock_region_sha256": "2a86e9406fd2ea829312b5d5e21e7a7af12f11cb7b6765828ad858fab69534e6",
       "certifying": false,
       "whole_paper": false,
-      "reopened_reason": "Work in progress: Section 3-4 transcriptions; the paper sentences, quotes and hashes are not in yet, and Section 5 is still outside any lock.",
+      "reopened_reason": "Partial lock (not whole-paper): the 22 Section 3-4 statements are transcribed, quoted and kernel-checked, but Section 'Further reductions' and the other items in still_outside_any_lock are not locked yet. Merged under the author's partial-lock override (t65u): non-certifying, no certificate.",
       "still_outside_any_lock": [
-        "paper sentences and PAPER_QUOTE blocks for the 22 claims of this lock",
-        "Section 'Further reductions' items (see lock paper-statements)"
+        "see lock paper-statements"
+      ]
+    },
+    {
+      "name": "paper-statements-3",
+      "semantics_file": "PeriodicNSContinuation/SemanticsPaper3.lean",
+      "semantics_module": "PeriodicNSContinuation.SemanticsPaper3",
+      "audit_file": "scripts/TruthGateAuditPaper3.lean",
+      "paper_path": "paper/periodic-ns-classical-continuation.tex",
+      "paper_sha256": "3a53ec521f9a6d2e9ef2365a59d8d02f1865060f181539c6cc8779a6f231b913",
+      "claims": [
+        "enstrophyId",
+        "meanCons",
+        "energyCancel",
+        "enstrophyTimeInt",
+        "h1Trilinear"
+      ],
+      "main_theorems": {
+        "enstrophyId": [
+          "PeriodicNSContinuation.periodicEnstrophyIdentity"
+        ],
+        "meanCons": [
+          "PeriodicNSContinuation.periodicMeanConservation"
+        ],
+        "energyCancel": [
+          "PeriodicNSContinuation.periodicNonlinearEnergyCancellation"
+        ],
+        "enstrophyTimeInt": [
+          "PeriodicNSContinuation.periodicEnstrophyTimeIntegrable"
+        ],
+        "h1Trilinear": [
+          "PeriodicNSContinuation.periodicH1TrilinearBound"
+        ]
+      },
+      "lock_region_sha256": "ad656845d0a39693dfa8dda6e3805d5bd28a57c2d6f37ecc96e1e2e2226f3907",
+      "certifying": false,
+      "whole_paper": false,
+      "reopened_reason": "Partial lock (not whole-paper): first batch of Section 'Further reductions' (5 unconditional statements). Merged, if at all, under the author's partial-lock override (t65u): non-certifying, no certificate.",
+      "still_outside_any_lock": [
+        "see lock paper-statements"
+      ]
+    },
+    {
+      "name": "paper-statements-4",
+      "semantics_file": "PeriodicNSContinuation/SemanticsPaper4.lean",
+      "semantics_module": "PeriodicNSContinuation.SemanticsPaper4",
+      "audit_file": "scripts/TruthGateAuditPaper4.lean",
+      "paper_path": "paper/periodic-ns-classical-continuation.tex",
+      "paper_sha256": "3a53ec521f9a6d2e9ef2365a59d8d02f1865060f181539c6cc8779a6f231b913",
+      "claims": [
+        "smallData",
+        "prodiSerrin",
+        "vortAPriori"
+      ],
+      "main_theorems": {
+        "smallData": [
+          "PeriodicNSContinuation.integrability_of_smallDataGlobal"
+        ],
+        "prodiSerrin": [
+          "PeriodicNSContinuation.integrability_of_prodiSerrin"
+        ],
+        "vortAPriori": [
+          "PeriodicNSContinuation.periodicBKMIntegrability_of_vorticityAPriori"
+        ]
+      },
+      "lock_region_sha256": "4786b51fa2cc9abd1e0ea255fa23d10ba4513e07e1bb580df9fa63a8f091c005",
+      "certifying": false,
+      "whole_paper": false,
+      "reopened_reason": "Partial lock (not whole-paper): Routes 1 and 2 of Section 'Further reductions' (3 conditional statements; their hypotheses are assumptions, not results). Merged, if at all, under the author's partial-lock override (t65u): non-certifying, no certificate.",
+      "still_outside_any_lock": [
+        "see lock paper-statements"
+      ]
+    },
+    {
+      "name": "paper-statements-5",
+      "semantics_file": "PeriodicNSContinuation/SemanticsPaper5.lean",
+      "semantics_module": "PeriodicNSContinuation.SemanticsPaper5",
+      "audit_file": "scripts/TruthGateAuditPaper5.lean",
+      "paper_path": "paper/periodic-ns-classical-continuation.tex",
+      "paper_sha256": "3a53ec521f9a6d2e9ef2365a59d8d02f1865060f181539c6cc8779a6f231b913",
+      "claims": [
+        "smallH1Lady",
+        "smallH1Rate",
+        "smallH1Riccati",
+        "smallH1Int"
+      ],
+      "main_theorems": {
+        "smallH1Lady": [
+          "PeriodicNSContinuation.periodicTstar_eq_top_of_smallH1_ladyzhenskaya"
+        ],
+        "smallH1Rate": [
+          "PeriodicNSContinuation.periodicTstar_eq_top_of_smallH1_of_rate"
+        ],
+        "smallH1Riccati": [
+          "PeriodicNSContinuation.periodicTstar_eq_top_of_smallH1"
+        ],
+        "smallH1Int": [
+          "PeriodicNSContinuation.integrability_of_smallH1"
+        ]
+      },
+      "lock_region_sha256": "2da5df895e5e257f94934aac2c0ccebac30355ea57fb3536b3e901610ac6a442",
+      "certifying": false,
+      "whole_paper": false,
+      "reopened_reason": "Partial lock (not whole-paper): small-H^1-data results of Section 'Further reductions' (4 conditional statements; (L_nu), the rate bound and the withdrawn Riccati inequality are hypotheses, not results). Merged, if at all, under the author's partial-lock override (t65u): non-certifying, no certificate.",
+      "still_outside_any_lock": [
+        "see lock paper-statements"
+      ]
+    },
+    {
+      "name": "paper-statements-6",
+      "semantics_file": "PeriodicNSContinuation/SemanticsPaper6.lean",
+      "semantics_module": "PeriodicNSContinuation.SemanticsPaper6",
+      "audit_file": "scripts/TruthGateAuditPaper6.lean",
+      "paper_path": "paper/periodic-ns-classical-continuation.tex",
+      "paper_sha256": "3a53ec521f9a6d2e9ef2365a59d8d02f1865060f181539c6cc8779a6f231b913",
+      "claims": [
+        "vortOfTether",
+        "clayOfTether",
+        "dirInt",
+        "bkmOfDir"
+      ],
+      "main_theorems": {
+        "vortOfTether": [
+          "PeriodicNSContinuation.periodicVorticityAPrioriBound_of_tetherCubicRate"
+        ],
+        "clayOfTether": [
+          "PeriodicNSContinuation.clay_B_exact_of_tetherCubicRate"
+        ],
+        "dirInt": [
+          "PeriodicNSContinuation.integrability_of_directionCriterion"
+        ],
+        "bkmOfDir": [
+          "PeriodicNSContinuation.periodicBKMIntegrability_of_direction"
+        ]
+      },
+      "lock_region_sha256": "c73cd7be73365bab61a5495a098cfa57bc2d5de85aedd6ea5cbdd4047d2f16a0",
+      "certifying": false,
+      "whole_paper": false,
+      "reopened_reason": "Partial lock (not whole-paper): tether claim and direction route of Section 'Further reductions' (4 conditional statements; (T_nu), (D_nu), (R_nu) are hypotheses, not results). Merged, if at all, under the author's partial-lock override (t65u): non-certifying, no certificate.",
+      "still_outside_any_lock": [
+        "see lock paper-statements"
+      ]
+    },
+    {
+      "name": "paper-statements-7",
+      "semantics_file": "PeriodicNSContinuation/SemanticsPaper7.lean",
+      "semantics_module": "PeriodicNSContinuation.SemanticsPaper7",
+      "audit_file": "scripts/TruthGateAuditPaper7.lean",
+      "paper_path": "paper/periodic-ns-classical-continuation.tex",
+      "paper_sha256": "3a53ec521f9a6d2e9ef2365a59d8d02f1865060f181539c6cc8779a6f231b913",
+      "claims": [
+        "dirCritOfGrowth",
+        "bkmOfDirGrowth",
+        "tdZeroIff",
+        "bkmOfTetherZero"
+      ],
+      "main_theorems": {
+        "dirCritOfGrowth": [
+          "PeriodicNSContinuation.periodicDirectionCriterion_of_growth"
+        ],
+        "bkmOfDirGrowth": [
+          "PeriodicNSContinuation.periodicBKMIntegrability_of_directionGrowth"
+        ],
+        "tdZeroIff": [
+          "PeriodicNSContinuation.tetherImpliesDirection_zero_iff"
+        ],
+        "bkmOfTetherZero": [
+          "PeriodicNSContinuation.periodicBKMIntegrability_of_tetherKappaZero"
+        ]
+      },
+      "lock_region_sha256": "22b4c9a8a8b1075e564230a1b83fc2f58e111e6896abf4a58447e990a1788567",
+      "certifying": false,
+      "whole_paper": false,
+      "reopened_reason": "Partial lock (not whole-paper): direction-growth and kappa=0 tether items of Section 'Further reductions' (4 statements; (G_nu), (L_nu), (D_nu), (R_nu), (TD_{0,nu}) are hypotheses, not results). Merged, if at all, under the author's partial-lock override (t65u): non-certifying, no certificate.",
+      "still_outside_any_lock": [
+        "see lock paper-statements"
+      ]
+    },
+    {
+      "name": "paper-statements-8",
+      "semantics_file": "PeriodicNSContinuation/SemanticsPaper8.lean",
+      "semantics_module": "PeriodicNSContinuation.SemanticsPaper8",
+      "audit_file": "scripts/TruthGateAuditPaper8.lean",
+      "paper_path": "paper/periodic-ns-classical-continuation.tex",
+      "paper_sha256": "3a53ec521f9a6d2e9ef2365a59d8d02f1865060f181539c6cc8779a6f231b913",
+      "claims": [
+        "hsBounded",
+        "h1OfSmoothing"
+      ],
+      "main_theorems": {
+        "hsBounded": [
+          "PeriodicNSContinuation.hsSq_bounded_of_rate"
+        ],
+        "h1OfSmoothing": [
+          "PeriodicNSContinuation.periodicH1BlowupCriterion_of_smoothing"
+        ]
+      },
+      "lock_region_sha256": "648b1711dc085e8a2b2791971fff154532f305d914fa80bb8bf64920b1a9ae72",
+      "certifying": false,
+      "whole_paper": false,
+      "reopened_reason": "Partial lock (not whole-paper): hsSq_bounded_of_rate (unconditional) and periodicH1BlowupCriterion_of_smoothing (conditional on the open (S2_nu), (S3_nu)) from Section 'Further reductions'. Merged, if at all, under the author's partial-lock override (t65u): non-certifying, no certificate.",
+      "still_outside_any_lock": [
+        "see lock paper-statements"
+      ]
+    },
+    {
+      "name": "paper-statements-9",
+      "semantics_file": "PeriodicNSContinuation/SemanticsPaper9.lean",
+      "semantics_module": "PeriodicNSContinuation.SemanticsPaper9",
+      "audit_file": "scripts/TruthGateAuditPaper9.lean",
+      "paper_path": "paper/periodic-ns-classical-continuation.tex",
+      "paper_sha256": "3a53ec521f9a6d2e9ef2365a59d8d02f1865060f181539c6cc8779a6f231b913",
+      "claims": [
+        "dirRegOfBending",
+        "dirCritOfGrowthL1",
+        "g1OfHolder",
+        "bkmOfClassicalBending"
+      ],
+      "main_theorems": {
+        "dirRegOfBending": [
+          "PeriodicNSContinuation.periodicDirectionRegularity_of_bending"
+        ],
+        "dirCritOfGrowthL1": [
+          "PeriodicNSContinuation.periodicDirectionCriterion_of_growthL1"
+        ],
+        "g1OfHolder": [
+          "PeriodicNSContinuation.periodicDirectionEnstrophyGrowthL1_of_holderStretching"
+        ],
+        "bkmOfClassicalBending": [
+          "PeriodicNSContinuation.periodicBKMIntegrability_of_classical_bending"
+        ]
+      },
+      "lock_region_sha256": "7a3bd39c557a8ef70716ebe01997bfd9539e37474a04fc07534cd798cc5d99f2",
+      "certifying": false,
+      "whole_paper": false,
+      "reopened_reason": "Partial lock (not whole-paper): bending-rate and classical-steps reductions of Section 'Further reductions' (4 conditional statements; (A_nu), (B_nu), (G1_nu), (H_nu), (E_nu), (S2_nu), (S3_nu), (L_nu) are hypotheses, not results). Merged, if at all, under the author's partial-lock override (t65u): non-certifying, no certificate.",
+      "still_outside_any_lock": [
+        "see lock paper-statements"
+      ]
+    },
+    {
+      "name": "paper-statements-10",
+      "semantics_file": "PeriodicNSContinuation/SemanticsPaper10.lean",
+      "semantics_module": "PeriodicNSContinuation.SemanticsPaper10",
+      "audit_file": "scripts/TruthGateAuditPaper10.lean",
+      "paper_path": "paper/periodic-ns-classical-continuation.tex",
+      "paper_sha256": "3a53ec521f9a6d2e9ef2365a59d8d02f1865060f181539c6cc8779a6f231b913",
+      "claims": [
+        "energyDeriv",
+        "enstIntOfCancel",
+        "h1OfSmoothingStd",
+        "bkmOfClassicalBendingStd"
+      ],
+      "main_theorems": {
+        "energyDeriv": [
+          "PeriodicNSContinuation.energy_hasDerivAt"
+        ],
+        "enstIntOfCancel": [
+          "PeriodicNSContinuation.periodicEnstrophyTimeIntegrable_of_cancellation"
+        ],
+        "h1OfSmoothingStd": [
+          "PeriodicNSContinuation.periodicH1BlowupCriterion_of_smoothingStd"
+        ],
+        "bkmOfClassicalBendingStd": [
+          "PeriodicNSContinuation.periodicBKMIntegrability_of_classical_bending_std"
+        ]
+      },
+      "lock_region_sha256": "9b683803b1a6ad44f128075bfecf0f24da702736c5a715a5f0bac132c6e165b0",
+      "certifying": false,
+      "whole_paper": false,
+      "reopened_reason": "Further reductions: energy equality under (C), (C) gives (E_nu), and the standard-rate (S^{2,std}) smoothing and classical bending chains; conditional statements, non-certifying partial lock",
+      "still_outside_any_lock": [
+        "see lock paper-statements"
+      ]
+    },
+    {
+      "name": "paper-statements-11",
+      "semantics_file": "PeriodicNSContinuation/SemanticsPaper11.lean",
+      "semantics_module": "PeriodicNSContinuation.SemanticsPaper11",
+      "audit_file": "scripts/TruthGateAuditPaper11.lean",
+      "paper_path": "paper/periodic-ns-classical-continuation.tex",
+      "paper_sha256": "3a53ec521f9a6d2e9ef2365a59d8d02f1865060f181539c6cc8779a6f231b913",
+      "claims": [
+        "bkmOfBending"
+      ],
+      "main_theorems": {
+        "bkmOfBending": [
+          "PeriodicNSContinuation.periodicBKMIntegrability_of_bending"
+        ]
+      },
+      "lock_region_sha256": "623ab3d6e26137bc68adad21d85103e3b9ccbb1c9272888f3046138286392b59",
+      "certifying": false,
+      "whole_paper": false,
+      "reopened_reason": "Abstract and Status: periodicBKMIntegrability_of_bending, the bending route to the open hypothesis (conditional statement; (G1_nu), (L_nu), (A_nu), (B_nu) are hypotheses, not results). Merged, if at all, under the author's partial-lock override (t65u): non-certifying, no certificate.",
+      "still_outside_any_lock": [
+        "see lock paper-statements"
       ]
     }
   ]

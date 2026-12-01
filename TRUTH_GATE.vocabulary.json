@@ -26,17 +26,414 @@
     },
     "paper-statements-2": {
       "paper_vocabulary": [
-        {"name": "paperSolOn", "why": "paper-side notion of the main lock (author-signed-off): smooth periodic solution on [0,T] with data u0"},
-        {"name": "paperTstar", "why": "paper-side notion of the main lock (author-signed-off): T*(u0)"},
-        {"name": "paperCurl", "why": "paper-side notion of the main lock (author-signed-off): curl"},
-        {"name": "paperBKMInt", "why": "paper-side transcription of the BKM integrability hypothesis (main lock, author-signed-off)"},
-        {"name": "pDatum", "why": "paper-side notion of lock paper-statements (Mathlib only): smooth, divergence-free, unit-shift periodic datum"},
-        {"name": "pMaximal", "why": "paper-side notion of lock paper-statements (Mathlib only): solution on [0,T] for every 0<T<T*"},
-        {"name": "pBKMCriterion", "why": "paper-side notion of lock paper-statements: the spelled-out BKM criterion"},
-        {"name": "pStatementB", "why": "paper-side notion of lock paper-statements: Statement (B) in the model of the paper"},
-        {"name": "pD", "why": "paper-side notion of lock paper-statements (Mathlib only): D^L as iterated fderiv"},
-        {"name": "pCube", "why": "paper-side notion of lock paper-statements (Mathlib only): unit-cell integral"},
-        {"name": "I", "why": "lint false positive on the short name: the paper side uses Mathlib's Complex.I, not WeightedEnstrophy.Smooth.I"}
+        {
+          "name": "paperSolOn",
+          "why": "paper-side notion of the main lock (author-signed-off): smooth periodic solution on [0,T] with data u0"
+        },
+        {
+          "name": "paperTstar",
+          "why": "paper-side notion of the main lock (author-signed-off): T*(u0)"
+        },
+        {
+          "name": "paperCurl",
+          "why": "paper-side notion of the main lock (author-signed-off): curl"
+        },
+        {
+          "name": "paperBKMInt",
+          "why": "paper-side transcription of the BKM integrability hypothesis (main lock, author-signed-off)"
+        },
+        {
+          "name": "pDatum",
+          "why": "paper-side notion of lock paper-statements (Mathlib only): smooth, divergence-free, unit-shift periodic datum"
+        },
+        {
+          "name": "pMaximal",
+          "why": "paper-side notion of lock paper-statements (Mathlib only): solution on [0,T] for every 0<T<T*"
+        },
+        {
+          "name": "pBKMCriterion",
+          "why": "paper-side notion of lock paper-statements: the spelled-out BKM criterion"
+        },
+        {
+          "name": "pStatementB",
+          "why": "paper-side notion of lock paper-statements: Statement (B) in the model of the paper"
+        },
+        {
+          "name": "pD",
+          "why": "paper-side notion of lock paper-statements (Mathlib only): D^L as iterated fderiv"
+        },
+        {
+          "name": "pCube",
+          "why": "paper-side notion of lock paper-statements (Mathlib only): unit-cell integral"
+        },
+        {
+          "name": "I",
+          "why": "lint false positive on the short name: the paper side uses Mathlib's Complex.I, not WeightedEnstrophy.Smooth.I"
+        },
+        {
+          "name": "sum",
+          "why": "lint false positive on the short name: paper_claim_leibniz uses Lean core `List.sum` (the finite sum of a list, written out as `List.sum` in the claim), not the repository lemma PeriodicNSContinuation.PerR.sum"
+        }
+      ]
+    },
+    "paper-statements-3": {
+      "paper_vocabulary": [
+        {
+          "name": "paperSolOn",
+          "why": "paper-side notion of the main lock (author-signed-off): smooth periodic solution on [0,T] with data u0"
+        },
+        {
+          "name": "paperTstar",
+          "why": "paper-side notion of the main lock (author-signed-off): T*(u0)"
+        },
+        {
+          "name": "pDatum",
+          "why": "paper-side notion of lock paper-statements (Mathlib only): smooth, divergence-free, unit-shift periodic datum"
+        },
+        {
+          "name": "pMaximal",
+          "why": "paper-side notion of lock paper-statements (Mathlib only): solution on [0,T] for every 0<T<T*"
+        },
+        {
+          "name": "pFC",
+          "why": "paper-side notion of lock paper-statements-2 (Mathlib only): Fourier coefficient on the unit cell"
+        },
+        {
+          "name": "pHsNorm",
+          "why": "paper-side notion of lock paper-statements-2: H^s norm"
+        },
+        {
+          "name": "pNS",
+          "why": "paper-side notion of lock paper-statements-2: Fourier Navier-Stokes field F_nu"
+        },
+        {
+          "name": "pHsId",
+          "why": "paper-side statement of lock paper-statements-2: the H^s energy identity"
+        }
+      ]
+    },
+    "paper-statements-4": {
+      "paper_vocabulary": [
+        {
+          "name": "pDatum",
+          "why": "paper-side notion of lock paper-statements (Mathlib only): smooth, divergence-free, unit-shift periodic datum"
+        },
+        {
+          "name": "pMaximal",
+          "why": "paper-side notion of lock paper-statements (Mathlib only): solution on [0,T] for every 0<T<T*"
+        },
+        {
+          "name": "paperTstar",
+          "why": "paper-side notion of the main lock (author-signed-off): T*(u0)"
+        },
+        {
+          "name": "paperCurl",
+          "why": "paper-side notion of the main lock (author-signed-off): curl"
+        },
+        {
+          "name": "paperBKMInt",
+          "why": "paper-side transcription of the BKM integrability hypothesis in the main lock (author-signed-off)"
+        }
+      ]
+    },
+    "paper-statements-5": {
+      "paper_vocabulary": [
+        {
+          "name": "pDatum",
+          "why": "paper-side notion of lock paper-statements (Mathlib only): smooth, divergence-free, unit-shift periodic datum"
+        },
+        {
+          "name": "pMaximal",
+          "why": "paper-side notion of lock paper-statements (Mathlib only): solution on [0,T] for every 0<T<T*"
+        },
+        {
+          "name": "paperTstar",
+          "why": "paper-side notion of the main lock (author-signed-off): T*(u0)"
+        },
+        {
+          "name": "paperCurl",
+          "why": "paper-side notion of the main lock (author-signed-off): curl"
+        },
+        {
+          "name": "paperSolOn",
+          "why": "paper-side notion of the main lock (author-signed-off 2026-11-23 15:56 CST): smooth periodic solution on [0,T] with data u0"
+        },
+        {
+          "name": "pFC",
+          "why": "paper-side notion of lock paper-statements-2 (Mathlib only): Fourier coefficient on the unit cell"
+        },
+        {
+          "name": "pNS",
+          "why": "paper-side notion of lock paper-statements-2: Fourier Navier-Stokes field F_nu"
+        },
+        {
+          "name": "pHsNorm",
+          "why": "paper-side notion of lock paper-statements-2: H^s norm"
+        }
+      ]
+    },
+    "paper-statements-6": {
+      "paper_vocabulary": [
+        {
+          "name": "paperSolOn",
+          "why": "paper-side notion of the main lock (author-signed-off 2026-11-23 15:56 CST): smooth periodic solution on [0,T] with data u0"
+        },
+        {
+          "name": "paperTstar",
+          "why": "paper-side notion of the main lock (author-signed-off): T*(u0)"
+        },
+        {
+          "name": "paperCurl",
+          "why": "paper-side notion of the main lock (author-signed-off): curl"
+        },
+        {
+          "name": "paperBKMInt",
+          "why": "paper-side transcription of the BKM integrability hypothesis in the main lock (author-signed-off)"
+        },
+        {
+          "name": "pDatum",
+          "why": "paper-side notion of lock paper-statements (Mathlib only): smooth, divergence-free, unit-shift periodic datum"
+        },
+        {
+          "name": "pMaximal",
+          "why": "paper-side notion of lock paper-statements (Mathlib only): solution on [0,T] for every 0<T<T*"
+        },
+        {
+          "name": "pStatementB",
+          "why": "paper-side notion of lock paper-statements: Statement (B) in the model of the paper"
+        }
+      ]
+    },
+    "paper-statements-7": {
+      "paper_vocabulary": [
+        {
+          "name": "paperTstar",
+          "why": "paper-side notion of the main lock (author-signed-off): T*(u0)"
+        },
+        {
+          "name": "paperCurl",
+          "why": "paper-side notion of the main lock (author-signed-off): curl"
+        },
+        {
+          "name": "paperBKMInt",
+          "why": "paper-side transcription of the BKM integrability hypothesis in the main lock (author-signed-off)"
+        },
+        {
+          "name": "pDatum",
+          "why": "paper-side notion of lock paper-statements (Mathlib only): smooth, divergence-free, unit-shift periodic datum"
+        },
+        {
+          "name": "pMaximal",
+          "why": "paper-side notion of lock paper-statements (Mathlib only): solution on [0,T] for every 0<T<T*"
+        },
+        {
+          "name": "pCube",
+          "why": "paper-side notion of lock paper-statements (Mathlib only): unit-cell integral"
+        },
+        {
+          "name": "pFC",
+          "why": "paper-side notion of lock paper-statements-2 (Mathlib only): Fourier coefficient on the unit cell"
+        },
+        {
+          "name": "pHsNorm",
+          "why": "paper-side notion of lock paper-statements-2: H^s norm"
+        },
+        {
+          "name": "pNS",
+          "why": "paper-side notion of lock paper-statements-2: Fourier Navier-Stokes field F_nu"
+        },
+        {
+          "name": "pH1Blowup",
+          "why": "paper-side notion of lock paper-statements-5 (Mathlib plus earlier paper-side notions): the paper's (L_nu), quoted there"
+        },
+        {
+          "name": "pHolderDir",
+          "why": "paper-side notion of lock paper-statements-6: the paper's 1/2-Hoelder direction on [0,T), quoted there"
+        },
+        {
+          "name": "pDirCrit",
+          "why": "paper-side notion of lock paper-statements-6: the paper's (D_nu), quoted there"
+        },
+        {
+          "name": "pDirReg",
+          "why": "paper-side notion of lock paper-statements-6: the paper's (R_nu), quoted there"
+        }
+      ]
+    },
+    "paper-statements-8": {
+      "paper_vocabulary": [
+        {
+          "name": "paperTstar",
+          "why": "paper-side notion of the main lock (author-signed-off): T*(u0)"
+        },
+        {
+          "name": "pDatum",
+          "why": "paper-side notion of lock paper-statements (Mathlib only): smooth, divergence-free, unit-shift periodic datum"
+        },
+        {
+          "name": "pMaximal",
+          "why": "paper-side notion of lock paper-statements (Mathlib only): solution on [0,T] for every 0<T<T*"
+        },
+        {
+          "name": "pFC",
+          "why": "paper-side notion of lock paper-statements-2 (Mathlib only): Fourier coefficient on the unit cell"
+        },
+        {
+          "name": "pHsNorm",
+          "why": "paper-side notion of lock paper-statements-2: H^s norm"
+        },
+        {
+          "name": "pNS",
+          "why": "paper-side notion of lock paper-statements-2: Fourier Navier-Stokes field F_nu"
+        },
+        {
+          "name": "pH1Blowup",
+          "why": "paper-side notion of lock paper-statements-5 (Mathlib plus earlier paper-side notions): the paper's (L_nu), quoted there"
+        }
+      ]
+    },
+    "paper-statements-9": {
+      "paper_vocabulary": [
+        {
+          "name": "paperTstar",
+          "why": "paper-side notion of the main lock (author-signed-off): T*(u0)"
+        },
+        {
+          "name": "paperCurl",
+          "why": "paper-side notion of the main lock (author-signed-off): curl"
+        },
+        {
+          "name": "paperBKMInt",
+          "why": "paper-side transcription of the BKM integrability hypothesis in the main lock (author-signed-off)"
+        },
+        {
+          "name": "pDatum",
+          "why": "paper-side notion of lock paper-statements (Mathlib only): smooth, divergence-free, unit-shift periodic datum"
+        },
+        {
+          "name": "pMaximal",
+          "why": "paper-side notion of lock paper-statements (Mathlib only): solution on [0,T] for every 0<T<T*"
+        },
+        {
+          "name": "pFC",
+          "why": "paper-side notion of lock paper-statements-2 (Mathlib only): Fourier coefficient on the unit cell"
+        },
+        {
+          "name": "pHsNorm",
+          "why": "paper-side notion of lock paper-statements-2: H^s norm"
+        },
+        {
+          "name": "pNS",
+          "why": "paper-side notion of lock paper-statements-2: Fourier Navier-Stokes field F_nu"
+        },
+        {
+          "name": "pH1Blowup",
+          "why": "paper-side notion of lock paper-statements-5 (Mathlib plus earlier paper-side notions): the paper's (L_nu), quoted there"
+        },
+        {
+          "name": "pHolderDir",
+          "why": "paper-side notion of lock paper-statements-6: the paper's 1/2-Hoelder direction on [0,T), quoted there"
+        },
+        {
+          "name": "pDirCrit",
+          "why": "paper-side notion of lock paper-statements-6: the paper's (D_nu), quoted there"
+        },
+        {
+          "name": "pDirReg",
+          "why": "paper-side notion of lock paper-statements-6: the paper's (R_nu), quoted there"
+        },
+        {
+          "name": "pS2",
+          "why": "paper-side notion of lock paper-statements-8: the paper's (S2_nu), quoted there"
+        },
+        {
+          "name": "pS3",
+          "why": "paper-side notion of lock paper-statements-8: the paper's (S3_nu), quoted there"
+        }
+      ]
+    },
+    "paper-statements-10": {
+      "paper_vocabulary": [
+        {
+          "name": "paperSolOn",
+          "why": "paper-side notion of the main lock (author-signed-off 2026-11-23 15:56 CST): smooth periodic solution on [0,T] with data u0"
+        },
+        {
+          "name": "paperTstar",
+          "why": "paper-side notion of the main lock (author-signed-off): T*(u0)"
+        },
+        {
+          "name": "paperBKMInt",
+          "why": "paper-side transcription of the BKM integrability hypothesis in the main lock (author-signed-off)"
+        },
+        {
+          "name": "pDatum",
+          "why": "paper-side notion of lock paper-statements (Mathlib only): smooth, divergence-free, unit-shift periodic datum"
+        },
+        {
+          "name": "pMaximal",
+          "why": "paper-side notion of lock paper-statements (Mathlib only): solution on [0,T] for every 0<T<T*"
+        },
+        {
+          "name": "pFC",
+          "why": "paper-side notion of lock paper-statements-2 (Mathlib only): Fourier coefficient on the unit cell"
+        },
+        {
+          "name": "pHsNorm",
+          "why": "paper-side notion of lock paper-statements-2: H^s norm"
+        },
+        {
+          "name": "pNS",
+          "why": "paper-side notion of lock paper-statements-2: Fourier Navier-Stokes field F_nu"
+        },
+        {
+          "name": "pH1Blowup",
+          "why": "paper-side notion of lock paper-statements-5 (Mathlib plus earlier paper-side notions): the paper's (L_nu), quoted there"
+        },
+        {
+          "name": "pS3",
+          "why": "paper-side notion of lock paper-statements-8: the paper's (S3_nu), quoted there"
+        },
+        {
+          "name": "pE",
+          "why": "paper-side notion of lock paper-statements-9: the paper's (E_nu), quoted there"
+        },
+        {
+          "name": "pH",
+          "why": "paper-side notion of lock paper-statements-9: the paper's (H_nu), quoted there"
+        },
+        {
+          "name": "pA",
+          "why": "paper-side notion of lock paper-statements-9: the paper's (A_nu), quoted there"
+        },
+        {
+          "name": "pB",
+          "why": "paper-side notion of lock paper-statements-9: the paper's (B_nu), quoted there"
+        }
+      ]
+    },
+    "paper-statements-11": {
+      "paper_vocabulary": [
+        {
+          "name": "paperBKMInt",
+          "why": "paper-side transcription of the BKM integrability hypothesis in the main lock (author-signed-off)"
+        },
+        {
+          "name": "pH1Blowup",
+          "why": "paper-side notion of lock paper-statements-5 (Mathlib plus earlier paper-side notions): the paper's (L_nu), quoted there"
+        },
+        {
+          "name": "pA",
+          "why": "paper-side notion of lock paper-statements-9: the paper's (A_nu), quoted there"
+        },
+        {
+          "name": "pB",
+          "why": "paper-side notion of lock paper-statements-9: the paper's (B_nu), quoted there"
+        },
+        {
+          "name": "pG1",
+          "why": "paper-side notion of lock paper-statements-9: the paper's (G1_nu), quoted there"
+        }
       ]
     }
   }

@@ -11,7 +11,7 @@ import PeriodicNSContinuation.SmallDataAttack
 # Truth Gate: additional lock "paper-statements-5" (see `TRUTH_GATE.md`)
 
 PAPER_PATH: paper/periodic-ns-classical-continuation.tex
-PAPER_SHA256: 0a8c9b9a314e09e75eab2b5d763b0d9e0943c9233cdb0a7490f306b85d5934b2
+PAPER_SHA256: f840546b437591d58de503fccc70ebd331c7c40d7a1c8826cca394f77fcee337
 PAPER_SECTION: Section "Further reductions of the open hypothesis (work in progress)", small `H¹` data
 
 Each claim `X` has `formal_claim_X` (the statement of the repository theorem),

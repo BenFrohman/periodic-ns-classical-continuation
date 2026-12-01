@@ -11,7 +11,7 @@ import PeriodicNSContinuation.IntegrabilityAttack
 # Truth Gate: additional lock "paper-statements-4" (see `TRUTH_GATE.md`)
 
 PAPER_PATH: paper/periodic-ns-classical-continuation.tex
-PAPER_SHA256: 784dddb5c49f0d0198222830af7abcf341b63500bb317050b29695907c05505d
+PAPER_SHA256: 3a53ec521f9a6d2e9ef2365a59d8d02f1865060f181539c6cc8779a6f231b913
 PAPER_SECTION: Section "Further reductions of the open hypothesis (work in progress)", Routes 1 and 2
 
 Each claim `X` has `formal_claim_X` (the statement of the repository theorem),

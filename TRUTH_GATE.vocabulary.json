@@ -411,6 +411,30 @@
           "why": "paper-side notion of lock paper-statements-9: the paper's (B_nu), quoted there"
         }
       ]
+    },
+    "paper-statements-11": {
+      "paper_vocabulary": [
+        {
+          "name": "paperBKMInt",
+          "why": "paper-side transcription of the BKM integrability hypothesis in the main lock (author-signed-off)"
+        },
+        {
+          "name": "pH1Blowup",
+          "why": "paper-side notion of lock paper-statements-5 (Mathlib plus earlier paper-side notions): the paper's (L_nu), quoted there"
+        },
+        {
+          "name": "pA",
+          "why": "paper-side notion of lock paper-statements-9: the paper's (A_nu), quoted there"
+        },
+        {
+          "name": "pB",
+          "why": "paper-side notion of lock paper-statements-9: the paper's (B_nu), quoted there"
+        },
+        {
+          "name": "pG1",
+          "why": "paper-side notion of lock paper-statements-9: the paper's (G1_nu), quoted there"
+        }
+      ]
     }
   }
 }

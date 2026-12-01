@@ -2,7 +2,7 @@
   "semantics_file": "PeriodicNSContinuation/Semantics.lean",
   "semantics_module": "PeriodicNSContinuation.Semantics",
   "paper_path": "paper/periodic-ns-classical-continuation.tex",
-  "paper_sha256": "1942c8b52e2fd4ca2ab984c76f8a20573e0870322888b6a47a62f12fa509b146",
+  "paper_sha256": "2b0ce0e136eeb1fcb68b96e8a6a11f03298b9b0ee46ae71874db31eb0f936e6e",
   "main_theorems": [
     "PeriodicNSContinuation.clay_B_exact_of_integrability"
   ],
@@ -41,7 +41,7 @@
       "semantics_module": "PeriodicNSContinuation.SemanticsPaper",
       "audit_file": "scripts/TruthGateAuditPaper.lean",
       "paper_path": "paper/periodic-ns-classical-continuation.tex",
-      "paper_sha256": "1942c8b52e2fd4ca2ab984c76f8a20573e0870322888b6a47a62f12fa509b146",
+      "paper_sha256": "2b0ce0e136eeb1fcb68b96e8a6a11f03298b9b0ee46ae71874db31eb0f936e6e",
       "claims": [
         "localExistence",
         "energyDifference",
@@ -113,7 +113,7 @@
       "semantics_module": "PeriodicNSContinuation.SemanticsPaper2",
       "audit_file": "scripts/TruthGateAuditPaper2.lean",
       "paper_path": "paper/periodic-ns-classical-continuation.tex",
-      "paper_sha256": "1942c8b52e2fd4ca2ab984c76f8a20573e0870322888b6a47a62f12fa509b146",
+      "paper_sha256": "2b0ce0e136eeb1fcb68b96e8a6a11f03298b9b0ee46ae71874db31eb0f936e6e",
       "claims": [
         "coeffODE",
         "coeffDecay",
@@ -220,7 +220,7 @@
       "semantics_module": "PeriodicNSContinuation.SemanticsPaper3",
       "audit_file": "scripts/TruthGateAuditPaper3.lean",
       "paper_path": "paper/periodic-ns-classical-continuation.tex",
-      "paper_sha256": "1942c8b52e2fd4ca2ab984c76f8a20573e0870322888b6a47a62f12fa509b146",
+      "paper_sha256": "2b0ce0e136eeb1fcb68b96e8a6a11f03298b9b0ee46ae71874db31eb0f936e6e",
       "claims": [
         "enstrophyId",
         "meanCons",
@@ -259,7 +259,7 @@
       "semantics_module": "PeriodicNSContinuation.SemanticsPaper4",
       "audit_file": "scripts/TruthGateAuditPaper4.lean",
       "paper_path": "paper/periodic-ns-classical-continuation.tex",
-      "paper_sha256": "1942c8b52e2fd4ca2ab984c76f8a20573e0870322888b6a47a62f12fa509b146",
+      "paper_sha256": "2b0ce0e136eeb1fcb68b96e8a6a11f03298b9b0ee46ae71874db31eb0f936e6e",
       "claims": [
         "smallData",
         "prodiSerrin",
@@ -290,7 +290,7 @@
       "semantics_module": "PeriodicNSContinuation.SemanticsPaper5",
       "audit_file": "scripts/TruthGateAuditPaper5.lean",
       "paper_path": "paper/periodic-ns-classical-continuation.tex",
-      "paper_sha256": "1942c8b52e2fd4ca2ab984c76f8a20573e0870322888b6a47a62f12fa509b146",
+      "paper_sha256": "2b0ce0e136eeb1fcb68b96e8a6a11f03298b9b0ee46ae71874db31eb0f936e6e",
       "claims": [
         "smallH1Lady",
         "smallH1Rate",
@@ -325,7 +325,7 @@
       "semantics_module": "PeriodicNSContinuation.SemanticsPaper6",
       "audit_file": "scripts/TruthGateAuditPaper6.lean",
       "paper_path": "paper/periodic-ns-classical-continuation.tex",
-      "paper_sha256": "1942c8b52e2fd4ca2ab984c76f8a20573e0870322888b6a47a62f12fa509b146",
+      "paper_sha256": "2b0ce0e136eeb1fcb68b96e8a6a11f03298b9b0ee46ae71874db31eb0f936e6e",
       "claims": [
         "vortOfTether",
         "clayOfTether",
@@ -360,7 +360,7 @@
       "semantics_module": "PeriodicNSContinuation.SemanticsPaper7",
       "audit_file": "scripts/TruthGateAuditPaper7.lean",
       "paper_path": "paper/periodic-ns-classical-continuation.tex",
-      "paper_sha256": "1942c8b52e2fd4ca2ab984c76f8a20573e0870322888b6a47a62f12fa509b146",
+      "paper_sha256": "2b0ce0e136eeb1fcb68b96e8a6a11f03298b9b0ee46ae71874db31eb0f936e6e",
       "claims": [
         "dirCritOfGrowth",
         "bkmOfDirGrowth",
@@ -395,7 +395,7 @@
       "semantics_module": "PeriodicNSContinuation.SemanticsPaper8",
       "audit_file": "scripts/TruthGateAuditPaper8.lean",
       "paper_path": "paper/periodic-ns-classical-continuation.tex",
-      "paper_sha256": "1942c8b52e2fd4ca2ab984c76f8a20573e0870322888b6a47a62f12fa509b146",
+      "paper_sha256": "2b0ce0e136eeb1fcb68b96e8a6a11f03298b9b0ee46ae71874db31eb0f936e6e",
       "claims": [
         "hsBounded",
         "h1OfSmoothing"
@@ -422,7 +422,7 @@
       "semantics_module": "PeriodicNSContinuation.SemanticsPaper9",
       "audit_file": "scripts/TruthGateAuditPaper9.lean",
       "paper_path": "paper/periodic-ns-classical-continuation.tex",
-      "paper_sha256": "1942c8b52e2fd4ca2ab984c76f8a20573e0870322888b6a47a62f12fa509b146",
+      "paper_sha256": "2b0ce0e136eeb1fcb68b96e8a6a11f03298b9b0ee46ae71874db31eb0f936e6e",
       "claims": [
         "dirRegOfBending",
         "dirCritOfGrowthL1",

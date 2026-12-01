@@ -291,6 +291,66 @@
           "why": "paper-side notion of lock paper-statements-5 (Mathlib plus earlier paper-side notions): the paper's (L_nu), quoted there"
         }
       ]
+    },
+    "paper-statements-9": {
+      "paper_vocabulary": [
+        {
+          "name": "paperTstar",
+          "why": "paper-side notion of the main lock (author-signed-off): T*(u0)"
+        },
+        {
+          "name": "paperCurl",
+          "why": "paper-side notion of the main lock (author-signed-off): curl"
+        },
+        {
+          "name": "paperBKMInt",
+          "why": "paper-side transcription of the BKM integrability hypothesis in the main lock (author-signed-off)"
+        },
+        {
+          "name": "pDatum",
+          "why": "paper-side notion of lock paper-statements (Mathlib only): smooth, divergence-free, unit-shift periodic datum"
+        },
+        {
+          "name": "pMaximal",
+          "why": "paper-side notion of lock paper-statements (Mathlib only): solution on [0,T] for every 0<T<T*"
+        },
+        {
+          "name": "pFC",
+          "why": "paper-side notion of lock paper-statements-2 (Mathlib only): Fourier coefficient on the unit cell"
+        },
+        {
+          "name": "pHsNorm",
+          "why": "paper-side notion of lock paper-statements-2: H^s norm"
+        },
+        {
+          "name": "pNS",
+          "why": "paper-side notion of lock paper-statements-2: Fourier Navier-Stokes field F_nu"
+        },
+        {
+          "name": "pH1Blowup",
+          "why": "paper-side notion of lock paper-statements-5 (Mathlib plus earlier paper-side notions): the paper's (L_nu), quoted there"
+        },
+        {
+          "name": "pHolderDir",
+          "why": "paper-side notion of lock paper-statements-6: the paper's 1/2-Hoelder direction on [0,T), quoted there"
+        },
+        {
+          "name": "pDirCrit",
+          "why": "paper-side notion of lock paper-statements-6: the paper's (D_nu), quoted there"
+        },
+        {
+          "name": "pDirReg",
+          "why": "paper-side notion of lock paper-statements-6: the paper's (R_nu), quoted there"
+        },
+        {
+          "name": "pS2",
+          "why": "paper-side notion of lock paper-statements-8: the paper's (S2_nu), quoted there"
+        },
+        {
+          "name": "pS3",
+          "why": "paper-side notion of lock paper-statements-8: the paper's (S3_nu), quoted there"
+        }
+      ]
     }
   }
 }

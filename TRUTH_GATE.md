@@ -140,7 +140,7 @@ python3 -m unittest discover -s scripts/tests -p 'test_truth_gate_classify.py' -
 ## The locked claim of this repository
 
 * Paper: `paper/periodic-ns-classical-continuation.tex`
-* sha256: `de9daf245cd53f928bd488c886343a2af4cb284b63112fc603823e5b13392837`
+* sha256: `2a4e08461bd03cce0f560f7afb7da093b82dd90a1c501f1d71f85f77a2addc77`
 * Section: Section "Status" (conditional item: Statement (B) conditional on PeriodicBKMIntegrability), with Section "Modelling of the torus" (sec:model) and the hypothesis PeriodicBKMIntegrability of Section "Conditional results"
 * Main theorem(s): `PeriodicNSContinuation.clay_B_exact_of_integrability`
 * Lock file: `TRUTH_GATE.lock`; semantics: `PeriodicNSContinuation/Semantics.lean`

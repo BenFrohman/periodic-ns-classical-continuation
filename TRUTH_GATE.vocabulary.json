@@ -135,6 +135,42 @@
           "why": "paper-side transcription of the BKM integrability hypothesis in the main lock (author-signed-off)"
         }
       ]
+    },
+    "paper-statements-5": {
+      "paper_vocabulary": [
+        {
+          "name": "pDatum",
+          "why": "paper-side notion of lock paper-statements (Mathlib only): smooth, divergence-free, unit-shift periodic datum"
+        },
+        {
+          "name": "pMaximal",
+          "why": "paper-side notion of lock paper-statements (Mathlib only): solution on [0,T] for every 0<T<T*"
+        },
+        {
+          "name": "paperTstar",
+          "why": "paper-side notion of the main lock (author-signed-off): T*(u0)"
+        },
+        {
+          "name": "paperCurl",
+          "why": "paper-side notion of the main lock (author-signed-off): curl"
+        },
+        {
+          "name": "paperSolOn",
+          "why": "paper-side notion of the main lock (author-signed-off 2026-11-23 15:56 CST): smooth periodic solution on [0,T] with data u0"
+        },
+        {
+          "name": "pFC",
+          "why": "paper-side notion of lock paper-statements-2 (Mathlib only): Fourier coefficient on the unit cell"
+        },
+        {
+          "name": "pNS",
+          "why": "paper-side notion of lock paper-statements-2: Fourier Navier-Stokes field F_nu"
+        },
+        {
+          "name": "pHsNorm",
+          "why": "paper-side notion of lock paper-statements-2: H^s norm"
+        }
+      ]
     }
   }
 }

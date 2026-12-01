@@ -11,7 +11,7 @@ import PeriodicNSContinuation.BKMFinal
 
 PAPER_PATH: paper/periodic-ns-classical-continuation.tex
 PAPER_SECTION: Section "Status" (conditional item: Statement (B) conditional on PeriodicBKMIntegrability), with Section "Modelling of the torus" (sec:model) and the hypothesis PeriodicBKMIntegrability of Section "Conditional results"
-PAPER_SHA256: de9daf245cd53f928bd488c886343a2af4cb284b63112fc603823e5b13392837
+PAPER_SHA256: 2a4e08461bd03cce0f560f7afb7da093b82dd90a1c501f1d71f85f77a2addc77
 
 Locked paper claim, quoted verbatim (the claim, the model it is read in, and the hypothesis):
 

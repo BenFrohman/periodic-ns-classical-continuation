@@ -5,6 +5,14 @@ Authors: Benjamin Stanley Frohman
 -/
 
 import PeriodicNSContinuation.Semantics
+import PeriodicNSContinuation.TruthGateDefeqAllowed
+-- The 12 defeq-exception lemmas live in these modules; import them so the
+-- closed-list integrity check below can see each declaration in the environment.
+import PeriodicNSContinuation.EnstrophyIdentity
+import PeriodicNSContinuation.TetherClaimAttack
+import PeriodicNSContinuation.DirectionCriterion
+import PeriodicNSContinuation.BendingRate
+import PeriodicNSContinuation.TetherKappaZero
 
 /-!
 # Truth Gate kernel audit
@@ -13,7 +21,9 @@ Checks, in the Lean kernel environment:
 * `TruthGate.formal_claim`, `TruthGate.paper_claim`, `TruthGate.intended_correspondence`,
   `TruthGate.formal_claim_holds`, `TruthGate.paper_claim_holds` exist with the required types;
 * each depends only on `propext`, `Classical.choice`, `Quot.sound`;
-* `formal_claim` and `paper_claim` are NOT definitionally equal (no vacuous correspondence);
+* `formal_claim` and `paper_claim` are NOT definitionally equal (no vacuous correspondence),
+  except for a claim whose main theorem is one of the 12 lemmas in the author's closed
+  defeq-exception list (`PeriodicNSContinuation.TruthGateDefeqAllowed`);
 * the proof of `intended_correspondence` does not use the main theorem(s) or the `*_holds`
   lemmas (it is a statement-level equivalence, not "both sides happen to be true");
 * `formal_claim_holds` is built from the locked main theorem(s), and when there is a single
@@ -98,8 +108,12 @@ run_cmd do
   if defeq?.isNone then
     logInfo "TRUTH GATE NOTE: definitional-equality check hit its heartbeat cap (inconclusive)"
   if defeq? == some true then
-    logInfo "TRUTH GATE FAIL: formal_claim and paper_claim are definitionally equal (vacuous lock)"
-    ok := false
+    if !mains.isEmpty && mains.all (fun n =>
+        PeriodicNSContinuation.TruthGateDefeqAllowed.defeqAllowedLemmaStrings.contains n.toString) then
+      logInfo "TRUTH GATE NOTE: formal_claim and paper_claim are definitionally equal; allowed for the author-approved closed list of 12 Mathlib-only lemmas (Dec 2, 2026, 3:35 AM CT)"
+    else
+      logInfo "TRUTH GATE FAIL: formal_claim and paper_claim are definitionally equal (vacuous lock)"
+      ok := false
   -- transport: the correspondence proof must not use the main theorem(s) or *_holds
   let r := reach env [`TruthGate.intended_correspondence] {}
   for n in mains ++ [`TruthGate.formal_claim_holds, `TruthGate.paper_claim_holds] do
@@ -122,6 +136,23 @@ run_cmd do
   unless (directUses env `TruthGate.paper_claim_holds).contains `TruthGate.intended_correspondence do
     logInfo "TRUTH GATE FAIL: paper_claim_holds is not transported across intended_correspondence"
     ok := false
+  -- Closed defeq-exception list: exactly the author's 12 lemmas, each present,
+  -- standard axioms only. A longer or different list fails the kernel audit.
+  let allowed := PeriodicNSContinuation.TruthGateDefeqAllowed.defeqAllowedLemmaStrings
+  if allowed.length != 12 then
+    logInfo m!"TRUTH GATE FAIL: defeq-allowed list has length {allowed.length}, not 12"; ok := false
+  if allowed.any (fun a => (allowed.filter (fun b => b == a)).length > 1) then
+    logInfo "TRUTH GATE FAIL: defeq-allowed list contains a duplicate"; ok := false
+  for nmStr in allowed do
+    let n := (nmStr.splitOn ".").foldl (fun acc p => Name.str acc p) Name.anonymous
+    unless env.contains n do
+      logInfo m!"TRUTH GATE FAIL: defeq-allowed lemma {n} is not in the environment (not built)"; ok := false
+    if env.contains n then
+      let axs ← collectAxioms n
+      let bad := axs.filter (fun a => !standard.contains a)
+      logInfo m!"AXIOMS {n}: {axs.toList}"
+      unless bad.isEmpty do
+        logInfo m!"TRUTH GATE FAIL: defeq-allowed lemma {n} uses nonstandard axioms {bad.toList}"; ok := false
   if ok then
     logInfo m!"TRUTH GATE AUDIT PASS: main theorems {mains}; formal_claim ↔ paper_claim locked, standard axioms only"
   else

@@ -5,6 +5,7 @@ Authors: Benjamin Stanley Frohman
 -/
 
 import PeriodicNSContinuation.SemanticsPaper
+import PeriodicNSContinuation.TruthGateDefeqAllowed
 
 /-!
 # Truth Gate kernel audit: additional lock "paper-statements" (`SemanticsPaper.lean`)
@@ -17,7 +18,9 @@ Checks, in the Lean kernel environment:
 * `TruthGate.formal_claim`, `TruthGate.paper_claim`, `TruthGate.intended_correspondence`,
   `TruthGate.formal_claim_holds`, `TruthGate.paper_claim_holds` exist with the required types;
 * each depends only on `propext`, `Classical.choice`, `Quot.sound`;
-* `formal_claim` and `paper_claim` are NOT definitionally equal (no vacuous correspondence);
+* `formal_claim` and `paper_claim` are NOT definitionally equal (no vacuous correspondence),
+  except for a claim whose main theorem is one of the 12 lemmas in the author's closed
+  defeq-exception list (`PeriodicNSContinuation.TruthGateDefeqAllowed`);
 * the proof of `intended_correspondence` does not use the main theorem(s) or the `*_holds`
   lemmas (it is a statement-level equivalence, not "both sides happen to be true");
 * `formal_claim_holds` is built from the locked main theorem(s), and when there is a single
@@ -111,7 +114,11 @@ run_cmd do
     if defeq?.isNone then
       logInfo m!"TRUTH GATE NOTE: definitional-equality check for {cid} hit its heartbeat cap (inconclusive)"
     if defeq? == some true then
-      logInfo m!"TRUTH GATE FAIL: {fcN} and {pcN} are definitionally equal (vacuous lock)"; ok := false
+      if !mains.isEmpty && mains.all (fun n =>
+          PeriodicNSContinuation.TruthGateDefeqAllowed.defeqAllowedLemmaStrings.contains n.toString) then
+        logInfo m!"TRUTH GATE NOTE: {fcN} and {pcN} are definitionally equal; allowed for the author-approved closed list of 12 Mathlib-only lemmas (Dec 2, 2026, 3:35 AM CT)"
+      else
+        logInfo m!"TRUTH GATE FAIL: {fcN} and {pcN} are definitionally equal (vacuous lock)"; ok := false
     let r := reach env [icN] {}
     for n in mains ++ [fhN, phN] do
       if r.contains n then

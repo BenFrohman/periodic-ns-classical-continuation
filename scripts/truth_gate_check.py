@@ -15,6 +15,8 @@
 #     A partial lock therefore fails the gate.
 import hashlib, json, os, re, sys
 
+import defeq_allowed
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FAIL = []
 
@@ -55,6 +57,12 @@ for k in ["semantics_file", "semantics_module", "paper_path", "paper_sha256",
           "main_theorems", "lock_region_sha256", "draft_dirs", "lean_roots"]:
     if k not in lock: fail(f"TRUTH_GATE.lock lacks key {k}")
 if FAIL: sys.exit(1)
+
+# Closed defeq-exception list (author decision, 2026-12-02 3:35 AM CT):
+# only these 12 lemmas may have a paper transcription definitionally equal to
+# formal_claim. Any other name, a duplicate, or a longer list fails the gate.
+for msg in defeq_allowed.validate_defeq_allowed_lists(ROOT):
+    fail(msg)
 
 # 0. Re-audit status: a lock marked non-certifying keeps the gate red (see TRUTH_GATE.md).
 if lock.get("certifying", True) is not True:

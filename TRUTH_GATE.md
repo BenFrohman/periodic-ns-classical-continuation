@@ -54,9 +54,54 @@ makes (drift), whether by accident or by an injected instruction.
 * `paper_claim`'s body does not mention `formal_claim`; the correspondence is not proved by
   `Iff.rfl`/`rfl`;
 * in Lean: the bodies of `formal_claim` and `paper_claim` differ, the two are not
-  definitionally equal, the correspondence proof does not reach the main theorem, the main
-  theorem's statement is `formal_claim`, `paper_claim_holds` goes through the correspondence,
-  and `#print axioms` shows only the three standard axioms.
+  definitionally equal (with the closed exception below), the correspondence proof does not
+  reach the main theorem, the main theorem's statement is `formal_claim`,
+  `paper_claim_holds` goes through the correspondence, and `#print axioms` shows only the
+  three standard axioms.
+
+### Closed defeq exception for 12 Mathlib-only lemmas (2026-12-02)
+
+Author's decision, Benjamin Stanley Frohman, Dec 2, 2026, 3:35 AM CT (America/Chicago),
+verbatim: "Relax the gate rule for these 12 lemmas".
+
+These twelve lemmas are stated in Mathlib language, so a faithful independent paper
+transcription of each is definitionally equal to the corresponding `formal_claim`. The
+non-defeq check would otherwise make them un-lockable. The gate therefore allows
+definitional equality **only** when every main theorem of the claim is one of these
+twelve, and fails as before for any other defeq pair:
+
+* `PeriodicNSContinuation.eq_zero_of_deriv_le_mul`
+* `PeriodicNSContinuation.riccati_barrier_Ioo`
+* `PeriodicNSContinuation.cubic_riccati_barrier`
+* `PeriodicNSContinuation.exp_gronwall_Ioo`
+* `PeriodicNSContinuation.gronwall_integrating_factor`
+* `PeriodicNSContinuation.uniform_cubic_rate_false_of_scaling`
+* `PeriodicNSContinuation.inner_perpPart`
+* `PeriodicNSContinuation.abs_cfDepletion_le`
+* `PeriodicNSContinuation.cfDepletion_le_of_holder`
+* `PeriodicNSContinuation.tetherForm_zero`
+* `PeriodicNSContinuation.tetherGeometricControl_zero`
+* `PeriodicNSContinuation.hasDerivAt_vortDir_lagrangian`
+
+The same closed list is recorded in `scripts/defeq_allowed_lemmas.txt` and in
+`PeriodicNSContinuation/TruthGateDefeqAllowed.lean`. `scripts/truth_gate_check.py` and
+the kernel audit fail if either copy contains any other name, a duplicate, or more than
+these 12.
+
+This exception does **not** weaken any other check:
+
+* `paper_claim` must still be an independent transcription (it may not mention or alias
+  `formal_claim`);
+* each of the twelve must still be built by the kernel and depend only on `propext`,
+  `Classical.choice` and `Quot.sound` (the kernel audit of the list checks this);
+* each must still be quoted verbatim in its lock when it is locked;
+* `"certifying"` / `"whole_paper"` flags and author sign-offs are unchanged;
+* the Remark "A failed route" (R^{3/2} growth), marked "not formalized" in the paper,
+  is unchanged and remains outside every lock.
+
+This change only relaxes the defeq rule. It does not itself add a lock for the twelve
+lemmas; they stay in `still_outside_any_lock` until a later new-lock PR transcribes and
+quotes them.
 
 What it cannot check: whether the transcription is the right reading of the English. That
 reading is fixed once, in writing, below and in `Semantics.lean`, and is the author's sign-off.

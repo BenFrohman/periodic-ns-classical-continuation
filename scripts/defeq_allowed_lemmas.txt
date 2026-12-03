@@ -1,0 +1,30 @@
+# Closed Truth Gate defeq-exception list.
+#
+# Benjamin Stanley Frohman, Dec 2, 2026, 3:35 AM CT (America/Chicago):
+# "Relax the gate rule for these 12 lemmas"
+#
+# A paper transcription of one of these (and only these) declarations may be
+# definitionally equal to the corresponding formal_claim. Every other pair that
+# is definitionally equal still fails the gate. This exception does not weaken
+# any other check: each lemma must still be built by the kernel, depend only on
+# propext, Classical.choice and Quot.sound, and be quoted verbatim in its lock;
+# paper_claim must still be an independent transcription (not an alias of
+# formal_claim).
+#
+# CI fails if this list contains any other name, a duplicate, or more than
+# these 12. The same closed list is recorded in
+# PeriodicNSContinuation/TruthGateDefeqAllowed.lean.
+#
+# eq_zero_of_deriv_le_mul is declared in namespace PeriodicNSContinuation.Corrected.
+PeriodicNSContinuation.Corrected.eq_zero_of_deriv_le_mul
+PeriodicNSContinuation.riccati_barrier_Ioo
+PeriodicNSContinuation.cubic_riccati_barrier
+PeriodicNSContinuation.exp_gronwall_Ioo
+PeriodicNSContinuation.gronwall_integrating_factor
+PeriodicNSContinuation.uniform_cubic_rate_false_of_scaling
+PeriodicNSContinuation.inner_perpPart
+PeriodicNSContinuation.abs_cfDepletion_le
+PeriodicNSContinuation.cfDepletion_le_of_holder
+PeriodicNSContinuation.tetherForm_zero
+PeriodicNSContinuation.tetherGeometricControl_zero
+PeriodicNSContinuation.hasDerivAt_vortDir_lagrangian

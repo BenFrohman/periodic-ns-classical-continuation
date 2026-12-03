@@ -296,7 +296,7 @@ class TestDefeqAllowedList(unittest.TestCase):
 
     def test_canonical_list_is_exactly_the_authors_12(self):
         expected = {
-            "PeriodicNSContinuation.eq_zero_of_deriv_le_mul",
+            "PeriodicNSContinuation.Corrected.eq_zero_of_deriv_le_mul",
             "PeriodicNSContinuation.riccati_barrier_Ioo",
             "PeriodicNSContinuation.cubic_riccati_barrier",
             "PeriodicNSContinuation.exp_gronwall_Ioo",

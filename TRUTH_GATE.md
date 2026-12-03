@@ -70,7 +70,7 @@ non-defeq check would otherwise make them un-lockable. The gate therefore allows
 definitional equality **only** when every main theorem of the claim is one of these
 twelve, and fails as before for any other defeq pair:
 
-* `PeriodicNSContinuation.eq_zero_of_deriv_le_mul`
+* `PeriodicNSContinuation.Corrected.eq_zero_of_deriv_le_mul` (the lemma `eq_zero_of_deriv_le_mul` lives in the `Corrected` namespace)
 * `PeriodicNSContinuation.riccati_barrier_Ioo`
 * `PeriodicNSContinuation.cubic_riccati_barrier`
 * `PeriodicNSContinuation.exp_gronwall_Ioo`

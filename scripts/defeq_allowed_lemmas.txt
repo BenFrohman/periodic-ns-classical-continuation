@@ -15,7 +15,8 @@
 # these 12. The same closed list is recorded in
 # PeriodicNSContinuation/TruthGateDefeqAllowed.lean.
 #
-PeriodicNSContinuation.eq_zero_of_deriv_le_mul
+# eq_zero_of_deriv_le_mul is declared in namespace PeriodicNSContinuation.Corrected.
+PeriodicNSContinuation.Corrected.eq_zero_of_deriv_le_mul
 PeriodicNSContinuation.riccati_barrier_Ioo
 PeriodicNSContinuation.cubic_riccati_barrier
 PeriodicNSContinuation.exp_gronwall_Ioo

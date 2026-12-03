@@ -13,7 +13,7 @@ import os, re
 
 # Canonical closed set. Do not add a name here without a new author decision.
 CANONICAL_DEFEQ_ALLOWED = frozenset([
-    "PeriodicNSContinuation.eq_zero_of_deriv_le_mul",
+    "PeriodicNSContinuation.Corrected.eq_zero_of_deriv_le_mul",
     "PeriodicNSContinuation.riccati_barrier_Ioo",
     "PeriodicNSContinuation.cubic_riccati_barrier",
     "PeriodicNSContinuation.exp_gronwall_Ioo",
@@ -29,7 +29,7 @@ CANONICAL_DEFEQ_ALLOWED = frozenset([
 
 TXT_REL = "scripts/defeq_allowed_lemmas.txt"
 LEAN_REL = "PeriodicNSContinuation/TruthGateDefeqAllowed.lean"
-NAME_RE = re.compile(r"^PeriodicNSContinuation\.[A-Za-z][A-Za-z0-9_]*$")
+NAME_RE = re.compile(r"^PeriodicNSContinuation(?:\.[A-Za-z][A-Za-z0-9_]*)+$")
 LEAN_STRING_RE = re.compile(r'"((?:PeriodicNSContinuation\.)?[^"]+)"')
 
 
@@ -99,7 +99,54 @@ def validate_defeq_allowed_lists(root):
             errors.append(f"{LEAN_REL}: cannot parse defeqAllowedLemmaStrings")
         else:
             _fail_if_not_canonical(LEAN_REL, parsed, errors)
+
+    found = _find_qualified_theorems(root)
+    for n in sorted(CANONICAL_DEFEQ_ALLOWED):
+        if n not in found:
+            errors.append(
+                f"{n} is not declared as a theorem or lemma in the repository "
+                "(the closed list must use the fully qualified Lean name, including nested namespaces)"
+            )
     return errors
+
+
+def _find_qualified_theorems(root):
+    """Fully qualified theorem/lemma names under PeriodicNSContinuation/."""
+    found = set()
+    base = os.path.join(root, "PeriodicNSContinuation")
+    paths = []
+    if os.path.isdir(base):
+        for dp, _, fs in os.walk(base):
+            for f in fs:
+                if f.endswith(".lean"):
+                    paths.append(os.path.join(dp, f))
+    root_lean = os.path.join(root, "PeriodicNSContinuation.lean")
+    if os.path.isfile(root_lean):
+        paths.append(root_lean)
+    for path in paths:
+        ns = []
+        with open(path, encoding="utf-8") as fh:
+            for line in fh:
+                m = re.match(r"namespace\s+(\S+)", line)
+                if m:
+                    ns.append(m.group(1))
+                    continue
+                m = re.match(r"end\s+(\S+)", line)
+                if m and ns:
+                    ended = m.group(1)
+                    for i in range(len(ns) - 1, -1, -1):
+                        if ns[i] == ended or ns[i].endswith("." + ended) or ended.endswith(ns[i]):
+                            ns = ns[:i]
+                            break
+                    continue
+                m = re.match(r"(?:theorem|lemma)\s+([A-Za-z][A-Za-z0-9_]*)\b", line)
+                if m:
+                    short = m.group(1)
+                    if ns:
+                        found.add(ns[-1] + "." + short)
+                    else:
+                        found.add(short)
+    return found
 
 
 def is_defeq_allowed(name):

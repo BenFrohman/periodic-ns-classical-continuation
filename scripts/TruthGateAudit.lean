@@ -8,6 +8,7 @@ import PeriodicNSContinuation.Semantics
 import PeriodicNSContinuation.TruthGateDefeqAllowed
 -- The 12 defeq-exception lemmas live in these modules; import them so the
 -- closed-list integrity check below can see each declaration in the environment.
+import PeriodicNSContinuation.Uniqueness
 import PeriodicNSContinuation.EnstrophyIdentity
 import PeriodicNSContinuation.TetherClaimAttack
 import PeriodicNSContinuation.DirectionCriterion

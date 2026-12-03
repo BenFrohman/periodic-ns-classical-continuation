@@ -30,7 +30,7 @@ namespace PeriodicNSContinuation.TruthGateDefeqAllowed
 /-- Fully qualified names of the twelve lemmas covered by the author's
 2026-12-02 defeq exception. Closed: no other name, no more than these 12. -/
 def defeqAllowedLemmaStrings : List String :=
-  [ "PeriodicNSContinuation.eq_zero_of_deriv_le_mul"
+  [ "PeriodicNSContinuation.Corrected.eq_zero_of_deriv_le_mul"
   , "PeriodicNSContinuation.riccati_barrier_Ioo"
   , "PeriodicNSContinuation.cubic_riccati_barrier"
   , "PeriodicNSContinuation.exp_gronwall_Ioo"

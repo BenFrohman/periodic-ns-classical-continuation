@@ -5,7 +5,10 @@
 # Fixtures for every Truth Gate failure class (see TRUTH_GATE.md, "Failure classes").
 # Run: python3 -m unittest discover -s scripts/tests -p 'test_truth_gate_classify.py' -v
 # Each test builds a tiny throw-away repository in a temp dir; no Lean toolchain is needed.
-import hashlib, json, os, subprocess, sys, tempfile, textwrap, unittest
+import hashlib, json, os, shutil, subprocess, sys, tempfile, textwrap, unittest
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import defeq_allowed
+import non_claims
 
 SCRIPT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "truth_gate_classify.py")
 
@@ -287,6 +290,119 @@ class StaleBase(unittest.TestCase):
             out = run(d, "report").stdout
             self.assertIn("[INHERITED]", out)
             self.assertIn("changes no lock, vocabulary, Semantics or paper file", out)
+
+
+class TestDefeqAllowedList(unittest.TestCase):
+    """The closed 12-name defeq exception (author decision, 2026-12-02 3:35 AM CT)."""
+
+    def test_canonical_list_is_exactly_the_authors_12(self):
+        expected = {
+            "PeriodicNSContinuation.Corrected.eq_zero_of_deriv_le_mul",
+            "PeriodicNSContinuation.riccati_barrier_Ioo",
+            "PeriodicNSContinuation.cubic_riccati_barrier",
+            "PeriodicNSContinuation.exp_gronwall_Ioo",
+            "PeriodicNSContinuation.gronwall_integrating_factor",
+            "PeriodicNSContinuation.uniform_cubic_rate_false_of_scaling",
+            "PeriodicNSContinuation.inner_perpPart",
+            "PeriodicNSContinuation.abs_cfDepletion_le",
+            "PeriodicNSContinuation.cfDepletion_le_of_holder",
+            "PeriodicNSContinuation.tetherForm_zero",
+            "PeriodicNSContinuation.tetherGeometricControl_zero",
+            "PeriodicNSContinuation.hasDerivAt_vortDir_lagrangian",
+        }
+        self.assertEqual(defeq_allowed.CANONICAL_DEFEQ_ALLOWED, expected)
+        self.assertEqual(len(defeq_allowed.CANONICAL_DEFEQ_ALLOWED), 12)
+
+    def test_repo_txt_and_lean_match_the_canonical_12(self):
+        root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        errs = defeq_allowed.validate_defeq_allowed_lists(root)
+        self.assertEqual(errs, [], errs)
+
+    def _tree(self, txt_names, lean_names=None):
+        d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d)
+        os.makedirs(os.path.join(d, "scripts"))
+        os.makedirs(os.path.join(d, "PeriodicNSContinuation"))
+        txt = "# comment\n" + "\n".join(txt_names) + "\n"
+        with open(os.path.join(d, defeq_allowed.TXT_REL), "w") as f:
+            f.write(txt)
+        if lean_names is None:
+            lean_names = txt_names
+        body = "def defeqAllowedLemmaStrings : List String :=\n  [ " + ", ".join(f'"{n}"' for n in lean_names) + " ]\nend\n"
+        with open(os.path.join(d, defeq_allowed.LEAN_REL), "w") as f:
+            f.write(body)
+        return d
+
+    def test_extra_name_is_rejected(self):
+        names = sorted(defeq_allowed.CANONICAL_DEFEQ_ALLOWED) + ["PeriodicNSContinuation.extraLemma"]
+        errs = defeq_allowed.validate_defeq_allowed_lists(self._tree(names))
+        self.assertTrue(any("outside the author's closed list" in e and "extraLemma" in e for e in errs), errs)
+        self.assertTrue(any("more than the closed list of 12" in e for e in errs), errs)
+
+    def test_other_namespace_name_is_rejected(self):
+        names = sorted(defeq_allowed.CANONICAL_DEFEQ_ALLOWED)[:-1] + ["Mathlib.Analysis.inner_perpPart"]
+        errs = defeq_allowed.validate_defeq_allowed_lists(self._tree(names))
+        self.assertTrue(any("not of the form PeriodicNSContinuation" in e or "outside the author's closed list" in e for e in errs), errs)
+        self.assertTrue(any("missing name" in e for e in errs), errs)
+
+    def test_missing_name_is_rejected(self):
+        names = sorted(defeq_allowed.CANONICAL_DEFEQ_ALLOWED)[:-1]
+        errs = defeq_allowed.validate_defeq_allowed_lists(self._tree(names))
+        self.assertTrue(any("missing name" in e and "uniform_cubic_rate_false_of_scaling" in e for e in errs), errs)
+        self.assertFalse(any("more than the closed list of 12" in e for e in errs), errs)
+
+    def test_duplicate_is_rejected(self):
+        names = sorted(defeq_allowed.CANONICAL_DEFEQ_ALLOWED)
+        names = names + [names[0]]
+        errs = defeq_allowed.validate_defeq_allowed_lists(self._tree(names))
+        self.assertTrue(any("duplicate" in e or "more than the closed list of 12" in e for e in errs), errs)
+
+    def test_txt_and_lean_must_each_match(self):
+        canon = sorted(defeq_allowed.CANONICAL_DEFEQ_ALLOWED)
+        lean = canon[:-1] + ["PeriodicNSContinuation.notInTheList"]
+        errs = defeq_allowed.validate_defeq_allowed_lists(self._tree(canon, lean))
+        self.assertTrue(any("TruthGateDefeqAllowed.lean" in e and "outside the author's closed list" in e for e in errs), errs)
+        self.assertFalse(any("defeq_allowed_lemmas.txt" in e and "outside" in e for e in errs), errs)
+
+    def test_is_defeq_allowed_only_the_12(self):
+        self.assertTrue(defeq_allowed.is_defeq_allowed("PeriodicNSContinuation.inner_perpPart"))
+        self.assertFalse(defeq_allowed.is_defeq_allowed("PeriodicNSContinuation.clay_B_exact_of_integrability"))
+        self.assertFalse(defeq_allowed.is_defeq_allowed("inner_perpPart"))
+
+
+class ExplicitNonClaimsTests(unittest.TestCase):
+    """Remarks the paper marks 'not formalized' are recorded as non-claims, never as results."""
+    QUOTE = "\\emph{Not formalized:} nothing in this remark is a Lean statement. A route was tried."
+    PAPER = ("\\begin{remark}[A failed route; not formalized]\n" + QUOTE + "\n\\end{remark}\n"
+             "\\begin{remark}[An ordinary remark]\nSee \\lean{foo}.\n\\end{remark}\n")
+
+    def _entry(self, **kw):
+        e = {"id": "failedRoute", "paper_quote": self.QUOTE, "reason": "paper marks it not formalized"}
+        e.update(kw)
+        return [("paper-statements", [e])]
+
+    def test_recorded_non_claim_passes(self):
+        self.assertEqual(non_claims.validate_explicit_non_claims(self._entry(), self.PAPER), [])
+
+    def test_unrecorded_not_formalized_remark_fails(self):
+        errs = non_claims.validate_explicit_non_claims([("paper-statements", None)], self.PAPER)
+        self.assertTrue(any("not recorded as an explicit non-claim" in e for e in errs), errs)
+
+    def test_quote_must_be_verbatim(self):
+        errs = non_claims.validate_explicit_non_claims(self._entry(paper_quote="\\emph{Not formalized:} other"), self.PAPER)
+        self.assertTrue(any("not found verbatim" in e for e in errs), errs)
+
+    def test_ordinary_remark_cannot_be_a_non_claim(self):
+        errs = non_claims.validate_explicit_non_claims(self._entry(paper_quote="See \\lean{foo}."), self.PAPER)
+        self.assertTrue(any("does not say 'not formalized'" in e for e in errs), errs)
+        self.assertTrue(any("names a Lean declaration" in e for e in errs), errs)
+
+    def test_reason_and_id_are_required(self):
+        errs = non_claims.validate_explicit_non_claims(self._entry(reason=""), self.PAPER)
+        self.assertTrue(any("has no reason" in e for e in errs), errs)
+        errs = non_claims.validate_explicit_non_claims(self._entry(id=""), self.PAPER)
+        self.assertTrue(any("has no id" in e for e in errs), errs)
+
 
 if __name__ == "__main__":
     unittest.main()

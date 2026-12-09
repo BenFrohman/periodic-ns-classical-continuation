@@ -8,6 +8,7 @@
 import hashlib, json, os, shutil, subprocess, sys, tempfile, textwrap, unittest
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import defeq_allowed
+import non_claims
 
 SCRIPT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "truth_gate_classify.py")
 
@@ -367,6 +368,40 @@ class TestDefeqAllowedList(unittest.TestCase):
         self.assertTrue(defeq_allowed.is_defeq_allowed("PeriodicNSContinuation.inner_perpPart"))
         self.assertFalse(defeq_allowed.is_defeq_allowed("PeriodicNSContinuation.clay_B_exact_of_integrability"))
         self.assertFalse(defeq_allowed.is_defeq_allowed("inner_perpPart"))
+
+
+class ExplicitNonClaimsTests(unittest.TestCase):
+    """Remarks the paper marks 'not formalized' are recorded as non-claims, never as results."""
+    QUOTE = "\\emph{Not formalized:} nothing in this remark is a Lean statement. A route was tried."
+    PAPER = ("\\begin{remark}[A failed route; not formalized]\n" + QUOTE + "\n\\end{remark}\n"
+             "\\begin{remark}[An ordinary remark]\nSee \\lean{foo}.\n\\end{remark}\n")
+
+    def _entry(self, **kw):
+        e = {"id": "failedRoute", "paper_quote": self.QUOTE, "reason": "paper marks it not formalized"}
+        e.update(kw)
+        return [("paper-statements", [e])]
+
+    def test_recorded_non_claim_passes(self):
+        self.assertEqual(non_claims.validate_explicit_non_claims(self._entry(), self.PAPER), [])
+
+    def test_unrecorded_not_formalized_remark_fails(self):
+        errs = non_claims.validate_explicit_non_claims([("paper-statements", None)], self.PAPER)
+        self.assertTrue(any("not recorded as an explicit non-claim" in e for e in errs), errs)
+
+    def test_quote_must_be_verbatim(self):
+        errs = non_claims.validate_explicit_non_claims(self._entry(paper_quote="\\emph{Not formalized:} other"), self.PAPER)
+        self.assertTrue(any("not found verbatim" in e for e in errs), errs)
+
+    def test_ordinary_remark_cannot_be_a_non_claim(self):
+        errs = non_claims.validate_explicit_non_claims(self._entry(paper_quote="See \\lean{foo}."), self.PAPER)
+        self.assertTrue(any("does not say 'not formalized'" in e for e in errs), errs)
+        self.assertTrue(any("names a Lean declaration" in e for e in errs), errs)
+
+    def test_reason_and_id_are_required(self):
+        errs = non_claims.validate_explicit_non_claims(self._entry(reason=""), self.PAPER)
+        self.assertTrue(any("has no reason" in e for e in errs), errs)
+        errs = non_claims.validate_explicit_non_claims(self._entry(id=""), self.PAPER)
+        self.assertTrue(any("has no id" in e for e in errs), errs)
 
 
 if __name__ == "__main__":

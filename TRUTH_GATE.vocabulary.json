@@ -431,6 +431,30 @@
           "why": "paper-side notion of lock paper-statements-9: the paper's (G1_nu), quoted there"
         }
       ]
+    },
+    "paper-statements-12": {
+      "paper_vocabulary": [
+        {
+          "name": "paperCurl",
+          "why": "paper-side notion of the main lock (author-signed-off): curl"
+        },
+        {
+          "name": "pCube",
+          "why": "paper-side notion of lock paper-statements (Mathlib only): unit-cell integral"
+        },
+        {
+          "name": "pHolderDir",
+          "why": "paper-side notion of lock paper-statements-6: the paper's 1/2-Hoelder direction on [0,T), quoted there"
+        },
+        {
+          "name": "pTetherCtrl",
+          "why": "paper-side notion of lock paper-statements-7: tether control of strength kappa on [0,T), quoted there"
+        },
+        {
+          "name": "e",
+          "why": "lint false positive on the short name: the paper side uses `e` as the name of a unit vector (a parameter of pTriple and a bound variable of the claims), not WeightedEnstrophy.Smooth.e"
+        }
+      ]
     }
   }
 }

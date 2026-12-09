@@ -13,7 +13,12 @@
 #     (`"whole_paper": true`), has an empty `still_outside_any_lock`, records the author's sign-off,
 #     and its paper hash, lock-region hash, verbatim quotes and per-claim declarations match.
 #     A partial lock therefore fails the gate.
+#  6b. `explicit_non_claims`: a remark the paper marks "not formalized" is recorded verbatim as a
+#     non-claim (never as a result), and every such remark of the paper must be recorded.
 import hashlib, json, os, re, sys
+
+import defeq_allowed
+import non_claims
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FAIL = []
@@ -55,6 +60,12 @@ for k in ["semantics_file", "semantics_module", "paper_path", "paper_sha256",
           "main_theorems", "lock_region_sha256", "draft_dirs", "lean_roots"]:
     if k not in lock: fail(f"TRUTH_GATE.lock lacks key {k}")
 if FAIL: sys.exit(1)
+
+# Closed defeq-exception list (author decision, 2026-12-02 3:35 AM CT):
+# only these 12 lemmas may have a paper transcription definitionally equal to
+# formal_claim. Any other name, a duplicate, or a longer list fails the gate.
+for msg in defeq_allowed.validate_defeq_allowed_lists(ROOT):
+    fail(msg)
 
 # 0. Re-audit status: a lock marked non-certifying keeps the gate red (see TRUTH_GATE.md).
 if lock.get("certifying", True) is not True:
@@ -185,6 +196,14 @@ for ex in lock.get("additional_locks", []):
     for q in equotes:
         if norm(q) not in epaper:
             fail(f"additional lock {name}: quoted paper text not found verbatim in the paper: " + norm(q)[:120])
+
+# 6b. explicit non-claims: remarks the paper itself marks "not formalized" are recorded, not locked.
+_nc = [("main lock", lock.get("explicit_non_claims"))] + \
+      [(ex.get("name", "?"), ex.get("explicit_non_claims")) for ex in lock.get("additional_locks", [])]
+_pp = os.path.join(ROOT, lock["paper_path"])
+if os.path.isfile(_pp):
+    for msg in non_claims.validate_explicit_non_claims(_nc, open(_pp, encoding="utf-8", errors="replace").read()):
+        fail(msg)
 
 # 5. forbidden tokens outside draft directories
 drafts = [d.strip("/") for d in lock["draft_dirs"]]

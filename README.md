@@ -5,6 +5,17 @@
 Author: [Benjamin Stanley Frohman](https://orcid.org/0009-0006-7068-3718) (ORCID 0009-0006-7068-3718). Licensed under [Apache-2.0](LICENSE); see [NOTICE](NOTICE) and [CITATION.cff](CITATION.cff). Zenodo DOI: [10.5281/zenodo.23842555](https://doi.org/10.5281/zenodo.23842555).
 
 
+## Current official CI kernel certificate
+
+[certificates/kernel-certificate-run48286157934-f2efd937/](certificates/kernel-certificate-run48286157934-f2efd937/) holds the unmodified CI artifact from [run 48286157934](https://github.com/BenFrohman/periodic-ns-classical-continuation/actions/runs/48286157934) on commit `f2efd937` (main), whose Lean sources match this branch. Quoted from its files:
+- `lean-toolchain: leanprover/lean4:v4.30.0-rc1`
+- `Build completed successfully (8383 jobs).`
+- `RESULT: 0 hits`
+- `AUDIT PASS: 1370 theorems in 90 modules depend only on propext, Classical.choice, Quot.sound (or on no axioms)`
+- `RESULT: 92 of 92 modules replayed through the kernel, 0 failures`
+
+The earlier certificate files in `certificates/` (run 46532404788) are kept unchanged as history.
+
 ## Kernel certificate
 
 Kernel certificate: the GitHub Actions `Kernel certificate` run for commit `d47dcfc` (`main`), [CI run 46532404788](https://github.com/BenFrohman/periodic-ns-classical-continuation/actions/runs/46532404788), conclusion `success`. Its files are committed unedited in [`certificates/`](certificates/): [build.log](certificates/build.log), [sorry-scan.txt](certificates/sorry-scan.txt), [axioms.raw.txt](certificates/axioms.raw.txt), [axioms.txt](certificates/axioms.txt), [leanchecker.txt](certificates/leanchecker.txt), [environment.txt](certificates/environment.txt), [modules.txt](certificates/modules.txt) and the generated audit file [KernelCertificateAudit.lean.txt](certificates/KernelCertificateAudit.lean.txt). Their result lines, verbatim:

@@ -78,6 +78,7 @@ import PeriodicNSContinuation.StrainLinf
 import PeriodicNSContinuation.StrainLinfFamily
 import PeriodicNSContinuation.StrainLinfRefutation
 import PeriodicNSContinuation.ViscousStrainBound
+import PeriodicNSContinuation.UnconditionalRelease
 
 /-!
 # PeriodicNSContinuation

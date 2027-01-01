@@ -51,7 +51,7 @@ open FeffermanClayNS NavierStokes3D PeriodicNSContinuation TorusFourierNS TruthG
 /-! ### Paper-side notions (Mathlib only, plus the earlier locks' paper-side notions) -/
 
 /-- Paper: the mode box `B_N = {k ∈ ℤ³ : |kⱼ| ≤ N for every j}`. -/
-def pBox (N : ℕ) : Finset (Fin 3 → ℤ) := Fintype.piFinset fun _ => Finset.Icc (-(N : ℤ)) N
+noncomputable def pBox (N : ℕ) : Finset (Fin 3 → ℤ) := Fintype.piFinset fun _ => Finset.Icc (-(N : ℤ)) N
 
 /-- Paper: the extension by zero `β̃` of a Galerkin state of order `N`. -/
 noncomputable def pExt (N : ℕ) (β : pBox N → Fin 3 → ℂ) : (Fin 3 → ℤ) → Fin 3 → ℂ :=
@@ -164,12 +164,15 @@ theorem gal_eq {N : ℕ} (ν : ℝ) (β : GState N) :
         pExt N (toP β) (k.1 - m.1) j := by
     funext j
     simp only [gconv]
-    rw [← pExt_toP, sum_box (fun m => (∑ l, β m l * (((k.1 - m) l : ℤ) : ℂ)) * extendG β (k.1 - m) j)]
+    rw [← pExt_toP, sum_box (fun m => (∑ l, extendG β m l * (((k.1 - m) l : ℤ) : ℂ)) * extendG β (k.1 - m) j)]
     rfl
   show galerkinNSField N ν β ⟨k.1, (mem_modeBox_iff N k.1).2 k.2⟩ i = pGal N ν (toP β) k i
   rw [hg]
   simp only [Pi.add_apply, Pi.neg_apply, Pi.smul_apply, smul_eq_mul, pGal, hgc, pLeray_eq,
     viscCoeff, ksq, kvec]
+  have hb : β ⟨k.1, (mem_modeBox_iff N k.1).2 k.2⟩ i = toP β k i := rfl
+  have he : ∀ m : Fin 3 → ℤ, extendG β m = pExt N (toP β) m := fun m => by rw [pExt_toP]
+  simp only [he, hb, Complex.real_smul]
   ring
 
 theorem hasDerivAt_state_iff {N : ℕ} (α : ℝ → GState N) (d : GState N) (τ : ℝ) :

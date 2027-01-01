@@ -170,14 +170,15 @@ theorem gal_eq {N : ℕ} (ν : ℝ) (β : GState N) :
       pExt N (toP β) (k.1 - m) j)]
     refine Finset.sum_congr rfl fun m _ => ?_
     have hm : β m = pExt N (toP β) m.1 := by
-      rw [← pExt_toP, extendG_apply]
+      calc
+        β m = extendG β m.1 := (TorusFourierNS.extendG_apply β m).symm
+        _ = pExt N (toP β) m.1 := (congrFun (pExt_toP β) m.1).symm
     rw [hm]
   show galerkinNSField N ν β ⟨k.1, (mem_modeBox_iff N k.1).2 k.2⟩ i = pGal N ν (toP β) k i
   rw [hg]
-  simp only [Pi.add_apply, Pi.neg_apply, Pi.smul_apply, smul_eq_mul, pGal, hgc, pLeray_eq,
+  simp only [Pi.add_apply, Pi.neg_apply, Pi.smul_apply, pGal, hgc, pLeray_eq,
     viscCoeff, ksq, kvec]
   have hb : β ⟨k.1, (mem_modeBox_iff N k.1).2 k.2⟩ i = toP β k i := rfl
-  have he : ∀ m : Fin 3 → ℤ, extendG β m = pExt N (toP β) m := fun m => by rw [pExt_toP]
   simp only [hb, Complex.real_smul]
   push_cast
   ring

@@ -455,6 +455,38 @@
           "why": "lint false positive on the short name: the paper side uses `e` as the name of a unit vector (a parameter of pTriple and a bound variable of the claims), not WeightedEnstrophy.Smooth.e"
         }
       ]
+    },
+    "paper-statements-13": {
+      "paper_vocabulary": [
+        {
+          "name": "paperSolOn",
+          "why": "paper-side notion of the main lock (author-signed-off 2026-11-23 15:56 CST): smooth periodic solution on [0,T] with data u0"
+        },
+        {
+          "name": "paperCurl",
+          "why": "paper-side notion of the main lock (author-signed-off): curl"
+        },
+        {
+          "name": "pDatum",
+          "why": "paper-side notion of lock paper-statements (Mathlib only): smooth, divergence-free, unit-shift periodic datum"
+        },
+        {
+          "name": "pFC",
+          "why": "paper-side notion of lock paper-statements-2 (Mathlib only): Fourier coefficient on the unit cell"
+        },
+        {
+          "name": "pHsNorm",
+          "why": "paper-side notion of lock paper-statements-2: H^s norm"
+        },
+        {
+          "name": "pLeray",
+          "why": "paper-side notion of lock paper-statements-2 (Mathlib only): the Leray projection P_k"
+        },
+        {
+          "name": "I",
+          "why": "lint false positive on the short name: the paper side uses Mathlib's Complex.I (the imaginary unit), not WeightedEnstrophy.Smooth.I"
+        }
+      ]
     }
   }
 }

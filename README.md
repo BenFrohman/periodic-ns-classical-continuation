@@ -508,7 +508,7 @@ Coined names: `supNorm_continuousOn`, `curlOf`, `continuous_single'`, `continuou
 `R ≥ 2` and every smooth periodic divergence-free `v`, `sup_x ‖V_R ∇v(x)‖ ≤ K(1+log R)‖ω‖_∞`. Here `V_R` is the de la
 Vallée Poussin low-pass operator. It holds classically: the tensor Fejér kernel is bounded in `L¹`, Biot–Savart makes
 `∇v` a Calderón–Zygmund transform of `ω`, and `O(log R)` Littlewood–Paley blocks are each bounded in `L^∞` by `C‖ω‖_∞`.
-It is not vacuous, because `R ≥ 2` and nonzero `v` are allowed. **It is not proved here.**
+It is not vacuous, because `R ≥ 2` and nonzero `v` are allowed. **It was not proved at this stage of the notes; it is now proved** by `periodicLowFreqVorticityBound` (LowFreqAssembly.lean).
 
 **Not done:**
 - Assembling `PeriodicLogSobolevBKMBound s` from these pieces. That needs the pointwise Fourier inversion
@@ -560,7 +560,7 @@ Coined names: `hasDerivAt_normSq_complex`, `PeriodicFourierCoeffODE`, `PeriodicF
 - `periodicFourierHsEnergyIdentity ν s : PeriodicFourierHsEnergyIdentity ν s` is now **unconditional**.
 - `periodicBKMHsControl_of_commutator_lowFreq` gives BKM `H^s` control, conditional only on `PeriodicFourierCommutatorBound` and `PeriodicLowFreqVorticityBound`.
 
-**Still conditional:** `PeriodicFourierCommutatorBound`, `PeriodicLowFreqVorticityBound`, and `PeriodicBKMIntegrability`, which remains open. **The Clay problem is not solved by this repository, and global regularity for unmodified 3D Navier–Stokes is not claimed.**
+**Status at this stage:** `PeriodicFourierCommutatorBound` and `PeriodicLowFreqVorticityBound` were still open here. `PeriodicLowFreqVorticityBound` is now proved (`periodicLowFreqVorticityBound`, LowFreqAssembly.lean). `PeriodicBKMIntegrability` remains open. **The Clay problem is not solved by this repository, and global regularity for unmodified 3D Navier–Stokes is not claimed.**
 
 Coined names: `liftR`, `pdR`, `PerR`, `PerR.pdR`, `liftR_contDiff`, `liftR_add_single`, `pdC_liftR`, `cubeCoeff_pdR`, `compC_eq_liftR`, `fderiv_coord`, `laplacian_coord`, `convective_coord`, `pressureGradient_coord`, `phase_mul_charK`, `cubeCoeff_mul_series`, `hasDerivAt_coeff_time`, `integrableOn_cube_of_continuous`, `cubeCoeff_sub'`, `cubeCoeff_const_mul'`, `cubeCoeff_sum'`, `perR_coord`, `perR_of`, `PerR.continuous_liftR`, `cubeCoeff_dt_eq`, `norm_cubeCoeff_le`, `convective_coeff`, `leray_solve`, `dtCoeff`, `data_of_sol`, `fourierNSField_eq_dtCoeff`, `dtCoeff_div_Ioo`, `periodicFourierCoeffODE`, `dJ`, `helmR`, `helmJ`, `JReg`, `PerR.helmR`, `cubeCoeff_helmR`, `JReg.slice`, `pdR_slice`, `JReg.dJ`, `JReg.helm`, `helmR_slice`, `JReg.iterate`, `cubeCoeff_iterate_helmJ`, `jreg_decay`, `JReg.continuousOn_coeff`, `jreg_u`, `jreg_dt`, `dtCoeff_div`, `periodicFourierCoeffDecay`, `periodicFourierHsEnergyIdentity`, `periodicBKMHsControl_of_commutator_lowFreq`.
 
@@ -604,7 +604,7 @@ All proved; axioms only propext, Classical.choice, Quot.sound.
 - `physQ_le_hsSq`: `physQ v ≤ 64 (4π²)³ hsSq 3 v`.
 - `periodicPhysicalCommutatorBound`: `PeriodicPhysicalCommutatorBound (2·64·315·64·(4π²)³)`.
 - `exists_periodicPhysicalCommutatorBound`: `∃ C, 0 ≤ C ∧ PeriodicPhysicalCommutatorBound C`.
-- `periodicBKMHsControl_three_of_lowFreq`: `PeriodicLowFreqVorticityBound → PeriodicBKMHsControl ν 3`. **Conditional only on `PeriodicLowFreqVorticityBound`**, which is not proved.
+- `periodicBKMHsControl_three_of_lowFreq`: `PeriodicLowFreqVorticityBound → PeriodicBKMHsControl ν 3`. **Conditional only on `PeriodicLowFreqVorticityBound`** as stated here; that Prop is now proved (`periodicLowFreqVorticityBound`), and `periodicBKMHsControl_three` is the unconditional form.
 
 Nothing here proves `PeriodicBKMIntegrability`, the Clay problem, or global regularity of Navier–Stokes.
 
@@ -612,7 +612,7 @@ Coined names, to be renamed later: `pdR_helmR`, `DL_helmR`, `cellI_helmR_mul`, `
 
 ## Toward `PeriodicLowFreqVorticityBound` (LowFreqKernel.lean)
 
-`PeriodicLowFreqVorticityBound` is still an unproved hypothesis. It is a true classical estimate, not a false one, and it is not weakened here. Proved so far:
+At the start of this section `PeriodicLowFreqVorticityBound` was an unproved hypothesis. It is a true classical estimate, not a false one, and it is not weakened here. It is now proved by `periodicLowFreqVorticityBound` (LowFreqAssembly.lean, step 4 below). Proved so far:
 
 - `multiplier_eq_conv`: a finitely supported Fourier multiplier applied to `cubeCoeff g` equals convolution of `g` with the trigonometric polynomial `multKernel S m` over the unit cell.
 - `norm_multiplier_le`: `L¹ * L^∞` (Young) bound. If `‖g‖ ≤ B` on the cell, the output at `x` is at most `B · ∫_{[0,1]³} ‖K(x−y)‖ dy`.
@@ -645,6 +645,23 @@ All names below are coined.
   - `PeriodicH2SmoothingRateStd` and `PeriodicH2RootTimeIntegrable`: the standard 3D H² estimate and ∫‖u‖_{H²} < ∞ under bounded enstrophy (Temam 1995, §4; Robinson–Rodrigo–Sadowski 2016, Ch. 6–7).
   - `PeriodicH3SmoothingRate`.
 - **Mismatch reported:** the older `PeriodicH2SmoothingRate` (rate linear in ‖u‖²_{H²} with an H¹-only coefficient) is stronger than the standard estimate. The standard coefficient has an extra factor ‖u‖_{H²}. The older Prop is not known to hold, so it is kept but marked, and the Std pair replaces it. `PeriodicH3SmoothingRate` matches the standard estimate with m = 1.
+
+
+## Unconditional forms of theorems that cited proved Props (`PeriodicNSContinuation/UnconditionalRelease.lean`)
+
+Three named Props used as hypotheses are proved in this repository, and the headline consequences that cite them were already unconditional before this note:
+
+* `periodicNonlinearEnergyCancellation : PeriodicNonlinearEnergyCancellation` (EnergyCancellation.lean). Already unconditional from it: `periodicEnstrophyTimeIntegrable`.
+* `periodicDataDivFree : PeriodicDataDivFree` (FourierData.lean). Already unconditional from it: `periodicGalerkinUniformTime_of_gt'`.
+* `periodicLowFreqVorticityBound : PeriodicLowFreqVorticityBound` (LowFreqAssembly.lean). Already unconditional from it: `periodicBKMHsControl_three` and `periodicBKMCriterion` (BKMFinal.lean).
+
+The intermediate theorems below still take the proved Prop as an explicit hypothesis. `UnconditionalRelease.lean` adds the same conclusions with that hypothesis discharged by the existing proof. The original conditional statements and the locked claim are unchanged.
+
+* `energy_hasDerivAt_unconditional` : the conclusion of `energy_hasDerivAt`, with `PeriodicNonlinearEnergyCancellation` supplied by `periodicNonlinearEnergyCancellation`.
+* `galerkinStructurePreserved (ν) : GalerkinStructurePreserved ν` : the conclusion of `galerkinStructurePreserved_of`, with `PeriodicDataDivFree` supplied by `periodicDataDivFree`.
+* `periodicLogSobolevBKMBound {s} (hs : 5 / 2 < s) : PeriodicLogSobolevBKMBound s` : the conclusion of `periodicLogSobolevBKMBound_of_lowFreq`, with `PeriodicLowFreqVorticityBound` supplied by `periodicLowFreqVorticityBound`.
+
+Statement (B) (`Clay_B_exact ν`) remains conditional on the open `PeriodicBKMIntegrability ν` (`clay_B_exact_of_integrability`). This does not prove Statement (B) or the Clay problem.
 
 ## Copyright, license and scope
 

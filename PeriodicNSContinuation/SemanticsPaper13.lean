@@ -164,15 +164,22 @@ theorem gal_eq {N : ℕ} (ν : ℝ) (β : GState N) :
         pExt N (toP β) (k.1 - m.1) j := by
     funext j
     simp only [gconv]
-    rw [← pExt_toP, sum_box (fun m => (∑ l, extendG β m l * (((k.1 - m) l : ℤ) : ℂ)) * extendG β (k.1 - m) j)]
-    rfl
+    rw [← pExt_toP]
+    congr 1
+    rw [← sum_box (fun m => (∑ l, pExt N (toP β) m l * (((k.1 - m) l : ℤ) : ℂ)) *
+      pExt N (toP β) (k.1 - m) j)]
+    refine Finset.sum_congr rfl fun m _ => ?_
+    have hm : β m = pExt N (toP β) m.1 := by
+      rw [← pExt_toP, extendG_apply]
+    rw [hm]
   show galerkinNSField N ν β ⟨k.1, (mem_modeBox_iff N k.1).2 k.2⟩ i = pGal N ν (toP β) k i
   rw [hg]
   simp only [Pi.add_apply, Pi.neg_apply, Pi.smul_apply, smul_eq_mul, pGal, hgc, pLeray_eq,
     viscCoeff, ksq, kvec]
   have hb : β ⟨k.1, (mem_modeBox_iff N k.1).2 k.2⟩ i = toP β k i := rfl
   have he : ∀ m : Fin 3 → ℤ, extendG β m = pExt N (toP β) m := fun m => by rw [pExt_toP]
-  simp only [he, hb, Complex.real_smul]
+  simp only [hb, Complex.real_smul]
+  push_cast
   ring
 
 theorem hasDerivAt_state_iff {N : ℕ} (α : ℝ → GState N) (d : GState N) (τ : ℝ) :

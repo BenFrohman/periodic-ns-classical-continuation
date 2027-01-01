@@ -51,7 +51,7 @@ open FeffermanClayNS NavierStokes3D PeriodicNSContinuation TorusFourierNS TruthG
 /-! ### Paper-side notions (Mathlib only, plus the earlier locks' paper-side notions) -/
 
 /-- Paper: the mode box `B_N = {k ∈ ℤ³ : |kⱼ| ≤ N for every j}`. -/
-def pBox (N : ℕ) : Set (Fin 3 → ℤ) := {k | ∀ j : Fin 3, -(N : ℤ) ≤ k j ∧ k j ≤ (N : ℤ)}
+def pBox (N : ℕ) : Finset (Fin 3 → ℤ) := Fintype.piFinset fun _ => Finset.Icc (-(N : ℤ)) N
 
 /-- Paper: the extension by zero `β̃` of a Galerkin state of order `N`. -/
 noncomputable def pExt (N : ℕ) (β : pBox N → Fin 3 → ℂ) : (Fin 3 → ℤ) → Fin 3 → ℂ :=
@@ -112,8 +112,8 @@ def paper_claim_logSobolev : Prop :=
 /-! ### Bridges for the Galerkin claim -/
 
 /-- The repository mode box and the paper's `B_N` have the same members. -/
-theorem mem_modeBox_iff (N : ℕ) (k : Fin 3 → ℤ) : k ∈ modeBox N ↔ k ∈ pBox N := by
-  simp only [modeBox, Fintype.mem_piFinset, Finset.mem_Icc, pBox, Set.mem_setOf_eq]
+theorem mem_modeBox_iff (N : ℕ) (k : Fin 3 → ℤ) : k ∈ TorusFourierNS.modeBox N ↔ k ∈ pBox N :=
+  Iff.rfl
 
 /-- Repository Galerkin states of order `N`, read as paper Galerkin states. -/
 def toP {N : ℕ} (β : GState N) : pBox N → Fin 3 → ℂ :=
@@ -131,7 +131,7 @@ theorem ofP_toP {N : ℕ} (β : GState N) : ofP (toP β) = β := by
 
 theorem pExt_toP {N : ℕ} (β : GState N) : pExt N (toP β) = extendG β := by
   funext k i
-  by_cases h : k ∈ modeBox N
+  by_cases h : k ∈ TorusFourierNS.modeBox N
   · have h' : k ∈ pBox N := (mem_modeBox_iff N k).1 h
     simp only [pExt, extendG, dif_pos h', dif_pos h]
     rfl
@@ -142,7 +142,7 @@ theorem extendG_ofP {N : ℕ} (β : pBox N → Fin 3 → ℂ) : extendG (ofP β)
   rw [← pExt_toP, toP_ofP]
 
 theorem sum_box {N : ℕ} (f : (Fin 3 → ℤ) → ℂ) :
-    ∑ m : modeBox N, f m.1 = ∑ m : pBox N, f m.1 :=
+    ∑ m : TorusFourierNS.modeBox N, f m.1 = ∑ m : pBox N, f m.1 :=
   Fintype.sum_equiv
     { toFun := fun m => ⟨m.1, (mem_modeBox_iff N m.1).1 m.2⟩
       invFun := fun m => ⟨m.1, (mem_modeBox_iff N m.1).2 m.2⟩
@@ -156,8 +156,9 @@ theorem pLeray_eq (k : Fin 3 → ℤ) (w : Fin 3 → ℂ) : lerayP k w = pLeray 
 theorem gal_eq {N : ℕ} (ν : ℝ) (β : GState N) :
     toP (galerkinNSField N ν β) = pGal N ν (toP β) := by
   funext k i
-  have hg : galerkinNSField N ν β k =
-      (-viscCoeff ν k.1) • β k + -(lerayP k.1 (gconv β β k.1)) := rfl
+  have hg : galerkinNSField N ν β ⟨k.1, (mem_modeBox_iff N k.1).2 k.2⟩ =
+      (-viscCoeff ν k.1) • β ⟨k.1, (mem_modeBox_iff N k.1).2 k.2⟩ +
+        -(lerayP k.1 (gconv β β k.1)) := rfl
   have hgc : gconv β β k.1 = fun j => 2 * Real.pi * Complex.I * ∑ m : pBox N,
       (∑ l : Fin 3, pExt N (toP β) m.1 l * (((k.1 - m.1) l : ℤ) : ℂ)) *
         pExt N (toP β) (k.1 - m.1) j := by
@@ -165,7 +166,7 @@ theorem gal_eq {N : ℕ} (ν : ℝ) (β : GState N) :
     simp only [gconv]
     rw [← pExt_toP, sum_box (fun m => (∑ l, β m l * (((k.1 - m) l : ℤ) : ℂ)) * extendG β (k.1 - m) j)]
     rfl
-  show galerkinNSField N ν β k i = pGal N ν (toP β) k i
+  show galerkinNSField N ν β ⟨k.1, (mem_modeBox_iff N k.1).2 k.2⟩ i = pGal N ν (toP β) k i
   rw [hg]
   simp only [Pi.add_apply, Pi.neg_apply, Pi.smul_apply, smul_eq_mul, pGal, hgc, pLeray_eq,
     viscCoeff, ksq, kvec]
@@ -240,13 +241,13 @@ theorem intended_correspondence_logSobolev :
     obtain ⟨K, hK, hb⟩ := h s hs
     refine ⟨K, hK, fun v hv => ?_⟩
     have := hb v ((TruthGatePaper.data_iff' v).2 hv)
-    simp only [gradSupNorm, TruthGate.supNorm_eq, ← TruthGatePaper8.hsSq_norm] at this
+    simp only [gradSupNorm, TruthGate.supNorm_eq, TruthGatePaper8.hsSq_norm] at this
     exact this
   · intro h s hs
     obtain ⟨K, hK, hb⟩ := h s hs
     refine ⟨K, hK, fun v hv => ?_⟩
     have := hb v ((TruthGatePaper.data_iff' v).1 hv)
-    simp only [gradSupNorm, TruthGate.supNorm_eq, ← TruthGatePaper8.hsSq_norm]
+    simp only [gradSupNorm, TruthGate.supNorm_eq, TruthGatePaper8.hsSq_norm]
     exact this
 -- TRUTH-GATE LOCK END
 

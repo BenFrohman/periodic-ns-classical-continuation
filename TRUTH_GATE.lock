@@ -748,7 +748,7 @@
           "PeriodicNSContinuation.periodicLogSobolevBKMBound"
         ]
       },
-      "lock_region_sha256": "cb9d49eca237e43aa7d4e3c3e696b934bbad847b63156eb94d30b5e248babf35",
+      "lock_region_sha256": "b418b8023e7b1cc60a2f4f4d95341bb19b22896fbcd50daba1146fc1d5f21986",
       "certifying": true,
       "whole_paper": true,
       "still_outside_any_lock": [],

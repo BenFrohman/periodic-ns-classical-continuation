@@ -1,4 +1,4 @@
-"""Summarise cubic-source runs (NUMERICS, NOT PROOFS). Usage: python3 analyze.py /workspace/archive/cubic_source/*.jsonl"""
+"""Summarise cubic-source runs (NUMERICS, NOT PROOFS). Usage: python3 analyze.py archive/cubic_source/*.jsonl"""
 import json, sys, numpy as np
 print("run | snaps | M range | max sig/M^3 | max ||S||/M | max ||S||/(M logfac) | max visc/M^2 | kappa_proxy(top M quartile) min/med | slope log(sig/M^3) vs log M")
 for f in sys.argv[1:]:

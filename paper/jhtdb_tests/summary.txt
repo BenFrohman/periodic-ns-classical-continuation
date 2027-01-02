@@ -4,7 +4,7 @@ Access: givernylocal (pip) + the public pyJHTDB testing token (limit 4096 points
 Method: jhtdb_windows.py. omega_ref = max |omega| over 81,920 random samples at t0 (a LOWER bound on ||omega||_inf);
 window length 1/omega_ref; high set |omega| >= 0.5 omega_ref (only 42 samples qualified, so the top 64 samples were
 used as seeds; threshold actually 120.6); 2048 pairs, offsets 1/2/4/8 grid cells (dx = 2pi/1024 ~ 2.1 eta);
-JHTDB particle tracking (pchip/lag6); gradients fd4lag4.  Raw .npz archived on the box only: /workspace/archive/jhtdb/.
+JHTDB particle tracking (pchip/lag6); gradients fd4lag4.  Raw .npz archived locally only (archive/jhtdb/), not in this repository.
 Run completed: t0 = 1.0 (60 windows, t 1.000->1.228, about 5 Kolmogorov times). Run t0 = 5.0 died at window ~30
 (JHTDB server closed the connection, see t5.log; no checkpointing, so no data).
 
@@ -42,7 +42,7 @@ Changes vs run 1: retry/backoff + checkpoint every 5 windows; omega_ref from 100
 3 rounds of local search (16 jittered neighbours within 3 dx of the top 256 points), 421,888 samples total;
 high set |omega| >= 0.5 omega_ref (>= 64 seeds available in every run, no fallback); 2046 pairs, offsets
 1/2/4/8/16/32 cells (341 pairs each). Analysis: analyze2.py (statistics on the high set = both ends of a
-window in the high set). Raw .npz on the box only: /workspace/archive/jhtdb/r2_t*.npz.
+window in the high set). Raw .npz kept locally only (archive/jhtdb/r2_t*.npz).
 
 ||omega||_inf estimate (all are LOWER bounds):
  t0 | random-only max | omega_ref after local search | max |omega| seen along trajectories in 60 windows

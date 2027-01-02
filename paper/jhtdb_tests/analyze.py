@@ -4,7 +4,7 @@ def lg(D):
     n = np.linalg.norm(D, axis=-1); return np.minimum(n, np.sqrt(np.clip(4-n**2, 0, None)))
 def fitb(n, y):
     m = (n > 0) & (y > 1e-12); return np.polyfit(np.log(n[m]), np.log(y[m]), 1)[0]
-for f in sorted(glob.glob(sys.argv[1] if len(sys.argv) > 1 else '/workspace/archive/jhtdb/*.npz')):
+for f in sorted(glob.glob(sys.argv[1] if len(sys.argv) > 1 else 'archive/jhtdb/*.npz')):
     z = np.load(f); D, S, H, off = z['D'], z['SEP'], z['INHI'], z['off']; dx = 2*np.pi/1024
     nW = D.shape[0]-1; n = np.arange(nW+1); G = lg(D)
     print(f"\n== {f.split('/')[-1]}  omega_ref={z['M'][0]:.1f}  high-set thr={float(z['thr']):.1f}  windows={nW}  t {z['T'][0]:.3f}->{z['T'][-1]:.3f}  pairs={len(off)}")

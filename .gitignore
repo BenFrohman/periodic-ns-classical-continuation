@@ -1,5 +1,7 @@
 .lake/
 
-# raw numerics archived on box under /workspace/archive/
+# raw numerics are archived locally (archive/), not in this repository
 paper/**/*.npz
 truth-gate-report/
+__pycache__/
+*.pyc

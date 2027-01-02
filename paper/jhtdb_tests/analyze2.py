@@ -7,7 +7,7 @@ def lg(D):
 def fitb(n, y):
     m = (n > 0) & (y > 1e-12); return np.polyfit(np.log(n[m]), np.log(y[m]), 1)[0] if m.sum() > 3 else np.nan
 rows = []
-for f in sorted(glob.glob('/workspace/archive/jhtdb/r2_t*.npz')):
+for f in sorted(glob.glob('archive/jhtdb/r2_t*.npz')):
     if 'ckpt' in f or 'seed' in f: continue
     z = np.load(f); D, S, H, off = z['D'], z['SEP'], z['INHI'], z['off']; G = lg(D)
     gk = np.abs(np.diff(G, axis=0)); r = S[:-1]; hi = H[:-1] & H[1:]; nW = D.shape[0]-1

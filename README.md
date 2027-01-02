@@ -51,7 +51,7 @@ git clone https://github.com/BenFrohman/periodic-ns-classical-continuation.git &
 The full check that the workflow runs after the build (sorry scan, then `#print axioms` on every theorem through `Lean.collectAxioms`):
 
 ```
-python3 certificates/tools/sorry_scan.py && python3 certificates/tools/gen_audit.py /tmp/KernelCertificateAudit.lean /tmp/modules.txt && lake env lean /tmp/KernelCertificateAudit.lean > /tmp/axioms.raw.txt && python3 certificates/tools/check_audit.py /tmp/axioms.raw.txt | tail -n 1
+python3 certificates/tools/sorry_scan.py && A=$(mktemp -d) && python3 certificates/tools/gen_audit.py $A/KernelCertificateAudit.lean $A/modules.txt && lake env lean $A/KernelCertificateAudit.lean > $A/axioms.raw.txt && python3 certificates/tools/check_audit.py $A/axioms.raw.txt | tail -n 1
 ```
 
 `#print axioms` output from that CI run, quoted verbatim from [certificates/axioms.raw.txt](certificates/axioms.raw.txt) and [certificates/axioms.txt](certificates/axioms.txt):

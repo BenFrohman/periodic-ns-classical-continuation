@@ -8,9 +8,9 @@ import sys, os, time, numpy as np
 from givernylocal.turbulence_dataset import turb_dataset
 from givernylocal.turbulence_toolkit import getData
 t0, nwin, out = float(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
-c0 = turb_dataset(dataset_title='isotropic1024coarse', output_path='/workspace/archive/jhtdb', auth_token='x')
+c0 = turb_dataset(dataset_title='isotropic1024coarse', output_path='archive/jhtdb', auth_token='x')
 tok = c0.metadata['constants']['pyJHTDB_testing_token']
-cube = turb_dataset(dataset_title='isotropic1024coarse', output_path='/workspace/archive/jhtdb', auth_token=tok)
+cube = turb_dataset(dataset_title='isotropic1024coarse', output_path='archive/jhtdb', auth_token=tok)
 L, dx, nu = 2*np.pi, 2*np.pi/1024, 0.000185
 rng = np.random.default_rng(int(t0*1000))
 def retry(f, *a, **k):

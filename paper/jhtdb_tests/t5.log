@@ -4,15 +4,15 @@ window 10 t 5.0541 inhigh 0.17138671875
 window 20 t 5.1032 inhigh 0.103515625
 window 30 t 5.1523 inhigh 0.0712890625
 Traceback (most recent call last):
-  File "/workspace/jhvenv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+  File "<venv>/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
     response = self._make_request(
         conn,
     ...<10 lines>...
         **response_kw,
     )
-  File "/workspace/jhvenv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+  File "<venv>/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
     response = conn.getresponse()
-  File "/workspace/jhvenv/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+  File "<venv>/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
     httplib_response = super().getresponse()
   File "/usr/lib/python3.13/http/client.py", line 1459, in getresponse
     response.begin()
@@ -28,30 +28,30 @@ http.client.RemoteDisconnected: Remote end closed connection without response
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/workspace/jhvenv/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+  File "<venv>/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
     resp = conn.urlopen(
         method=request.method,
     ...<9 lines>...
         chunked=chunked,
     )
-  File "/workspace/jhvenv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+  File "<venv>/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
     retries = retries.increment(
         method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
     )
-  File "/workspace/jhvenv/lib/python3.13/site-packages/urllib3/util/retry.py", line 510, in increment
+  File "<venv>/lib/python3.13/site-packages/urllib3/util/retry.py", line 510, in increment
     raise reraise(type(error), error, _stacktrace)
           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/workspace/jhvenv/lib/python3.13/site-packages/urllib3/util/util.py", line 38, in reraise
+  File "<venv>/lib/python3.13/site-packages/urllib3/util/util.py", line 38, in reraise
     raise value.with_traceback(tb)
-  File "/workspace/jhvenv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+  File "<venv>/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
     response = self._make_request(
         conn,
     ...<10 lines>...
         **response_kw,
     )
-  File "/workspace/jhvenv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+  File "<venv>/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
     response = conn.getresponse()
-  File "/workspace/jhvenv/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+  File "<venv>/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
     httplib_response = super().getresponse()
   File "/usr/lib/python3.13/http/client.py", line 1459, in getresponse
     response.begin()
@@ -67,22 +67,22 @@ urllib3.exceptions.ProtocolError: ('Connection aborted.', RemoteDisconnected('Re
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/workspace/periodic-ns-classical-continuation/paper/jhtdb_tests/jhtdb_windows.py", line 40, in <module>
+  File "paper/jhtdb_tests/jhtdb_windows.py", line 40, in <module>
     P = np.asarray(getData(cube, 'position', float(t), 'pchip', 'lag6', 'field', np.vstack([A, B]) % L,
                    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                            option=[float(t1), 0.0005], verbose=False)[0], dtype=float)
                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/workspace/jhvenv/lib/python3.13/site-packages/givernylocal/turbulence_toolkit.py", line 340, in getData
+  File "<venv>/lib/python3.13/site-packages/givernylocal/turbulence_toolkit.py", line 340, in getData
     response = requests.post(url, data = request_points, timeout = 1000)
-  File "/workspace/jhvenv/lib/python3.13/site-packages/requests/api.py", line 134, in post
+  File "<venv>/lib/python3.13/site-packages/requests/api.py", line 134, in post
     return request("post", url, data=data, json=json, **kwargs)
-  File "/workspace/jhvenv/lib/python3.13/site-packages/requests/api.py", line 71, in request
+  File "<venv>/lib/python3.13/site-packages/requests/api.py", line 71, in request
     return session.request(method=method, url=url, **kwargs)
            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/workspace/jhvenv/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+  File "<venv>/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
     resp = self.send(prep, **send_kwargs)
-  File "/workspace/jhvenv/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+  File "<venv>/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
     r = adapter.send(request, **kwargs)
-  File "/workspace/jhvenv/lib/python3.13/site-packages/requests/adapters.py", line 711, in send
+  File "<venv>/lib/python3.13/site-packages/requests/adapters.py", line 711, in send
     raise ConnectionError(err, request=request)
 requests.exceptions.ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))

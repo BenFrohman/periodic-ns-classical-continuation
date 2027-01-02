@@ -9,4 +9,4 @@ N96_nu0.005_s1 | 30.8 | 69 | 0.54 | 0.39 (n=9014) | 0.019/0.039/0.057/0.047 | 0.
 Caveats: r in box units (L=2*pi), cell = 2*pi/N; offsets at 1-2 cells are at grid scale, where trilinear
 interpolation makes differences artificially smooth; pairs separate quickly, so the high-set sample is
 small; 64^3/96^3 only (128^3 hit the wall-time cap earlier); 1-2 seeds; ~3 time units.
-Raw .npz kept on the box only (gitignored); archive copy in /workspace/archive/offset_tests_npz/.
+Raw .npz kept on the box only (gitignored); archive copy in a local archive directory (archive/offset_tests_npz/), not in this repository.

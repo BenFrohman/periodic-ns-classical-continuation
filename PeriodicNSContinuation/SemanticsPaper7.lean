@@ -13,7 +13,7 @@ import PeriodicNSContinuation.TetherKappaZero
 # Truth Gate: additional lock "paper-statements-7" (see `TRUTH_GATE.md`)
 
 PAPER_PATH: paper/periodic-ns-classical-continuation.tex
-PAPER_SHA256: 2fb2e6869d1906e2f465ec205687c4d722ed9110344edfae9571c756226acb1b
+PAPER_SHA256: 18a9fa4fe64b1d4fc1df920f291d946905b744a756e4c4e2424294b06b84f86d
 PAPER_SECTION: Section "Further reductions of the open hypothesis (work in progress)", direction
 growth and the `κ = 0` tether
 

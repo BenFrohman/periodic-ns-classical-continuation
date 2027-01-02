@@ -2,7 +2,7 @@
   "semantics_file": "PeriodicNSContinuation/Semantics.lean",
   "semantics_module": "PeriodicNSContinuation.Semantics",
   "paper_path": "paper/periodic-ns-classical-continuation.tex",
-  "paper_sha256": "2fb2e6869d1906e2f465ec205687c4d722ed9110344edfae9571c756226acb1b",
+  "paper_sha256": "18a9fa4fe64b1d4fc1df920f291d946905b744a756e4c4e2424294b06b84f86d",
   "main_theorems": [
     "PeriodicNSContinuation.clay_B_exact_of_integrability"
   ],
@@ -41,7 +41,7 @@
       "semantics_module": "PeriodicNSContinuation.SemanticsPaper",
       "audit_file": "scripts/TruthGateAuditPaper.lean",
       "paper_path": "paper/periodic-ns-classical-continuation.tex",
-      "paper_sha256": "2fb2e6869d1906e2f465ec205687c4d722ed9110344edfae9571c756226acb1b",
+      "paper_sha256": "18a9fa4fe64b1d4fc1df920f291d946905b744a756e4c4e2424294b06b84f86d",
       "claims": [
         "localExistence",
         "energyDifference",
@@ -129,7 +129,7 @@
       "semantics_module": "PeriodicNSContinuation.SemanticsPaper2",
       "audit_file": "scripts/TruthGateAuditPaper2.lean",
       "paper_path": "paper/periodic-ns-classical-continuation.tex",
-      "paper_sha256": "2fb2e6869d1906e2f465ec205687c4d722ed9110344edfae9571c756226acb1b",
+      "paper_sha256": "18a9fa4fe64b1d4fc1df920f291d946905b744a756e4c4e2424294b06b84f86d",
       "claims": [
         "coeffODE",
         "coeffDecay",
@@ -248,7 +248,7 @@
       "semantics_module": "PeriodicNSContinuation.SemanticsPaper3",
       "audit_file": "scripts/TruthGateAuditPaper3.lean",
       "paper_path": "paper/periodic-ns-classical-continuation.tex",
-      "paper_sha256": "2fb2e6869d1906e2f465ec205687c4d722ed9110344edfae9571c756226acb1b",
+      "paper_sha256": "18a9fa4fe64b1d4fc1df920f291d946905b744a756e4c4e2424294b06b84f86d",
       "claims": [
         "enstrophyId",
         "meanCons",
@@ -299,7 +299,7 @@
       "semantics_module": "PeriodicNSContinuation.SemanticsPaper4",
       "audit_file": "scripts/TruthGateAuditPaper4.lean",
       "paper_path": "paper/periodic-ns-classical-continuation.tex",
-      "paper_sha256": "2fb2e6869d1906e2f465ec205687c4d722ed9110344edfae9571c756226acb1b",
+      "paper_sha256": "18a9fa4fe64b1d4fc1df920f291d946905b744a756e4c4e2424294b06b84f86d",
       "claims": [
         "smallData",
         "prodiSerrin",
@@ -342,7 +342,7 @@
       "semantics_module": "PeriodicNSContinuation.SemanticsPaper5",
       "audit_file": "scripts/TruthGateAuditPaper5.lean",
       "paper_path": "paper/periodic-ns-classical-continuation.tex",
-      "paper_sha256": "2fb2e6869d1906e2f465ec205687c4d722ed9110344edfae9571c756226acb1b",
+      "paper_sha256": "18a9fa4fe64b1d4fc1df920f291d946905b744a756e4c4e2424294b06b84f86d",
       "claims": [
         "smallH1Lady",
         "smallH1Rate",
@@ -389,7 +389,7 @@
       "semantics_module": "PeriodicNSContinuation.SemanticsPaper6",
       "audit_file": "scripts/TruthGateAuditPaper6.lean",
       "paper_path": "paper/periodic-ns-classical-continuation.tex",
-      "paper_sha256": "2fb2e6869d1906e2f465ec205687c4d722ed9110344edfae9571c756226acb1b",
+      "paper_sha256": "18a9fa4fe64b1d4fc1df920f291d946905b744a756e4c4e2424294b06b84f86d",
       "claims": [
         "vortOfTether",
         "clayOfTether",
@@ -436,7 +436,7 @@
       "semantics_module": "PeriodicNSContinuation.SemanticsPaper7",
       "audit_file": "scripts/TruthGateAuditPaper7.lean",
       "paper_path": "paper/periodic-ns-classical-continuation.tex",
-      "paper_sha256": "2fb2e6869d1906e2f465ec205687c4d722ed9110344edfae9571c756226acb1b",
+      "paper_sha256": "18a9fa4fe64b1d4fc1df920f291d946905b744a756e4c4e2424294b06b84f86d",
       "claims": [
         "dirCritOfGrowth",
         "bkmOfDirGrowth",
@@ -483,7 +483,7 @@
       "semantics_module": "PeriodicNSContinuation.SemanticsPaper8",
       "audit_file": "scripts/TruthGateAuditPaper8.lean",
       "paper_path": "paper/periodic-ns-classical-continuation.tex",
-      "paper_sha256": "2fb2e6869d1906e2f465ec205687c4d722ed9110344edfae9571c756226acb1b",
+      "paper_sha256": "18a9fa4fe64b1d4fc1df920f291d946905b744a756e4c4e2424294b06b84f86d",
       "claims": [
         "hsBounded",
         "h1OfSmoothing"
@@ -522,7 +522,7 @@
       "semantics_module": "PeriodicNSContinuation.SemanticsPaper9",
       "audit_file": "scripts/TruthGateAuditPaper9.lean",
       "paper_path": "paper/periodic-ns-classical-continuation.tex",
-      "paper_sha256": "2fb2e6869d1906e2f465ec205687c4d722ed9110344edfae9571c756226acb1b",
+      "paper_sha256": "18a9fa4fe64b1d4fc1df920f291d946905b744a756e4c4e2424294b06b84f86d",
       "claims": [
         "dirRegOfBending",
         "dirCritOfGrowthL1",
@@ -569,7 +569,7 @@
       "semantics_module": "PeriodicNSContinuation.SemanticsPaper10",
       "audit_file": "scripts/TruthGateAuditPaper10.lean",
       "paper_path": "paper/periodic-ns-classical-continuation.tex",
-      "paper_sha256": "2fb2e6869d1906e2f465ec205687c4d722ed9110344edfae9571c756226acb1b",
+      "paper_sha256": "18a9fa4fe64b1d4fc1df920f291d946905b744a756e4c4e2424294b06b84f86d",
       "claims": [
         "energyDeriv",
         "enstIntOfCancel",
@@ -616,7 +616,7 @@
       "semantics_module": "PeriodicNSContinuation.SemanticsPaper11",
       "audit_file": "scripts/TruthGateAuditPaper11.lean",
       "paper_path": "paper/periodic-ns-classical-continuation.tex",
-      "paper_sha256": "2fb2e6869d1906e2f465ec205687c4d722ed9110344edfae9571c756226acb1b",
+      "paper_sha256": "18a9fa4fe64b1d4fc1df920f291d946905b744a756e4c4e2424294b06b84f86d",
       "claims": [
         "bkmOfBending"
       ],
@@ -651,7 +651,7 @@
       "semantics_module": "PeriodicNSContinuation.SemanticsPaper12",
       "audit_file": "scripts/TruthGateAuditPaper12.lean",
       "paper_path": "paper/periodic-ns-classical-continuation.tex",
-      "paper_sha256": "2fb2e6869d1906e2f465ec205687c4d722ed9110344edfae9571c756226acb1b",
+      "paper_sha256": "18a9fa4fe64b1d4fc1df920f291d946905b744a756e4c4e2424294b06b84f86d",
       "claims": [
         "gronwallZero",
         "riccatiBarrier",
@@ -724,6 +724,50 @@
         ]
       },
       "scope": "The twelve proved Mathlib-level lemmas the paper names (the author's closed defeq-exception list of 2026-12-02), each with its own quote from the paragraph 'Auxiliary lemmas'."
+    },
+    {
+      "name": "paper-statements-13",
+      "semantics_file": "PeriodicNSContinuation/SemanticsPaper13.lean",
+      "semantics_module": "PeriodicNSContinuation.SemanticsPaper13",
+      "audit_file": "scripts/TruthGateAuditPaper13.lean",
+      "paper_path": "paper/periodic-ns-classical-continuation.tex",
+      "paper_sha256": "18a9fa4fe64b1d4fc1df920f291d946905b744a756e4c4e2424294b06b84f86d",
+      "claims": [
+        "energyUncond",
+        "galerkinStruct",
+        "logSobolev"
+      ],
+      "main_theorems": {
+        "energyUncond": [
+          "PeriodicNSContinuation.energy_hasDerivAt_unconditional"
+        ],
+        "galerkinStruct": [
+          "PeriodicNSContinuation.galerkinStructurePreserved"
+        ],
+        "logSobolev": [
+          "PeriodicNSContinuation.periodicLogSobolevBKMBound"
+        ]
+      },
+      "lock_region_sha256": "dad7a799cf29bcd58862e33dfe5b027de596598c99d0ca2ed1a2480d11badc19",
+      "certifying": true,
+      "whole_paper": true,
+      "still_outside_any_lock": [],
+      "signoff": {
+        "by": "Benjamin Stanley Frohman",
+        "when": "2026-12-09 03:19 CST (America/Chicago)",
+        "how": "message in his Chief of Staff chat (pt1004u), relayed to the agent that made this change; the ellipsis is in the relay",
+        "words": [
+          "Fix truth gate locks issue",
+          "for #21 … merge once you fix what the issue/error is so its proper and correct"
+        ],
+        "scope": "Approves fixing the lock paperwork with per-theorem lock entries inside one paper (the whole-paper gate passes when every entry passes; a new theorem gets its entry in the same PR) and merging once every check is green. He has not individually reviewed each new transcription of lock paper-statements-12; they are in the PR for his review, and a changed transcription needs a new sign-off.",
+        "caveats_acknowledged": [
+          "Partial in scope as before: the locks cover the paper's statements, not a proof of Statement (B) or of global regularity; the open hypotheses (Props) are assumptions, not results.",
+          "Non-vacuity of the open hypotheses is not certified.",
+          "The Remark 'A failed route; not formalized' is an explicit non-claim, not a result."
+        ]
+      },
+      "scope": "The three theorems of UnconditionalRelease.lean (added at c717154) as stated in the paper's Theorem 'Unconditional forms of three intermediate statements' (Theorem 5.8): energy_hasDerivAt_unconditional, galerkinStructurePreserved, periodicLogSobolevBKMBound. Statement (B) remains conditional on the open PeriodicBKMIntegrability. The recorded sign-off is the author's 2026-12-09 sign-off, copied unchanged; its recorded scope says a new theorem gets its entry in the same PR."
     }
   ]
 }

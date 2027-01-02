@@ -11,7 +11,7 @@ import PeriodicNSContinuation.UnconditionalRelease
 # Truth Gate: additional lock "paper-statements-13" (see `TRUTH_GATE.md`)
 
 PAPER_PATH: paper/periodic-ns-classical-continuation.tex
-PAPER_SHA256: f10b463466b4cd56a3f470488912b4915881e462ee4e533b9c85b058f9461ff0
+PAPER_SHA256: 01a0fa031868f2e73a30482c2abe4b2c8251ac46c7e7643ddacd81ed1d98aec9
 PAPER_SECTION: Section "Proved results (no hypothesis Props)", Theorem "Unconditional forms of
 three intermediate statements" (Theorem 5.8), which describes the three theorems of
 `UnconditionalRelease.lean` added at commit c717154

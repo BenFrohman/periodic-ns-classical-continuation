@@ -1,9 +1,11 @@
 % Copyright (c) 2026 Benjamin Stanley Frohman. CC BY 4.0.
 \documentclass[11pt]{article}
 \usepackage{frohman-paper}
+\newcommand{\versiondoi}{10.5281/zenodo.PENDING}
+\newcommand{\versiondate}{2027-01-01}
 \renewcommand{\shorttitle}{Classical continuation chain for periodic NS on $\mathbb{T}^3$ in Lean~4}
 \renewcommand{\papersubtitle}{Companion paper to \file{BenFrohman/periodic-ns-classical-continuation}}
-\renewcommand{\paperdate}{Version of 1 January 2027 \,(Lean development at commit \file{7b8572c})}
+\renewcommand{\paperdate}{Publication date \versiondate \,(Lean development at commit \file{7b8572c})}
 \renewcommand{\paperdoi}{10.5281/zenodo.23842555}
 \renewcommand{\companiondoi}{10.5281/zenodo.23842295}
 \renewcommand{\companionlabel}{Companion reduction paper:}
@@ -11,13 +13,12 @@
 \renewcommand{\frohmantitle}[1]{%
   \thispagestyle{plain}%
   \begin{center}
-  {\small\scshape\color{red!60!black} Work in progress --- draft, not peer reviewed\par}\vspace{10pt}
   {\LARGE\bfseries #1\par}\vspace{6pt}
   \ifx\papersubtitle\empty\else{\large\itshape\papersubtitle\par}\vspace{6pt}\fi
   \vspace{6pt}{\large\scshape Benjamin Stanley Frohman\par}\vspace{2pt}
   {\small ORCID \href{https://orcid.org/0009-0006-7068-3718}{0009-0006-7068-3718}\quad$\cdot$\quad\href{mailto:frohmanbenjamin@gmail.com}{\nolinkurl{frohmanbenjamin@gmail.com}}\par}\vspace{2pt}
   {\small\paperdate\par}\vspace{2pt}
-  {\small Concept DOI \doi{10.5281/zenodo.23842555}\quad$\cdot$\quad Version DOI \doi{10.5281/zenodo.25881785}\par}\vspace{1pt}
+  {\small Concept DOI \doi{10.5281/zenodo.23842555}\quad$\cdot$\quad Version DOI \doi{\versiondoi}\par}\vspace{1pt}
   {\small\companionlabel\ \doi{\companiondoi}\par}
   \end{center}\vspace{4pt}}
 \begin{document}
@@ -25,11 +26,9 @@
 \frohmantitle{A Lean~4 Formalization of the Classical Continuation Chain for Periodic Navier--Stokes on $\mathbb{T}^3$: Energy Identity, $H^3$ Commutator Reduction and the BKM Route}
 
 \begin{citebox}
-\textbf{How to cite / What is claimed.} In Lean~4 with Mathlib, we give a machine-checked reduction of Clay Millennium Statement~(B) (periodic Navier--Stokes on $\TT$) to the single hypothesis \lean{PeriodicBKMIntegrability}. We prove this hypothesis is equivalent to global existence of smooth solutions for every smooth periodic initial field. The BKM criterion and $H^3$ control are proved unconditionally, using only the standard axioms. \lean{PeriodicBKMIntegrability} remains open. The equivalence of vorticity integrability with continuation of smooth solutions is classical (Beale--Kato--Majda, 1984~\cite{BKM1984}); what this repository contributes is the complete, \texttt{sorry}-free formalization. $\TT$ is modelled as $\mathbb{R}^3$ with $\mathbb{Z}^3$-periodicity and unit-cell integrals (Section~\ref{sec:model}). Axiom audit at commit \file{7b8572c}: 1048 theorems, 285 definitions, only \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound} (Appendix~\ref{app:axioms}). Cite as: B.~S.~Frohman, reduction paper, DOI \doi{10.5281/zenodo.23842295}; main paper concept DOI \doi{10.5281/zenodo.23842555}, this version (v13) DOI \doi{10.5281/zenodo.25881785}.
+\textbf{How to cite / What is claimed.} In Lean~4 with Mathlib, we give a machine-checked reduction of Clay Millennium Statement~(B) (periodic Navier--Stokes on $\TT$) to the single hypothesis \lean{PeriodicBKMIntegrability}. We prove this hypothesis is equivalent to global existence of smooth solutions for every smooth periodic initial field. The BKM criterion and $H^3$ control are proved unconditionally, using only the standard axioms. \lean{PeriodicBKMIntegrability} remains open. The equivalence of vorticity integrability with continuation of smooth solutions is classical (Beale--Kato--Majda, 1984~\cite{BKM1984}); what this repository contributes is the complete, \texttt{sorry}-free formalization. $\TT$ is modelled as $\mathbb{R}^3$ with $\mathbb{Z}^3$-periodicity and unit-cell integrals (Section~\ref{sec:model}). Axiom audit at commit \file{7b8572c}: 1048 theorems, 285 definitions, only \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound} (Appendix~\ref{app:axioms}). Cite as: B.~S.~Frohman, reduction paper, DOI \doi{10.5281/zenodo.23842295}; main paper concept DOI \doi{10.5281/zenodo.23842555}, this version (v14) DOI \doi{\versiondoi}.
 \end{citebox}
-\begin{wipbox}
-\textbf{Draft --- tracks build in progress.} This document reports exactly what the Lean development proves at the stated commit. It does \emph{not} solve the Clay Millennium problem, and does not prove global regularity of the 3D Navier--Stokes equations. The step \lean{PeriodicBKMIntegrability} is the open Clay core and remains an explicit hypothesis.
-\end{wipbox}
+\noindent This document reports exactly what the Lean development proves at the stated commit. It does \emph{not} solve the Clay Millennium problem, and does not prove global regularity of the 3D Navier--Stokes equations. The step \lean{PeriodicBKMIntegrability} is the open Clay core and remains an explicit hypothesis.
 
 \begin{abstract}
 We describe a Lean~4/Mathlib~\cite{Lean4,Mathlib2020} formalization of the classical continuation steps for smooth divergence-free solutions of the incompressible Navier--Stokes equations on the unit torus $\TT$, along the Statement~(B) route~\cite{Fefferman2000} of the companion repository \file{fefferman-clay-navier-stokes}. Proved with no hypothesis Props: local existence for $\nu>0$, uniqueness via an $L^2$ energy-difference estimate, the Fourier coefficient ODE, coefficient decay, the $H^s$ energy identity, Parseval's identity on the unit cube, and the Kato--Ponce toolkit~\cite{KatoPonce1988} at $s=3$ (integration by parts, Leibniz rule, a Gagliardo--Nirenberg inequality, a bound on every lower-order term, and vanishing of the top-order term from $\Div u=0$). Also proved: the $s=3$ physical-space commutator bound \lean{periodicPhysicalCommutatorBound}. Also proved: the low-frequency vorticity bound \lean{periodicLowFreqVorticityBound}, and hence, with no hypothesis Props, $H^3$ Beale--Kato--Majda control (\lean{periodicBKMHsControl_three}) and the periodic BKM criterion (\lean{periodicBKMCriterion}). Statement~(B) is proven conditionally on \lean{PeriodicBKMIntegrability}, which is open (\lean{clay_B_exact_of_integrability}). Small zero-mean $H^1$ data give $\Tstar=\infty$ conditionally on \lean{PeriodicH1BlowupCriterion} alone, the trilinear rate bound being proved (\lean{periodicTstar_eq_top_of_smallH1_ladyzhenskaya}); at $\kappa=0$ the tether headline is equivalent to the open \lean{PeriodicDirectionRegularity}; \lean{periodicBKMIntegrability_of_bending} gives integrability from \lean{PeriodicDirectionEnstrophyGrowthL1}, \lean{PeriodicH1BlowupCriterion} and the open \lean{PeriodicBendingRateHiddenProperty}.

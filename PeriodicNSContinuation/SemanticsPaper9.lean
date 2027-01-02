@@ -12,7 +12,7 @@ import PeriodicNSContinuation.BendingRate
 # Truth Gate: additional lock "paper-statements-9" (see `TRUTH_GATE.md`)
 
 PAPER_PATH: paper/periodic-ns-classical-continuation.tex
-PAPER_SHA256: 18a9fa4fe64b1d4fc1df920f291d946905b744a756e4c4e2424294b06b84f86d
+PAPER_SHA256: f10b463466b4cd56a3f470488912b4915881e462ee4e533b9c85b058f9461ff0
 PAPER_SECTION: Section "Further reductions of the open hypothesis (work in progress)", bending rate
 and Leray / analytic CF breakdown
 
